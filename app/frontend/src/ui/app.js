@@ -50,9 +50,8 @@ const PAGE_SIZE = 20;
 const staffTabLabels = {
   dashboard: '📊 Dashboard',
   grupos: '🏫 Grupos',
-  grupos: '🏫 Grupos',
   alumnos: '👥 Alumnos',
-  examen: '🎓 Examen final',
+  examen: '🎓 Exámenes',
   materias: '📚 Materias',
   asistencia: '📅 Asistencia',
   pagos: '💳 Pagos',
@@ -3252,10 +3251,6 @@ function staffGroupsTabMarkup(data) {
   const globalExamEnabled = Boolean(
     (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_enabled')?.value
   );
-  const globalMaxAttempts = Math.max(0, Number(
-    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
-      ?? data.globalMaxAttempts
-  ) || 0);
   const teachers = (data.profiles || []).filter((profile) => profile.role === 'teacher');
 
   return `
@@ -3270,22 +3265,6 @@ function staffGroupsTabMarkup(data) {
         Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'}
       </span>
     </div>
-
-    <article class="card wide">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Evaluación</span>
-          <h2>Límite global de intentos</h2>
-        </div>
-        <span class="pill">${globalMaxAttempts ? `${globalMaxAttempts} intentos` : '∞ Ilimitado'}</span>
-      </div>
-      <p class="muted">Aplica a todos los alumnos. Usa <strong>0</strong> para no limitar. Cada grupo puede fijar un tope menor en su tarjeta.</p>
-      <label class="field">
-        <span>Intentos globales</span>
-        <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}">
-      </label>
-      <button class="btn primary" data-save-global-attempts>Guardar límite global</button>
-    </article>
 
     ${isAdmin ? `
       <article class="card wide">
@@ -3368,11 +3347,7 @@ function staffGroupsTabMarkup(data) {
             <button class="btn ${group.exam_enabled ? 'ghost' : 'primary'}" data-toggle-group-exam="${escapeHtml(group.id)}" data-enabled="${group.exam_enabled ? '1' : '0'}">
               ${group.exam_enabled ? 'Desactivar para este grupo' : 'Activar para este grupo'}
             </button>
-            <label class="field">
-              <span>Intentos para este grupo (0 = ilimitado)</span>
-              <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Number(group.max_attempts) || 0}">
-            </label>
-            <button class="btn ghost" data-save-group-attempts="${escapeHtml(group.id)}">Guardar intentos</button>
+            <p class="muted"><small>Intentos: <strong>${Number(group.max_attempts) || 0 || '∞'}</strong> · Configúralos en la pestaña Exámenes.</small></p>
           </div>
         </div>
 
@@ -3441,6 +3416,11 @@ function staffStudentsTabMarkup(data) {
 
 function staffExamTabMarkup(data) {
   const sessions = Array.isArray(data.examSessions) ? data.examSessions : [];
+  const groups = Array.isArray(data.groups) ? data.groups : [];
+  const globalMaxAttempts = Math.max(0, Number(
+    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
+      ?? data.globalMaxAttempts
+  ) || 0);
   const completed = sessions.filter((session) => session.status === 'completed');
   const inProgress = sessions.filter((session) => session.status === 'in_progress');
   const scored = completed.filter((session) => Number.isFinite(Number(session.score)));
@@ -3471,6 +3451,43 @@ function staffExamTabMarkup(data) {
         <button class="btn ghost" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
+
+    <article class="card wide">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Configuración</span>
+          <h2>Intentos permitidos</h2>
+        </div>
+        <span class="pill">${globalMaxAttempts ? `${globalMaxAttempts} globales` : 'Global ilimitado'}</span>
+      </div>
+      <p class="muted">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor. Usa <strong>0</strong> para no limitar.</p>
+      <div class="row">
+        <label class="field">
+          <span>Intentos globales</span>
+          <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}">
+        </label>
+        <button class="btn primary" data-save-global-attempts>Guardar límite global</button>
+      </div>
+      ${groups.length ? `
+        <div class="data-list">
+          ${groups.map((group) => `
+            <div class="feed-item">
+              <div>
+                <strong>${escapeHtml(group.name)}</strong>
+                <div><small>${(group.students || []).length} ${(group.students || []).length === 1 ? 'alumna' : 'alumnos'}</small></div>
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Intentos del grupo</span>
+                  <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Number(group.max_attempts) || 0}">
+                </label>
+                <button class="btn ghost" data-save-group-attempts="${escapeHtml(group.id)}">Guardar</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
+    </article>
 
     <div class="dash-grid">
       <article class="card">
