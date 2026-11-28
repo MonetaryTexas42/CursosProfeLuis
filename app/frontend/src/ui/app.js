@@ -1551,7 +1551,7 @@ async function fetchTeacherDashboard(teacherId) {
     profiles = profilesRes.data || [];
   }
 
-  const [unitsRes, versionsRes, assignmentsRes, overridesRes, subjectsRes, overviewRes, statsRes, linksRes, guardiansRes, boardRes, studentProfilesRes, termsRes, tasksRes, activityRes, billingRes, paymentsRes, billingStatusRes, examSessionsRes, groupExamConfigRes, activeYearRes] = await Promise.all([
+  const [unitsRes, versionsRes, assignmentsRes, overridesRes, subjectsRes, overviewRes, statsRes, linksRes, guardiansRes, boardRes, studentProfilesRes, termsRes, tasksRes, activityRes, billingRes, paymentsRes, billingStatusRes, examSessionsRes, groupExamConfigRes, activeYearRes, globalAttemptsRes] = await Promise.all([
     supabase
       .from('units')
       .select('id,title,subject_id,estimated_minutes')
@@ -1621,7 +1621,8 @@ async function fetchTeacherDashboard(teacherId) {
     groupIds.length
       ? supabase.from('group_exam_config').select('group_id,exam_enabled,max_attempts').in('group_id', groupIds)
       : Promise.resolve({ data: [], error: null }),
-    supabase.from('academic_years').select('id,name').eq('is_active', true).maybeSingle()
+    supabase.from('academic_years').select('id,name').eq('is_active', true).maybeSingle(),
+    supabase.rpc('app_get_final_exam_max_attempts')
   ]);
 
   assertNoError(unitsRes.error);
@@ -1692,6 +1693,7 @@ async function fetchTeacherDashboard(teacherId) {
 
   return {
     kind: 'teacher',
+    globalMaxAttempts: Number(globalAttemptsRes?.data ?? 0) || 0,
     overview: overviewRes.data || null,
     board: (boardRes.data || {}).subjects || [],
     tasks: (tasksRes.data || {}).tasks || [],
@@ -3252,6 +3254,7 @@ function staffGroupsTabMarkup(data) {
   );
   const globalMaxAttempts = Math.max(0, Number(
     (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
+      ?? data.globalMaxAttempts
   ) || 0);
   const teachers = (data.profiles || []).filter((profile) => profile.role === 'teacher');
 
@@ -3264,9 +3267,25 @@ function staffGroupsTabMarkup(data) {
         <h2>Grupos y horarios</h2>
       </div>
       <span class="pill ${globalExamEnabled ? 'success' : ''}">
-        Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'} · Intentos: ${globalMaxAttempts || '∞'}
+        Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'}
       </span>
     </div>
+
+    <article class="card wide">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Evaluación</span>
+          <h2>Límite global de intentos</h2>
+        </div>
+        <span class="pill">${globalMaxAttempts ? `${globalMaxAttempts} intentos` : '∞ Ilimitado'}</span>
+      </div>
+      <p class="muted">Aplica a todos los alumnos. Usa <strong>0</strong> para no limitar. Cada grupo puede fijar un tope menor en su tarjeta.</p>
+      <label class="field">
+        <span>Intentos globales</span>
+        <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}">
+      </label>
+      <button class="btn primary" data-save-global-attempts>Guardar límite global</button>
+    </article>
 
     ${isAdmin ? `
       <article class="card wide">
@@ -8052,6 +8071,10 @@ function renderDashboard() {
     button.addEventListener('click', () => saveGroupAttempts(button));
   });
 
+  appRoot.querySelector('[data-save-global-attempts]')?.addEventListener('click', (event) => {
+    saveGlobalAttempts(event.currentTarget);
+  });
+
   appRoot.querySelectorAll('[data-invite-student-form]').forEach((form) => {
     form.addEventListener('submit', (event) => {
       const select = form.querySelector('[data-invite-groups]');
@@ -8357,6 +8380,38 @@ async function toggleGroupExam(button) {
     setError(error?.message || 'No se pudo actualizar el examen del grupo.');
     button.disabled = false;
     button.textContent = enabled ? 'Activar para este grupo' : 'Desactivar para este grupo';
+  }
+}
+
+async function saveGlobalAttempts(button) {
+  const input = appRoot.querySelector('[data-global-attempts-value]');
+  if (!input || button.disabled) return;
+
+  const maxAttempts = Number(input.value);
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 0 || maxAttempts > 999) {
+    setError('Los intentos deben ser un número entero entre 0 (ilimitado) y 999.');
+    return;
+  }
+
+  state.error = '';
+  state.notice = '';
+  button.disabled = true;
+  button.textContent = 'Guardando…';
+
+  try {
+    const { error } = await supabase.rpc('app_set_final_exam_max_attempts', {
+      p_max_attempts: maxAttempts
+    });
+    if (error) throw error;
+
+    setNotice(maxAttempts
+      ? `Límite global guardado: ${maxAttempts} intentos.`
+      : 'Límite global guardado: ilimitado.');
+    await loadDashboard(state.profile);
+  } catch (error) {
+    setError(error?.message || 'No se pudo guardar el límite global de intentos.');
+    button.disabled = false;
+    button.textContent = 'Guardar límite global';
   }
 }
 
