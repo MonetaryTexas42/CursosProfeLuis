@@ -7971,15 +7971,20 @@ function renderDashboard() {
 
   appRoot.querySelector('#logout-btn').addEventListener('click', signOut);
 
+  const openStudentExam = (options = {}) => openFinalExam(appRoot, {
+    onClose: () => {
+      renderDashboard();
+      loadDashboard(state.profile);
+    },
+    ...options
+  });
+
   appRoot.querySelectorAll('[data-open-final-exam]').forEach((button) => {
-    button.addEventListener('click', () => {
-      openFinalExam(appRoot, {
-        onClose: () => {
-          renderDashboard();
-          loadDashboard(state.profile);
-        }
-      });
-    });
+    button.addEventListener('click', () => openStudentExam());
+  });
+
+  appRoot.querySelectorAll('[data-resume-final-exam]').forEach((button) => {
+    button.addEventListener('click', () => openStudentExam({ resume: true }));
   });
 
   appRoot.querySelectorAll('[data-preview-final-exam]').forEach((button) => {

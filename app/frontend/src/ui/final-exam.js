@@ -6,6 +6,8 @@
 //
 // Las respuestas, el puntaje y los tiempos los calcula el servidor mediante
 // app_start_final_exam / app_answer_final_exam / app_finish_final_exam.
+// app_resume_final_exam permite continuar la sesión in_progress sin crear otro
+// intento ni borrar lo ya contestado.
 
 import { supabase } from '../lib/supabase.js';
 
@@ -42,7 +44,8 @@ function formatDate(value) {
 export async function fetchExamSummary() {
   const empty = {
     available: false, enabled: false, last: null, sessions: [], best: null,
-    status: null, maxAttempts: 0, attemptsUsed: 0, attemptsRemaining: null
+    inProgress: null, status: null, maxAttempts: 0, attemptsUsed: 0,
+    attemptsRemaining: null
   };
   if (!supabase) return empty;
   try {
@@ -50,7 +53,7 @@ export async function fetchExamSummary() {
       supabase.rpc('app_effective_final_exam_status'),
       supabase
         .from('final_exam_sessions')
-        .select('id,started_at,finished_at,status,score,correct_answers,total_questions')
+        .select('id,started_at,finished_at,status,score,correct_answers,total_questions,answered_questions')
         .order('started_at', { ascending: false })
         .limit(200)
     ]);
@@ -65,6 +68,7 @@ export async function fetchExamSummary() {
     const status = statusRes.data || {};
     const sessions = Array.isArray(sessionsRes.data) ? sessionsRes.data : [];
     const completed = sessions.filter((session) => session?.status === 'completed');
+    const inProgress = sessions.find((session) => session?.status === 'in_progress') || null;
     // El mejor intento es el de mayor puntaje; si hay empate, el más reciente.
     const best = completed
       .filter((session) => session.score != null)
@@ -87,6 +91,7 @@ export async function fetchExamSummary() {
       last: sessions[0] || null,
       sessions,
       best,
+      inProgress,
       maxAttempts,
       attemptsUsed,
       attemptsRemaining
@@ -100,9 +105,9 @@ export function examDashboardCard(summary) {
   if (!summary?.available) return '';
 
   const enabled = Boolean(summary.enabled);
-  const last = summary.last;
+  const lastCompleted = (summary.sessions || []).find((session) => session?.status === 'completed') || null;
+  const inProgress = summary.inProgress;
   const best = summary.best;
-  const completed = last?.status === 'completed';
   const maxAttempts = Number(summary.maxAttempts) || 0;
   const attemptsUsed = Number(summary.attemptsUsed) || 0;
   const exhausted = maxAttempts > 0 && Number(summary.attemptsRemaining) <= 0;
@@ -111,11 +116,12 @@ export function examDashboardCard(summary) {
     : '<span class="pill pill-amber">Aún no activado</span>';
 
   const result = [
-    completed
-      ? `<p class="exam-last-result">Último resultado: <strong>${Number(last.score).toFixed(2)}%</strong> · ${last.correct_answers}/${last.total_questions} aciertos <small>${esc(formatDate(last.finished_at))}</small></p>`
-      : last?.status === 'in_progress'
-        ? '<p class="exam-last-result">Tienes un examen en curso.</p>'
-        : '',
+    inProgress
+      ? `<p class="exam-last-result">Tienes un examen en curso desde ${esc(formatDate(inProgress.started_at))}. Tus respuestas siguen guardadas.</p>`
+      : '',
+    lastCompleted
+      ? `<p class="exam-last-result">Último resultado: <strong>${Number(lastCompleted.score).toFixed(2)}%</strong> · ${lastCompleted.correct_answers}/${lastCompleted.total_questions} aciertos <small>${esc(formatDate(lastCompleted.finished_at))}</small></p>`
+      : '',
     best
       ? `<p class="exam-last-result">Mejor resultado: <strong>${Number(best.score).toFixed(2)}%</strong> · ${best.correct_answers}/${best.total_questions} aciertos <small>${esc(formatDate(best.finished_at))}</small></p>`
       : '',
@@ -138,7 +144,11 @@ export function examDashboardCard(summary) {
         : 'El examen se abrirá cuando se active oficialmente. Mientras tanto, ya puedes estudiar con la guía.'}</p>
       ${result}
       <div class="row exam-card-actions">
-        ${enabled && !exhausted ? '<button class="btn primary" data-open-final-exam>Contestar examen →</button>' : ''}
+        ${inProgress
+          ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
+          : enabled && !exhausted
+            ? '<button class="btn primary" data-open-final-exam>Contestar examen →</button>'
+            : ''}
         <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Guía de examen (imprimir)</a>
       </div>
     </article>
@@ -147,11 +157,13 @@ export function examDashboardCard(summary) {
 
 let exam = null;
 
-export function openFinalExam(root, { onClose, preview = false } = {}) {
+export function openFinalExam(root, { onClose, preview = false, resume = false } = {}) {
   exam = {
     root,
     onClose,
     preview,
+    resume,
+    loading: false,
     view: 'intro',
     error: '',
     status: null,
@@ -166,7 +178,11 @@ export function openFinalExam(root, { onClose, preview = false } = {}) {
     startedAt: 0
   };
   render();
-  refreshStatus();
+  if (resume && !preview) {
+    void resumeExam();
+  } else {
+    refreshStatus();
+  }
 }
 
 async function refreshStatus() {
@@ -229,6 +245,7 @@ function introMarkup() {
   const exhausted = !preview && maxAttempts > 0
     && Number(summary.attemptsRemaining ?? status?.attemptsRemaining ?? 0) <= 0;
   const best = summary.best;
+  const inProgress = summary.inProgress;
 
   return `
     <article class="card wide exam-intro">
@@ -245,6 +262,9 @@ function introMarkup() {
       ${preview || maxAttempts <= 0 ? '' : `
         <p class="muted"><small>Intentos: <strong>${attemptsUsed} de ${maxAttempts}</strong>${best ? ` · Mejor resultado: <strong>${Number(best.score).toFixed(2)}%</strong>` : ''}${exhausted ? ' · Ya completaste todos tus intentos.' : ''}</small></p>
       `}
+      ${inProgress && !preview ? `
+        <p class="exam-last-result">Tienes un intento en curso con <strong>${Number(inProgress.answered_questions) || 0}</strong> respuestas guardadas. Puedes continuar donde lo dejaste sin perder lo contestado.</p>
+      ` : ''}
       ${preview ? `
         <ul class="exam-rules">
           <li>Ves las mismas preguntas y el mismo orden aleatorio por sección que usa el alumno.</li>
@@ -256,15 +276,17 @@ function introMarkup() {
           <li>Las secciones aparecen en <strong>orden distinto</strong> al que se vieron en clase; cada una corresponde a un tema.</li>
           <li>Se mide el tiempo de <strong>cada pregunta</strong> y de <strong>cada sección</strong>.</li>
           <li>No verás si acertaste hasta terminar: el puntaje se calcula en el servidor.</li>
-          <li>Responde en una sola sesión y revisa antes de terminar.</li>
+          <li>Si recargas o sales, puedes continuar el mismo intento desde el panel; no se crea uno nuevo.</li>
         </ul>
       `}
       <div class="row exam-intro-actions">
-        ${exhausted
-          ? '<button class="btn primary" disabled>Ya usaste todos tus intentos</button>'
-          : preview || enabled
-            ? `<button class="btn primary" data-exam-action="start">${preview ? 'Ver el examen →' : 'Comenzar examen →'}</button>`
-            : '<button class="btn primary" disabled>Examen pendiente de activación</button>'}
+        ${inProgress && !preview
+          ? `<button class="btn primary" data-exam-action="resume" ${exam.loading ? 'disabled' : ''}>${exam.loading ? 'Continuando…' : 'Continuar examen →'}</button>`
+          : exhausted
+            ? '<button class="btn primary" disabled>Ya usaste todos tus intentos</button>'
+            : preview || enabled
+              ? `<button class="btn primary" data-exam-action="start">${preview ? 'Ver el examen →' : 'Comenzar examen →'}</button>`
+              : '<button class="btn primary" disabled>Examen pendiente de activación</button>'}
         <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Estudiar con la guía</a>
       </div>
       ${preview || enabled ? '' : '<p class="muted"><small>Cuando se active, regresa aquí y podrás contestarlo en la plataforma. La guía ya está lista para estudiar en casa.</small></p>'}
@@ -348,6 +370,7 @@ function sectionTime(sectionKey) {
 
 async function handleAction(action, dataset) {
   if (action === 'start') return startExam();
+  if (action === 'resume') return resumeExam();
   if (action === 'answer') return selectOption(Number(dataset.option));
   if (action === 'next') return goTo(exam.index + 1);
   if (action === 'prev') return goTo(exam.index - 1);
@@ -380,6 +403,51 @@ async function startExam() {
   exam.error = '';
   exam.questionStart = performance.now();
   render();
+}
+
+async function resumeExam() {
+  if (!exam || exam.preview || exam.loading) return;
+  exam.loading = true;
+  exam.error = '';
+  render();
+
+  try {
+    if (!supabase) throw new Error('La plataforma no está conectada a la base de datos.');
+    const { data, error } = await supabase.rpc('app_resume_final_exam');
+    if (error) throw error;
+    if (!data?.sessionId) throw new Error('No se pudo recuperar el examen en curso.');
+
+    const answers = new Map((Array.isArray(data.answers) ? data.answers : []).map((item) => [
+      Number(item.questionId),
+      {
+        selected: item.selected == null ? null : Number(item.selected),
+        elapsed: Math.max(0, Number(item.elapsed) || 0)
+      }
+    ]));
+
+    exam.sessionId = data.sessionId;
+    exam.questions = Array.isArray(data.questions) ? data.questions : [];
+    exam.sections = Array.isArray(data.sections) ? data.sections : [];
+    exam.answers = answers;
+    if (!exam.questions.length) throw new Error('El examen en curso no tiene preguntas. Vuelve al panel e inténtalo de nuevo.');
+
+    const next = exam.questions.findIndex((question) => answers.get(Number(question.id))?.selected == null);
+    exam.index = next >= 0 ? next : exam.questions.length - 1;
+    const started = Date.parse(data.startedAt);
+    exam.startedAt = Number.isFinite(started) ? started : Date.now();
+    exam.result = null;
+    exam.view = 'question';
+    exam.questionStart = performance.now();
+    exam.error = '';
+  } catch (error) {
+    const message = error?.message || 'No se pudo continuar el examen.';
+    exam.view = 'intro';
+    await refreshStatus();
+    exam.error = message;
+  } finally {
+    exam.loading = false;
+    render();
+  }
 }
 
 function accumulateTime() {
