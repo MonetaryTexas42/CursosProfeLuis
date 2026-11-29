@@ -993,8 +993,8 @@ async function changePassword(event) {
   try {
     // SEC-03: el cambio y el borrado de la bandera ocurren en el servidor.
     // La RPC anterior permitía limpiar la bandera sin cambiar la contraseña.
-    const { data: result, error } = await supabase.functions.invoke('complete-password-change', {
-      body: { new_password: password }
+    const { data: result, error } = await supabase.rpc('app_change_password', {
+      p_new_password: password
     });
 
     if (error) throw error;
