@@ -544,7 +544,7 @@ function headerMarkup() {
     <header class="top">
       <a class="brand" href="/" aria-label="ECOEMS inicio">
         <span class="brand-mark">E</span>
-        <span>ECOEMS <small>Plataforma</small></span>
+        <span class="brand-copy">ECOEMS <small>Plataforma</small></span>
       </a>
       <div class="top-actions">
         <span class="env-pill">${escapeHtml(appEnv)}</span>
@@ -576,7 +576,7 @@ function privacyFooterMarkup() {
 
 function applyTheme() {
   const saved = localStorage.getItem('ecoems_theme');
-  document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
 }
 
 function toggleTheme() {
