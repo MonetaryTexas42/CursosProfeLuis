@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-DDcgntM5.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-CkcyVNQD.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -697,33 +697,33 @@ npm run dev</code></pre>
       </ul>
     </article>
   `}function yt(){try{return new URL(`https://ioikcrdxneuydylyhvwi.supabase.co`).host}catch{return`sin configurar`}}function bt(e){if(!e)return``;let t=new Date(`${String(e).slice(0,10)}T12:00:00`);return Number.isNaN(t.getTime())?``:t.toLocaleDateString(`es-MX`,{weekday:`short`,day:`numeric`})}function J(e){if(!e)return``;let t=new Date(e);if(Number.isNaN(t.getTime()))return``;let n=Math.max(0,Math.round((Date.now()-t.getTime())/1e3));if(n<60)return`ahora`;let r=Math.round(n/60);if(r<60)return`hace ${r} min`;let i=Math.round(r/60);if(i<24)return`hace ${i} h`;let a=Math.round(i/24);return a===1?`ayer`:a<30?`hace ${a} días`:t.toLocaleDateString(`es-MX`)}function xt(e){let t=[],n=e?.pending_consent||[],r=e?.inactive_students||[],i=e?.assignments_ending_soon||[];n.length&&t.push(`
-      <div class="attention-item">
+      <div class="attention-item attention-warning">
         <span class="dot dot-amber"></span>
         <div><strong>${n.length} ${n.length===1?`tutor sin consentimiento`:`tutores sin consentimiento`}</strong>
         <div class="muted"><small>${n.slice(0,4).map(e=>`${B(e.student)} · ${B(e.guardian)}`).join(` · `)}${n.length>4?`…`:``}</small></div></div>
       </div>
     `);for(let e of r.slice(0,3))t.push(`
-      <div class="attention-item">
+      <div class="attention-item attention-danger">
         <span class="dot dot-red"></span>
         <div><strong>${B(e.name||e.student)}</strong> sin actividad reciente
         <div class="muted"><small>${e.days?`última actividad hace ${e.days} días`:`sin actividad registrada`} · ${B(e.student)}</small></div></div>
       </div>
     `);r.length>3&&t.push(`
-      <div class="attention-item"><span class="dot dot-red"></span>
+      <div class="attention-item attention-danger"><span class="dot dot-red"></span>
       <div><strong>${r.length-3} alumnos más</strong> sin actividad reciente.</div></div>
     `),e?.attendance_missing_today&&t.push(`
-      <div class="attention-item"><span class="dot dot-blue"></span>
+      <div class="attention-item attention-info"><span class="dot dot-blue"></span>
       <div><strong>Asistencia de hoy sin registrar</strong>
       <div class="muted"><small>Pásala en la sección de asistencia del grupo.</small></div></div></div>
     `),e?.units_without_assignments>0&&t.push(`
-      <div class="attention-item"><span class="dot dot-blue"></span>
+      <div class="attention-item attention-info"><span class="dot dot-blue"></span>
       <div><strong>${e.units_without_assignments} unidades publicadas sin activar</strong>
       <div class="muted"><small>Actívalas desde la sección de unidades del grupo.</small></div></div></div>
     `);for(let e of i.slice(0,3))t.push(`
-      <div class="attention-item"><span class="dot dot-amber"></span>
+      <div class="attention-item attention-warning"><span class="dot dot-amber"></span>
       <div><strong>«${B(e.unit)}» por cerrar</strong>
       <div class="muted"><small>${B(e.group)} · cierra ${B(q(String(e.closes).slice(0,10)))}</small></div></div>
-    `);return t.length?t.join(``):`<div class="attention-item"><span class="dot dot-green"></span><div><strong>Todo en orden 🎉</strong><div class="muted"><small>No hay pendientes que requieran tu atención.</small></div></div></div>`}function St(e){let t=Array.isArray(e)?e:[];return t.length?`
+    `);return t.length?t.join(``):`<div class="attention-item attention-success"><span class="dot dot-green"></span><div><strong>Todo en orden 🎉</strong><div class="muted"><small>No hay pendientes que requieran tu atención.</small></div></div></div>`}function St(e){let t=Array.isArray(e)?e:[];return t.length?`
     <div class="feed-list">
       ${t.map(e=>`
         <div class="feed-item">
@@ -738,31 +738,38 @@ npm run dev</code></pre>
     </div>
   `:`<p class="empty-state">Todavía no hay actividad reciente. Cuando los alumnos trabajen, aparecerá aquí.</p>`}function Ct(e){if(!e)return``;let t=e.counts||{},n=e.activity||{};return`
     <div class="dash-stats">
-      <div class="stat-card stat-blue"><span class="stat-num">${t.students??0}</span><span class="stat-label">Alumnos activos</span></div>
-      <div class="stat-card stat-violet"><span class="stat-num">${t.published_units??0}</span><span class="stat-label">Unidades publicadas</span></div>
-      <div class="stat-card stat-green"><span class="stat-num">${n.today_attempts??0}</span><span class="stat-label">Intentos hoy</span></div>
-      <div class="stat-card stat-amber"><span class="stat-num">${n.week_completions??0}</span><span class="stat-label">Completadas · 7 días</span></div>
-      <div class="stat-card stat-pink"><span class="stat-num">${n.xp_total??0}</span><span class="stat-label">XP del grupo</span></div>
+      ${[{label:`Alumnos activos`,value:t.students??0,icon:`👥`,tone:`blue`},{label:`Unidades publicadas`,value:t.published_units??0,icon:`📘`,tone:`violet`},{label:`Intentos hoy`,value:n.today_attempts??0,icon:`📈`,tone:`green`},{label:`Completadas · 7 días`,value:n.week_completions??0,icon:`✅`,tone:`amber`},{label:`XP del grupo`,value:n.xp_total??0,icon:`⚡`,tone:`pink`}].map(e=>`
+        <article class="stat-card stat-${e.tone}">
+          <div class="stat-top">
+            <span class="stat-label">${B(e.label)}</span>
+            <span class="stat-icon" aria-hidden="true">${e.icon}</span>
+          </div>
+          <span class="stat-num">${B(String(e.value))}</span>
+        </article>
+      `).join(``)}
     </div>
   `}function wt(e){if(!e)return``;let t=e.activity||{},n=Array.isArray(t.series)?t.series:[],r=Math.max(1,...n.map(e=>Math.max(e.attempts||0,e.completions||0)));return`
-    <div class="dash-grid">
-      <article class="card wide">
+    <div class="dash-grid dash-grid-even">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">Actividad</span><h2>Últimos 7 días</h2></div>
           <span class="pill pill-blue">${t.week_attempts??0} intentos</span>
         </div>
-        <div class="mini-chart">
-          ${n.map(e=>`
-            <div class="bar-wrap">
-              <span class="bar-count">${e.attempts||0}</span>
-              <div class="bar" style="height:${Math.max(3,Math.round((e.attempts||0)/r*100))}%"></div>
-              <span class="bar-label">${B(bt(e.day))}</span>
-            </div>
-          `).join(``)}
+        <p class="dash-hint">Intentos de práctica registrados por día.</p>
+        <div class="mini-chart" role="img" aria-label="Intentos de práctica de los últimos 7 días">
+          ${n.map(e=>{let t=e.attempts||0;return`
+              <div class="bar-wrap" title="${B(bt(e.day))}: ${t} intentos">
+                <span class="bar-count">${t}</span>
+                <div class="bar-track">
+                  <div class="bar" style="height:${Math.max(4,Math.round(t/r*100))}%"></div>
+                </div>
+                <span class="bar-label">${B(bt(e.day))}</span>
+              </div>
+            `}).join(``)}
         </div>
       </article>
 
-      <article class="card wide">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">Recordatorios</span><h2>Requiere tu atención</h2></div>
         </div>
@@ -827,21 +834,21 @@ npm run dev</code></pre>
         <p>Estamos consultando tu grupo y tu avance.</p>
       </article>
     `}function Dt(){let e=L.profile;if(!e)return``;let t=ue[e.role]||`Usuario`,n=e.full_name||e.username||e.email||`Sin nombre`,r=e.username?`@${e.username}`:e.email||`Sin identificador`;return`
-    <section class="welcome">
-      <div>
+    <section class="welcome staff-greeting">
+      <div class="welcome-copy">
         <span class="kicker">Sesión activa</span>
         <h1>Hola, ${B(n.split(` `)[0])} 👋</h1>
         <p class="muted">${B(F[e.role]||`Tu cuenta está conectada.`)}</p>
       </div>
       <div class="identity">
         <span class="avatar">${B(n.slice(0,1).toUpperCase())}</span>
-        <div>
+        <div class="identity-copy">
           <strong>${B(n)}</strong>
           <small>${B(t)} · ${B(r)}</small>
         </div>
       </div>
     </section>
-  `}function Ot(e){let t=e.overview?.scores||{},n=Array.isArray(t.students)?t.students:[];return`
+  `}function Ot(e){let t=e.overview?.scores||{},n=Array.isArray(t.students)?t.students:[],r=Number(t.group)||0;return`
     ${Dt()}
 
     <div class="section-title">
@@ -849,38 +856,38 @@ npm run dev</code></pre>
         <span class="card-label">Panel de control</span>
         <h2>¿Cómo va el grupo?</h2>
       </div>
-      <span class="pill">${B(e.kind===`admin`?`Vista global`:`Tu grupo`)}</span>
+      <span class="pill info">${B(e.kind===`admin`?`Vista global`:`Tu grupo`)}</span>
     </div>
 
     ${Ct(e.overview)}
     ${wt(e.overview)}
 
-    <div class="dash-grid">
-      <article class="card wide">
-        <div class="card-heading">
+    <div class="dash-grid dash-grid-even">
+      <article class="card">
+        <div class="card-heading card-heading-center">
           <div>
             <span class="card-label">Score del grupo</span>
-            <h2>${t.group??0} / 100</h2>
+            <h2 class="score-value">${r} <span class="score-den">/ 100</span></h2>
           </div>
+          <span class="score-ring ${kt(r)}" aria-label="Score del grupo: ${r} de 100">${r}</span>
         </div>
-        <p class="muted">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
+        <p class="dash-hint">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
         ${n.length?`
-          <div class="feed-list">
-            ${n.map(e=>`
-              <div class="feed-item">
-                <span class="feed-emoji">${e.score>=80?`🏆`:e.score>=50?`📈`:`🌱`}</span>
-                <div>
-                  <strong>${B(e.name)}</strong>
-                  <div><small>${B(e.code)} · ⚡ ${e.xp} XP · 📚 ${e.units_done}/${e.units_total} unidades · ${e.accuracy==null?`sin precisión`:`🎯 ${Math.round(e.accuracy)}%`} · faltas: ${e.absences}</small></div>
-                </div>
-                <span class="score-num">${e.score}</span>
-              </div>
-            `).join(``)}
+          <div class="score-list">
+            ${n.map(e=>{let t=Number(e.score)||0;return`
+                <button type="button" class="score-row" data-student-detail="${B(e.id)}" title="Ver ficha de ${B(e.name)}">
+                  <span class="score-row-main">
+                    <strong>${B(e.name)}</strong>
+                    <small>${B(e.code)} · ⚡ ${e.xp} XP · 📚 ${e.units_done}/${e.units_total} unidades · ${e.accuracy==null?`sin precisión`:`🎯 ${Math.round(e.accuracy)}%`} · faltas: ${e.absences}</small>
+                  </span>
+                  <span class="score-ring ${kt(t)}" aria-hidden="true">${t}</span>
+                </button>
+              `}).join(``)}
           </div>
         `:`<p class="empty-state">Aún no hay alumnos en el grupo.</p>`}
       </article>
 
-      <article class="card wide">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">En vivo</span><h2>Actividad reciente</h2></div>
         </div>
