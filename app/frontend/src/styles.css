@@ -1367,6 +1367,307 @@ pre code {
   }
 }
 
+/* ---------------- Examen final del staff ---------------- */
+.exam-stats .stat-card {
+  gap: 10px;
+}
+
+.exam-stats .stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.exam-stats .stat-blue .stat-num { color: var(--info); }
+.exam-stats .stat-green .stat-num { color: var(--good); }
+.exam-stats .stat-violet .stat-num { color: var(--brand-2); }
+.exam-stats .stat-amber .stat-num { color: var(--amber); }
+
+.exam-policy-card .card-heading {
+  align-items: center;
+}
+
+.exam-policy-card .dash-hint {
+  margin: 8px 0 0;
+}
+
+.exam-config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.exam-global-box,
+.exam-groups-box {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+
+.exam-policy-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-policy-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 17px;
+}
+
+.exam-policy-head strong {
+  display: block;
+  font-size: 14px;
+}
+
+.exam-policy-head small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.exam-policy-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.exam-policy-control .field {
+  flex: 0 1 160px;
+}
+
+.exam-global-box .group-exam-note {
+  margin-top: 12px;
+}
+
+.exam-policy-help {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.exam-policy-help li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.exam-policy-help li span {
+  width: 18px;
+  flex: none;
+  text-align: center;
+}
+
+.exam-policy-help strong {
+  color: var(--text);
+}
+
+.exam-group-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.exam-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.exam-group-info {
+  min-width: 0;
+}
+
+.exam-group-info strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.exam-group-info small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.exam-group-info small strong {
+  display: inline;
+  color: var(--text);
+}
+
+.exam-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.exam-group-actions .field {
+  width: 92px;
+}
+
+.exam-group-actions .field span {
+  font-size: 11px;
+}
+
+.exam-group-actions .field input {
+  height: 38px;
+  padding: 0 9px;
+}
+
+.exam-group-actions .btn {
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+
+.exam-groups-box .empty-state {
+  margin-top: 14px;
+}
+
+.exam-result-list {
+  display: grid;
+  margin-top: 8px;
+}
+
+.exam-result-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.exam-result-row:last-child {
+  border-bottom: 0;
+}
+
+.exam-result-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--panel-2);
+  font-size: 17px;
+}
+
+.exam-result-icon.done { background: var(--success-soft); }
+.exam-result-icon.pending { background: var(--warning-soft); }
+
+.exam-result-copy {
+  min-width: 0;
+}
+
+.exam-result-copy strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.exam-result-copy small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.exam-result-row > .pill {
+  justify-self: end;
+}
+
+.exam-vocational {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.exam-vocational-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--info-soft);
+  font-size: 22px;
+}
+
+.exam-vocational h2 {
+  margin-top: 2px;
+}
+
+.exam-vocational p {
+  margin: 6px 0 14px;
+}
+
+.exam-vocational .btn {
+  width: auto;
+}
+
+@media (max-width: 900px) {
+  .exam-config-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .exam-policy-control .field {
+    flex: 1 1 100%;
+  }
+
+  .exam-group-row {
+    align-items: flex-start;
+  }
+
+  .exam-group-actions {
+    width: 100%;
+  }
+
+  .exam-group-actions .field {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .exam-result-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .exam-result-row > .pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .exam-vocational {
+    flex-direction: column;
+  }
+}
+
 /* ---------------- Tema (toggle) ---------------- */
 .theme-toggle {
   margin-left: 10px;

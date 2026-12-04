@@ -3488,6 +3488,12 @@ function staffExamTabMarkup(data) {
     ? (scored.reduce((sum, session) => sum + Number(session.score), 0) / scored.length).toFixed(2)
     : '—';
 
+  const effectiveLimit = (groupMax) => {
+    const limits = [globalMaxAttempts, Math.max(0, Number(groupMax) || 0)].filter((value) => value > 0);
+    return limits.length ? Math.min(...limits) : 0;
+  };
+  const attemptsText = (value) => (Number(value) > 0 ? Number(value) : '∞');
+
   const fmtDate = (value) => value
     ? new Date(value).toLocaleString('es-MX', {
         day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
@@ -3506,97 +3512,122 @@ function staffExamTabMarkup(data) {
         <span class="card-label">Evaluación</span>
         <h2>Examen final de Español</h2>
       </div>
-      <div class="row">
+      <div class="section-title-actions">
         <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
-        <button class="btn ghost" data-preview-final-exam>Vista previa del examen →</button>
+        <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
 
-    <article class="card wide">
-      <div class="card-heading">
+    <div class="dash-stats exam-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Sesiones</span><span class="stat-icon" aria-hidden="true">📋</span></div>
+        <div class="stat-num">${sessions.length}</div>
+        <p class="stat-note">Incluye sesiones terminadas y en curso.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Terminadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${completed.length}</div>
+        <p class="stat-note">Con puntaje calculado en el servidor.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
+        <div class="stat-num">${average}${average === '—' ? '' : ' %'}</div>
+        <p class="stat-note">Solo alumnos que terminaron el examen.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">En curso</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${inProgress.length}</div>
+        <p class="stat-note">${sessions[0] ? `Última sesión: ${escapeHtml(fmtDate(sessions[0].started_at))}` : 'Todavía sin actividad.'}</p>
+      </article>
+    </div>
+
+    <article class="card wide exam-policy-card">
+      <div class="card-heading card-heading-center">
         <div>
           <span class="card-label">Configuración</span>
           <h2>Intentos permitidos</h2>
         </div>
-        <span class="pill">${globalMaxAttempts ? `${globalMaxAttempts} globales` : 'Global ilimitado'}</span>
+        <span class="pill info">Se aplica el menor entre global y grupo</span>
       </div>
-      <p class="muted">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor. Usa <strong>0</strong> para no limitar.</p>
-      <div class="row">
-        <label class="field">
-          <span>Intentos globales</span>
-          <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}">
-        </label>
-        <button class="btn primary" data-save-global-attempts>Guardar límite global</button>
-      </div>
-      ${groups.length ? `
-        <div class="data-list">
-          ${groups.map((group) => `
-            <div class="feed-item">
-              <div>
-                <strong>${escapeHtml(group.name)}</strong>
-                <div><small>${(group.students || []).length} ${(group.students || []).length === 1 ? 'alumna' : 'alumnos'}</small></div>
-              </div>
-              <div class="row">
-                <label class="field">
-                  <span>Intentos del grupo</span>
-                  <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Number(group.max_attempts) || 0}">
-                </label>
-                <button class="btn ghost" data-save-group-attempts="${escapeHtml(group.id)}">Guardar</button>
-              </div>
-            </div>
-          `).join('')}
+      <p class="dash-hint">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor.</p>
+      <div class="exam-config-grid">
+        <div class="exam-global-box">
+          <div class="exam-policy-head">
+            <span class="exam-policy-icon" aria-hidden="true">🌐</span>
+            <div><strong>Límite global</strong><small>Todos los grupos</small></div>
+          </div>
+          <div class="exam-policy-control">
+            <label class="field">
+              <span>Intentos permitidos</span>
+              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}" inputmode="numeric">
+            </label>
+            <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
+          </div>
+          <p class="group-exam-note">Ahora: <strong>${attemptsText(globalMaxAttempts)}</strong> ${globalMaxAttempts === 1 ? 'intento global' : 'intentos globales'}.</p>
+          <ul class="exam-policy-help">
+            <li><span aria-hidden="true">♾️</span> Usa <strong>0</strong> para no limitar.</li>
+            <li><span aria-hidden="true">⚖️</span> Se aplica el menor entre el tope global y el del grupo.</li>
+            <li><span aria-hidden="true">⏳</span> Las sesiones en curso no consumen intentos.</li>
+          </ul>
         </div>
-      ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
+
+        <div class="exam-groups-box">
+          <div class="exam-policy-head">
+            <span class="exam-policy-icon" aria-hidden="true">👥</span>
+            <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
+          </div>
+          ${groups.length ? `
+            <div class="exam-group-list">
+              ${groups.map((group) => {
+                const studentCount = (group.students || []).length;
+                const effective = effectiveLimit(group.max_attempts);
+                return `
+                  <div class="exam-group-row">
+                    <div class="exam-group-info">
+                      <strong>${escapeHtml(group.name)}</strong>
+                      <small>${studentCount} ${studentCount === 1 ? 'alumno' : 'alumnos'} · Efectivo: <strong>${attemptsText(effective)}</strong></small>
+                    </div>
+                    <div class="exam-group-actions">
+                      <label class="field">
+                        <span>Intentos</span>
+                        <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Math.max(0, Number(group.max_attempts) || 0)}" inputmode="numeric">
+                      </label>
+                      <button class="btn ghost" type="button" data-save-group-attempts="${escapeHtml(group.id)}">Guardar</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
+        </div>
+      </div>
     </article>
 
-    <div class="dash-grid">
-      <article class="card">
-        <span class="card-label">Sesiones</span>
-        <h2>${sessions.length}</h2>
-        <p class="muted">Incluye sesiones terminadas y en curso.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">Terminadas</span>
-        <h2>${completed.length}</h2>
-        <p class="muted">Con puntaje calculado en el servidor.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">Promedio</span>
-        <h2>${average}${average === '—' ? '' : ' %'}</h2>
-        <p class="muted">Solo alumnos que terminaron el examen.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">En curso</span>
-        <h2>${inProgress.length}</h2>
-        <p class="muted">${sessions[0] ? `Última sesión: ${escapeHtml(fmtDate(sessions[0].started_at))}` : 'Todavía sin actividad.'}</p>
-      </article>
-    </div>
-
-    <article class="card wide">
-      <div class="card-heading">
+    <article class="card wide exam-results-card">
+      <div class="card-heading card-heading-center">
         <div>
           <span class="card-label">Detalle</span>
           <h2>Resultados por alumno</h2>
         </div>
+        <span class="pill ${sessions.length ? '' : 'pill-amber'}">${sessions.length} ${sessions.length === 1 ? 'sesión' : 'sesiones'}</span>
       </div>
       ${sessions.length ? `
-        <div class="feed-list">
+        <div class="exam-result-list">
           ${sessions.map((session) => {
             const done = session.status === 'completed';
             const score = Number(session.score);
             return `
-              <div class="feed-item">
-                <span class="feed-emoji">${done ? '🎓' : '⏳'}</span>
-                <div>
+              <div class="exam-result-row">
+                <span class="exam-result-icon ${done ? 'done' : 'pending'}" aria-hidden="true">${done ? '🎓' : '⏳'}</span>
+                <div class="exam-result-copy">
                   <strong>${escapeHtml(session.student_name || 'Alumno')}</strong>
-                  <div>
-                    <small>
-                      ${escapeHtml(session.student_code || '—')} · ${escapeHtml(session.group_name || 'Sin grupo')}
-                      · ${done ? `${Number(session.correct_answers)}/${Number(session.total_questions)} aciertos` : `${Number(session.answered_questions || 0)} respondidas`}
-                      · ⏱ ${fmtDuration(session.duration_ms)}
-                      · ${escapeHtml(fmtDate(session.started_at))}
-                    </small>
-                  </div>
+                  <small>
+                    <span class="student-code">${escapeHtml(session.student_code || '—')}</span>
+                    · ${escapeHtml(session.group_name || 'Sin grupo')}
+                    · ${done ? `${Number(session.correct_answers)}/${Number(session.total_questions)} aciertos` : `${Number(session.answered_questions || 0)} respondidas`}
+                    · ⏱ ${fmtDuration(session.duration_ms)}
+                    · ${escapeHtml(fmtDate(session.started_at))}
+                  </small>
                 </div>
                 <span class="pill ${done ? 'success' : 'pill-amber'}">${done && Number.isFinite(score) ? `${score.toFixed(2)} %` : 'En curso'}</span>
               </div>
@@ -3606,10 +3637,14 @@ function staffExamTabMarkup(data) {
       ` : '<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>'}
     </article>
 
-    <article class="card wide">
-      <span class="card-label">Orientación vocacional</span>
-      <h2>Test oficial y taller ampliado</h2>
-      <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
+    <article class="card wide exam-vocational">
+      <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
+      <div>
+        <span class="card-label">Orientación vocacional</span>
+        <h2>Test oficial y taller ampliado</h2>
+        <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
+        <a class="btn ghost" href="./vocacional.html">Abrir taller vocacional →</a>
+      </div>
     </article>
   `;
 }
