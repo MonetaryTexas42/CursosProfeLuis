@@ -2704,7 +2704,7 @@ function attentionMarkup(attention) {
 
   if (consent.length) {
     items.push(`
-      <div class="attention-item">
+      <div class="attention-item attention-warning">
         <span class="dot dot-amber"></span>
         <div><strong>${consent.length} ${consent.length === 1 ? 'tutor sin consentimiento' : 'tutores sin consentimiento'}</strong>
         <div class="muted"><small>${consent.slice(0, 4).map((item) => `${escapeHtml(item.student)} · ${escapeHtml(item.guardian)}`).join(' · ')}${consent.length > 4 ? '…' : ''}</small></div></div>
@@ -2714,7 +2714,7 @@ function attentionMarkup(attention) {
 
   for (const item of inactive.slice(0, 3)) {
     items.push(`
-      <div class="attention-item">
+      <div class="attention-item attention-danger">
         <span class="dot dot-red"></span>
         <div><strong>${escapeHtml(item.name || item.student)}</strong> sin actividad reciente
         <div class="muted"><small>${item.days ? `última actividad hace ${item.days} días` : 'sin actividad registrada'} · ${escapeHtml(item.student)}</small></div></div>
@@ -2723,14 +2723,14 @@ function attentionMarkup(attention) {
   }
   if (inactive.length > 3) {
     items.push(`
-      <div class="attention-item"><span class="dot dot-red"></span>
+      <div class="attention-item attention-danger"><span class="dot dot-red"></span>
       <div><strong>${inactive.length - 3} alumnos más</strong> sin actividad reciente.</div></div>
     `);
   }
 
   if (attention?.attendance_missing_today) {
     items.push(`
-      <div class="attention-item"><span class="dot dot-blue"></span>
+      <div class="attention-item attention-info"><span class="dot dot-blue"></span>
       <div><strong>Asistencia de hoy sin registrar</strong>
       <div class="muted"><small>Pásala en la sección de asistencia del grupo.</small></div></div></div>
     `);
@@ -2738,7 +2738,7 @@ function attentionMarkup(attention) {
 
   if (attention?.units_without_assignments > 0) {
     items.push(`
-      <div class="attention-item"><span class="dot dot-blue"></span>
+      <div class="attention-item attention-info"><span class="dot dot-blue"></span>
       <div><strong>${attention.units_without_assignments} unidades publicadas sin activar</strong>
       <div class="muted"><small>Actívalas desde la sección de unidades del grupo.</small></div></div></div>
     `);
@@ -2746,14 +2746,14 @@ function attentionMarkup(attention) {
 
   for (const item of ending.slice(0, 3)) {
     items.push(`
-      <div class="attention-item"><span class="dot dot-amber"></span>
+      <div class="attention-item attention-warning"><span class="dot dot-amber"></span>
       <div><strong>«${escapeHtml(item.unit)}» por cerrar</strong>
       <div class="muted"><small>${escapeHtml(item.group)} · cierra ${escapeHtml(formatDate(String(item.closes).slice(0, 10)))}</small></div></div>
     `);
   }
 
   if (!items.length) {
-    return '<div class="attention-item"><span class="dot dot-green"></span><div><strong>Todo en orden 🎉</strong><div class="muted"><small>No hay pendientes que requieran tu atención.</small></div></div></div>';
+    return '<div class="attention-item attention-success"><span class="dot dot-green"></span><div><strong>Todo en orden 🎉</strong><div class="muted"><small>No hay pendientes que requieran tu atención.</small></div></div></div>';
   }
 
   return items.join('');
@@ -2786,14 +2786,25 @@ function staffStatsMarkup(overview) {
 
   const counts = overview.counts || {};
   const activity = overview.activity || {};
+  const kpis = [
+    { label: 'Alumnos activos', value: counts.students ?? 0, icon: '👥', tone: 'blue' },
+    { label: 'Unidades publicadas', value: counts.published_units ?? 0, icon: '📘', tone: 'violet' },
+    { label: 'Intentos hoy', value: activity.today_attempts ?? 0, icon: '📈', tone: 'green' },
+    { label: 'Completadas · 7 días', value: activity.week_completions ?? 0, icon: '✅', tone: 'amber' },
+    { label: 'XP del grupo', value: activity.xp_total ?? 0, icon: '⚡', tone: 'pink' }
+  ];
 
   return `
     <div class="dash-stats">
-      <div class="stat-card stat-blue"><span class="stat-num">${counts.students ?? 0}</span><span class="stat-label">Alumnos activos</span></div>
-      <div class="stat-card stat-violet"><span class="stat-num">${counts.published_units ?? 0}</span><span class="stat-label">Unidades publicadas</span></div>
-      <div class="stat-card stat-green"><span class="stat-num">${activity.today_attempts ?? 0}</span><span class="stat-label">Intentos hoy</span></div>
-      <div class="stat-card stat-amber"><span class="stat-num">${activity.week_completions ?? 0}</span><span class="stat-label">Completadas · 7 días</span></div>
-      <div class="stat-card stat-pink"><span class="stat-num">${activity.xp_total ?? 0}</span><span class="stat-label">XP del grupo</span></div>
+      ${kpis.map((item) => `
+        <article class="stat-card stat-${item.tone}">
+          <div class="stat-top">
+            <span class="stat-label">${escapeHtml(item.label)}</span>
+            <span class="stat-icon" aria-hidden="true">${item.icon}</span>
+          </div>
+          <span class="stat-num">${escapeHtml(String(item.value))}</span>
+        </article>
+      `).join('')}
     </div>
   `;
 }
@@ -2806,24 +2817,30 @@ function staffActivityPanelsMarkup(overview) {
   const max = Math.max(1, ...series.map((day) => Math.max(day.attempts || 0, day.completions || 0)));
 
   return `
-    <div class="dash-grid">
-      <article class="card wide">
+    <div class="dash-grid dash-grid-even">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">Actividad</span><h2>Últimos 7 días</h2></div>
           <span class="pill pill-blue">${activity.week_attempts ?? 0} intentos</span>
         </div>
-        <div class="mini-chart">
-          ${series.map((day) => `
-            <div class="bar-wrap">
-              <span class="bar-count">${day.attempts || 0}</span>
-              <div class="bar" style="height:${Math.max(3, Math.round(((day.attempts || 0) / max) * 100))}%"></div>
-              <span class="bar-label">${escapeHtml(formatDayShort(day.day))}</span>
-            </div>
-          `).join('')}
+        <p class="dash-hint">Intentos de práctica registrados por día.</p>
+        <div class="mini-chart" role="img" aria-label="Intentos de práctica de los últimos 7 días">
+          ${series.map((day) => {
+            const attempts = day.attempts || 0;
+            return `
+              <div class="bar-wrap" title="${escapeHtml(formatDayShort(day.day))}: ${attempts} intentos">
+                <span class="bar-count">${attempts}</span>
+                <div class="bar-track">
+                  <div class="bar" style="height:${Math.max(4, Math.round((attempts / max) * 100))}%"></div>
+                </div>
+                <span class="bar-label">${escapeHtml(formatDayShort(day.day))}</span>
+              </div>
+            `;
+          }).join('')}
         </div>
       </article>
 
-      <article class="card wide">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">Recordatorios</span><h2>Requiere tu atención</h2></div>
         </div>
@@ -3115,15 +3132,15 @@ function staffGreetingMarkup() {
     : profile.email || 'Sin identificador';
 
   return `
-    <section class="welcome">
-      <div>
+    <section class="welcome staff-greeting">
+      <div class="welcome-copy">
         <span class="kicker">Sesión activa</span>
         <h1>Hola, ${escapeHtml(name.split(' ')[0])} 👋</h1>
         <p class="muted">${escapeHtml(roleCopy[profile.role] || 'Tu cuenta está conectada.')}</p>
       </div>
       <div class="identity">
         <span class="avatar">${escapeHtml(name.slice(0, 1).toUpperCase())}</span>
-        <div>
+        <div class="identity-copy">
           <strong>${escapeHtml(name)}</strong>
           <small>${escapeHtml(role)} · ${escapeHtml(identifier)}</small>
         </div>
@@ -3136,6 +3153,8 @@ function staffDashboardTabMarkup(data) {
   const scores = data.overview?.scores || {};
   const students = Array.isArray(scores.students) ? scores.students : [];
 
+  const groupScore = Number(scores.group) || 0;
+
   return `
     ${staffGreetingMarkup()}
 
@@ -3144,38 +3163,41 @@ function staffDashboardTabMarkup(data) {
         <span class="card-label">Panel de control</span>
         <h2>¿Cómo va el grupo?</h2>
       </div>
-      <span class="pill">${escapeHtml(data.kind === 'admin' ? 'Vista global' : 'Tu grupo')}</span>
+      <span class="pill info">${escapeHtml(data.kind === 'admin' ? 'Vista global' : 'Tu grupo')}</span>
     </div>
 
     ${staffStatsMarkup(data.overview)}
     ${staffActivityPanelsMarkup(data.overview)}
 
-    <div class="dash-grid">
-      <article class="card wide">
-        <div class="card-heading">
+    <div class="dash-grid dash-grid-even">
+      <article class="card">
+        <div class="card-heading card-heading-center">
           <div>
             <span class="card-label">Score del grupo</span>
-            <h2>${scores.group ?? 0} / 100</h2>
+            <h2 class="score-value">${groupScore} <span class="score-den">/ 100</span></h2>
           </div>
+          <span class="score-ring ${scoreRingClass(groupScore)}" aria-label="Score del grupo: ${groupScore} de 100">${groupScore}</span>
         </div>
-        <p class="muted">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
+        <p class="dash-hint">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
         ${students.length ? `
-          <div class="feed-list">
-            ${students.map((student) => `
-              <div class="feed-item">
-                <span class="feed-emoji">${student.score >= 80 ? '🏆' : student.score >= 50 ? '📈' : '🌱'}</span>
-                <div>
-                  <strong>${escapeHtml(student.name)}</strong>
-                  <div><small>${escapeHtml(student.code)} · ⚡ ${student.xp} XP · 📚 ${student.units_done}/${student.units_total} unidades · ${student.accuracy != null ? `🎯 ${Math.round(student.accuracy)}%` : 'sin precisión'} · faltas: ${student.absences}</small></div>
-                </div>
-                <span class="score-num">${student.score}</span>
-              </div>
-            `).join('')}
+          <div class="score-list">
+            ${students.map((student) => {
+              const score = Number(student.score) || 0;
+              return `
+                <button type="button" class="score-row" data-student-detail="${escapeHtml(student.id)}" title="Ver ficha de ${escapeHtml(student.name)}">
+                  <span class="score-row-main">
+                    <strong>${escapeHtml(student.name)}</strong>
+                    <small>${escapeHtml(student.code)} · ⚡ ${student.xp} XP · 📚 ${student.units_done}/${student.units_total} unidades · ${student.accuracy != null ? `🎯 ${Math.round(student.accuracy)}%` : 'sin precisión'} · faltas: ${student.absences}</small>
+                  </span>
+                  <span class="score-ring ${scoreRingClass(score)}" aria-hidden="true">${score}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
         ` : '<p class="empty-state">Aún no hay alumnos en el grupo.</p>'}
       </article>
 
-      <article class="card wide">
+      <article class="card">
         <div class="card-heading">
           <div><span class="card-label">En vivo</span><h2>Actividad reciente</h2></div>
         </div>
