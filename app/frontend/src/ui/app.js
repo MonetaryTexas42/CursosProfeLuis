@@ -3944,6 +3944,8 @@ function staffSubjectsTabMarkup(data) {
 
 function staffAttendanceTabMarkup(data) {
   const groups = data.groups || [];
+  const students = data.students || [];
+
   if (!groups.length) {
     return `
       <div class="section-title"><div><span class="card-label">Asistencia</span><h2>Grupos</h2></div></div>
@@ -3957,22 +3959,177 @@ function staffAttendanceTabMarkup(data) {
         <span class="card-label">Asistencia</span>
         <h2>Tomar lista y justificar</h2>
       </div>
-      <span class="pill">Las faltas no afectan calificaciones; solo son informativas</span>
+      <div class="section-title-actions">
+        <span class="pill">Las faltas no afectan calificaciones</span>
+      </div>
     </div>
-    ${groups.map((group) => `
-      <article class="card wide">
-        <div class="card-heading">
-          <div><span class="card-label">Grupo</span><h2>${escapeHtml(group.name)}</h2></div>
-        </div>
-        <div class="row">
-          <button class="btn primary" data-attendance-open="${escapeHtml(group.id)}">Tomar asistencia</button>
-          <button class="btn ghost" data-history-open="${escapeHtml(group.id)}">Ver historial</button>
-        </div>
-        <div class="attendance-area hidden" data-attendance-area="${escapeHtml(group.id)}"></div>
-        <div class="attendance-history hidden" data-history-box="${escapeHtml(group.id)}"></div>
+
+    <div class="dash-stats attendance-stats">
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Tasa de asistencia</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num" data-attendance-global-rate>—</div>
+        <p class="stat-note">Presentes y retardos sobre lo registrado.</p>
       </article>
-    `).join('')}
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Faltas</span><span class="stat-icon" aria-hidden="true">❌</span></div>
+        <div class="stat-num" data-attendance-global-absent>—</div>
+        <p class="stat-note">Faltas sin justificante en el historial.</p>
+      </article>
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Justificadas</span><span class="stat-icon" aria-hidden="true">✳️</span></div>
+        <div class="stat-num" data-attendance-global-excused>—</div>
+        <p class="stat-note">Faltas con justificante registrado.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Sesiones</span><span class="stat-icon" aria-hidden="true">🗓️</span></div>
+        <div class="stat-num" data-attendance-global-sessions>—</div>
+        <p class="stat-note">Días con lista registrada.</p>
+      </article>
+    </div>
+
+    <div class="attendance-groups">
+      ${groups.map((group) => {
+        const groupStudents = students.filter((student) => student.group_id === group.id);
+        const initial = String(group.name || 'G').trim().slice(0, 1).toUpperCase();
+        return `
+          <article class="card wide attendance-group-card">
+            <div class="attendance-group-head">
+              <div class="attendance-group-identity">
+                <span class="attendance-group-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
+                <div class="attendance-group-copy">
+                  <span class="card-label">Grupo</span>
+                  <h2>${escapeHtml(group.name)}</h2>
+                  <small data-attendance-group-meta="${escapeHtml(group.id)}">${groupStudents.length} ${groupStudents.length === 1 ? 'alumno' : 'alumnos'} · Cargando historial…</small>
+                </div>
+              </div>
+              <div class="attendance-group-actions">
+                <button class="btn primary att-open-btn" type="button" data-attendance-open="${escapeHtml(group.id)}">Tomar asistencia</button>
+                <button class="btn ghost att-history-btn" type="button" data-history-open="${escapeHtml(group.id)}">Ver historial</button>
+              </div>
+            </div>
+            <div class="attendance-group-summary" data-attendance-group-summary="${escapeHtml(group.id)}">
+              <span class="pill">${groupStudents.length} ${groupStudents.length === 1 ? 'alumno' : 'alumnos'}</span>
+            </div>
+            <div class="attendance-area hidden" data-attendance-area="${escapeHtml(group.id)}"></div>
+            <div class="attendance-history hidden" data-history-box="${escapeHtml(group.id)}"></div>
+          </article>
+        `;
+      }).join('')}
+    </div>
   `;
+}
+
+async function hydrateAttendanceSummaries() {
+  const dashboard = state.dashboard;
+  if (!dashboard || state.staffTab !== 'asistencia') return;
+
+  const groups = dashboard.groups || [];
+  const students = dashboard.students || [];
+  const groupIds = groups.map((group) => group.id);
+  if (!groupIds.length) return;
+
+  const zero = () => ({ present: 0, late: 0, excused: 0, absent: 0, total: 0 });
+
+  try {
+    const { data: sessions, error } = await supabase
+      .from('attendance_sessions')
+      .select('id,group_id,session_date')
+      .in('group_id', groupIds)
+      .order('session_date', { ascending: false })
+      .limit(2000);
+    if (error) throw error;
+
+    const sessionGroup = new Map();
+    const sessionCountByGroup = new Map();
+    const lastDateByGroup = new Map();
+    for (const session of sessions || []) {
+      sessionGroup.set(session.id, session.group_id);
+      sessionCountByGroup.set(session.group_id, (sessionCountByGroup.get(session.group_id) || 0) + 1);
+      const current = lastDateByGroup.get(session.group_id);
+      if (!current || String(session.session_date) > String(current)) {
+        lastDateByGroup.set(session.group_id, session.session_date);
+      }
+    }
+
+    const statsByGroup = new Map(groupIds.map((id) => [id, zero()]));
+    const sessionIds = [...sessionGroup.keys()];
+    if (sessionIds.length) {
+      const { data: rows, error: rowsError } = await supabase
+        .from('attendance')
+        .select('session_id,status')
+        .in('session_id', sessionIds);
+      if (rowsError) throw rowsError;
+
+      for (const row of rows || []) {
+        const groupId = sessionGroup.get(row.session_id);
+        const entry = statsByGroup.get(groupId);
+        if (!entry || entry[row.status] == null) continue;
+        entry[row.status] += 1;
+        entry.total += 1;
+      }
+    }
+
+    if (state.staffTab !== 'asistencia') return;
+
+    const avoidSelector = (selector, datasetKey) => new Map(
+      [...appRoot.querySelectorAll(selector)].map((el) => [el.dataset[datasetKey], el])
+    );
+    const metas = avoidSelector('[data-attendance-group-meta]', 'attendanceGroupMeta');
+    const summaries = avoidSelector('[data-attendance-group-summary]', 'attendanceGroupSummary');
+
+    const rateOf = (entry) => (entry.total
+      ? Math.round(((entry.present + entry.late) * 100) / entry.total)
+      : null);
+
+    const totals = zero();
+    let totalSessions = 0;
+
+    for (const group of groups) {
+      const entry = statsByGroup.get(group.id) || zero();
+      const groupStudents = students.filter((student) => student.group_id === group.id);
+      const sessionCount = sessionCountByGroup.get(group.id) || 0;
+      const lastDate = lastDateByGroup.get(group.id);
+      const rate = rateOf(entry);
+
+      totalSessions += sessionCount;
+      totals.present += entry.present;
+      totals.late += entry.late;
+      totals.excused += entry.excused;
+      totals.absent += entry.absent;
+      totals.total += entry.total;
+
+      const meta = metas.get(group.id);
+      if (meta) {
+        meta.textContent = `${groupStudents.length} ${groupStudents.length === 1 ? 'alumno' : 'alumnos'} · ${sessionCount} ${sessionCount === 1 ? 'sesión' : 'sesiones'}${lastDate ? ` · Última: ${formatDate(String(lastDate).slice(0, 10))}` : ' · Sin registros'}`;
+      }
+
+      const summary = summaries.get(group.id);
+      if (summary) {
+        summary.innerHTML = rate === null
+          ? '<span class="pill">Sin registros todavía</span>'
+          : `
+            <span class="pill ${rate >= 80 ? 'success' : rate >= 60 ? 'warning' : 'danger'}">📊 ${rate}% asistencia</span>
+            <span class="pill pill-green">✅ ${entry.present} presentes</span>
+            <span class="pill pill-amber">⏰ ${entry.late} tarde</span>
+            <span class="pill pill-blue">✳️ ${entry.excused} justificadas</span>
+            <span class="pill pill-red">❌ ${entry.absent} faltas</span>
+          `;
+      }
+    }
+
+    const setStat = (selector, value) => {
+      const el = appRoot.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+
+    const globalRate = rateOf(totals);
+    setStat('[data-attendance-global-rate]', globalRate === null ? '—' : `${globalRate}%`);
+    setStat('[data-attendance-global-absent]', String(totals.absent));
+    setStat('[data-attendance-global-excused]', String(totals.excused));
+    setStat('[data-attendance-global-sessions]', String(totalSessions));
+  } catch (error) {
+    // El resumen es complementario: si falla, las tarjetas siguen funcionando.
+  }
 }
 
 /* ---------------- Finanzas: pagos y planes ---------------- */
@@ -8012,6 +8169,14 @@ async function saveTaskSubmission(button) {
   }, 1600);
 }
 
+function dashboardGroupStudents(groupId) {
+  const dashboard = state.dashboard;
+  if (!dashboard) return [];
+  const group = (dashboard.groups || []).find((item) => item.id === groupId);
+  if (Array.isArray(group?.students) && group.students.length) return group.students;
+  return (dashboard.students || []).filter((student) => student.group_id === groupId);
+}
+
 async function openAttendanceHistory(groupId, button) {
   const box = appRoot.querySelector(`[data-history-box="${groupId}"]`);
   if (!box) return;
@@ -8026,7 +8191,7 @@ async function openAttendanceHistory(groupId, button) {
   button.textContent = 'Ocultar historial';
   box.innerHTML = '<div class="spinner" aria-hidden="true"></div>';
 
-  const students = (state.dashboard?.groups || []).find((group) => group.id === groupId)?.students || [];
+  const students = dashboardGroupStudents(groupId);
 
   const { data: sessions, error: sessionsError } = await supabase
     .from('attendance_sessions')
@@ -8412,6 +8577,10 @@ function renderDashboard() {
   });
 
   wireThemeToggle();
+
+  if (state.staffTab === 'asistencia') {
+    hydrateAttendanceSummaries();
+  }
 }
 
 async function createGroup(event) {
@@ -9067,8 +9236,7 @@ async function openAttendance(groupId, dateValue) {
     return;
   }
 
-  const group = (state.dashboard?.groups || []).find((item) => item.id === groupId);
-  const students = group?.students || [];
+  const students = dashboardGroupStudents(groupId);
   if (!students.length) {
     setError('El grupo no tiene alumnos.');
     return;

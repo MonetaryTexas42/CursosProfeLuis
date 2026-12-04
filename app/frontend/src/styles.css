@@ -3661,6 +3661,175 @@ body.ficha-open {
   justify-content: flex-end;
 }
 
+/* ---------------- Asistencia v2 ---------------- */
+.attendance-stats .stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.attendance-stats .stat-green .stat-num { color: var(--good); }
+.attendance-stats .stat-amber .stat-num { color: var(--amber); }
+.attendance-stats .stat-blue .stat-num { color: var(--info); }
+.attendance-stats .stat-violet .stat-num { color: var(--brand-2); }
+
+.attendance-groups {
+  display: grid;
+  gap: 16px;
+}
+
+.attendance-group-card {
+  display: grid;
+  gap: 14px;
+}
+
+.attendance-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.attendance-group-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.attendance-group-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand);
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.attendance-group-copy {
+  min-width: 0;
+}
+
+.attendance-group-copy h2 {
+  margin: 2px 0 0;
+  font-size: 18px;
+}
+
+.attendance-group-copy small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.attendance-group-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.attendance-group-actions .btn {
+  width: auto;
+}
+
+.att-history-btn::before {
+  content: "🕘 ";
+}
+
+.att-open-btn::before {
+  content: "📋 ";
+}
+
+.attendance-group-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.attendance-group-summary .pill {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.attendance-group-summary .pill.success,
+.attendance-group-summary .pill.pill-green { background: var(--success-soft); border-color: transparent; color: var(--good); }
+.attendance-group-summary .pill.warning,
+.attendance-group-summary .pill.pill-amber { background: var(--warning-soft); border-color: transparent; color: var(--warning); }
+.attendance-group-summary .pill.danger,
+.attendance-group-summary .pill.pill-red { background: var(--danger-soft); border-color: transparent; color: var(--bad); }
+.attendance-group-summary .pill.info,
+.attendance-group-summary .pill.pill-blue { background: var(--info-soft); border-color: transparent; color: var(--info); }
+
+.attendance-area,
+.attendance-history {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.attendance-history {
+  overflow: hidden;
+}
+
+.attendance-area .attendance-toolbar {
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.attendance-area .attendance-summary {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.attendance-area .attendance-list {
+  margin-top: 12px;
+}
+
+.attendance-row {
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.attendance-row:hover {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+  background: var(--soft-row);
+}
+
+.attendance-history-table {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .attendance-group-actions {
+    width: 100%;
+  }
+
+  .attendance-group-actions .btn {
+    flex: 1 1 150px;
+  }
+
+  .attendance-area .attendance-toolbar {
+    align-items: stretch;
+  }
+
+  .attendance-date {
+    flex: 1 1 100%;
+  }
+}
+
 /* ---------------- Tareas ---------------- */
 .task-form textarea {
   width: 100%;
