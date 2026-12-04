@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-HrcMa9U4.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-BHMWfebJ.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1278,109 +1278,134 @@ npm run dev</code></pre>
       </div>
       <p><small>Usuario: ${B(e.username)} · Matrícula: ${B(e.studentCode)} · Vence: ${B(e.expiresAtLabel)}</small></p>
     </div>
-  `:``}function zt(e,t){let n=(e.publishedUnits||[]).find(e=>e.id===t);return n?.versions?.length?n.versions[0].id:``}function Bt(e){let t=e.board||[],n=e.groups||[],r=n.some(e=>e.id===L.subjectsGroupId)?L.subjectsGroupId:n[0]?.id||null,i=e.students||[],a=new Map;for(let t of e.assignments||[])t.group_id===r&&(a.has(t.unit_id)||a.set(t.unit_id,t));let o=e.terms||[];return t.length?`
+  `:``}function zt(e,t){let n=(e.publishedUnits||[]).find(e=>e.id===t);return n?.versions?.length?n.versions[0].id:``}function Bt(e){let t=e.board||[],n=e.groups||[],r=n.some(e=>e.id===L.subjectsGroupId)?L.subjectsGroupId:n[0]?.id||null,i=e.students||[],a=new Map;for(let t of e.assignments||[])t.group_id===r&&(a.has(t.unit_id)||a.set(t.unit_id,t));let o=e.terms||[],s=t.reduce((e,t)=>e+(t.units||[]).length,0),c=t.reduce((e,t)=>e+(t.assessments||[]).length,0),l=n.find(e=>e.id===r);return t.length?`
     <div class="section-title">
       <div>
         <span class="card-label">Materias</span>
         <h2>Unidades, exámenes y calificaciones</h2>
       </div>
-      <div class="row">
+      <div class="section-title-actions subjects-actions">
         ${n.length>1?`
-          <label class="field inline-field">
+          <label class="field inline-field subject-group-picker">
             <span>Grupo</span>
-            <select data-subjects-group>
+            <select data-subjects-group aria-label="Seleccionar grupo">
               ${n.map(e=>`<option value="${B(e.id)}" ${e.id===r?`selected`:``}>${B(e.name)}</option>`).join(``)}
             </select>
           </label>
-        `:``}
-        <span class="pill">${t.length} materias</span>
+        `:l?`<span class="pill">${B(l.name)}</span>`:``}
+        <span class="pill info">${t.length} materias</span>
+        <span class="pill">${s} unidades</span>
+        <span class="pill">${c} evaluaciones</span>
       </div>
     </div>
 
-    ${t.map(t=>{let n=[];for(let e of t.units||[]){let t=a.get(e.id);t&&n.push(t)}let s=L.collapsedSubjects.has(t.id);return`
-        <article class="board-subject ${s?`collapsed`:``}" style="border-left: 5px solid ${B(t.color||`#5b8cff`)}">
-          <div class="board-head">
-            <button class="board-toggle" data-subject-toggle="${B(t.id)}" aria-expanded="${s?`false`:`true`}" title="${s?`Mostrar`:`Ocultar`} ${B(t.name)}">
+    <div class="subject-board">
+      ${t.map(t=>{let n=t.units||[],s=t.assessments||[],c=L.collapsedSubjects.has(t.id),l=t.color||`#5b8cff`,u=String(t.name||`M`).trim().slice(0,1).toUpperCase();return`
+          <article class="board-subject ${c?`collapsed`:``}" style="--subject-color: ${B(l)}; border-left: 5px solid ${B(l)}">
+            <button class="board-head subject-toggle" type="button" data-subject-toggle="${B(t.id)}" aria-expanded="${c?`false`:`true`}" title="${c?`Mostrar`:`Ocultar`} ${B(t.name)}">
               <span class="chev" aria-hidden="true">▾</span>
-              <h3 style="margin:0">${B(t.name)}</h3>
+              <span class="subject-avatar" style="--subject-color: ${B(l)}" aria-hidden="true">${B(u)}</span>
+              <span class="subject-identity">
+                <span class="subject-name">${B(t.name)}</span>
+                <span class="subject-meta">${n.length} ${n.length===1?`unidad`:`unidades`} · ${s.length} ${s.length===1?`evaluación`:`evaluaciones`}</span>
+              </span>
+              <span class="subject-head-pills">
+                <span class="pill">${n.length} unidades</span>
+                <span class="pill info">${s.length} evaluaciones</span>
+              </span>
             </button>
-            <span class="pill">${(t.units||[]).length} unidades</span>
-            <span class="pill">${(t.assessments||[]).length} evaluaciones</span>
-          </div>
 
-          <div class="board-body" data-subject-body="${B(t.id)}">
-          <span class="card-label">Unidades (orden del curso)</span>
-          ${(t.units||[]).map(t=>{let n=a.get(t.id),o=t.students||[],s=i.filter(e=>e.group_id===r),c=(n?.overrides||[]).filter(e=>e.status===`closed`).length,l=Math.max(0,s.length-c),u=zt(e,t.id);return`
-              <div class="board-unit">
-                <span class="pill pill-blue">U${String(t.num).padStart(2,`0`)}</span>
-                <div>
-                  <strong>${B(t.title)}</strong>
-                  <div class="muted"><small>${t.estimated?`${t.estimated} min`:``}</small></div>
+            <div class="board-body" data-subject-body="${B(t.id)}">
+              <section class="subject-block">
+                <div class="subject-block-head">
+                  <span class="card-label">Unidades (orden del curso)</span>
+                  <span class="pill">${n.length}</span>
                 </div>
-                <div class="row">
-                  ${n&&n.status===`active`?`<span class="pill success">Activa</span>
-                       <span class="pill">${l}/${s.length} alumnos</span>
-                       <button class="btn-mini" data-manage-assignment="${B(n.id)}" data-unit-group="${B(r)}">Alumnos</button>
-                       <button class="btn-mini danger" data-close-assignment="${B(n.id)}">Cerrar</button>`:n&&n.status===`closed`?`<span class="pill pill-red">Cerrada</span>
-                         <button class="btn-mini" data-reopen-assignment="${B(n.id)}">Reabrir</button>`:r?`<button class="btn-mini primary" data-activate-unit="${B(t.id)}:${B(u)}" data-unit-group="${B(r)}">Activar</button>`:`<span class="pill">Sin activar</span>`}
+                <div class="unit-list">
+                  ${n.map(t=>{let n=a.get(t.id),o=t.students||[],s=i.filter(e=>e.group_id===r),c=(n?.overrides||[]).filter(e=>e.status===`closed`).length,l=Math.max(0,s.length-c),u=zt(e,t.id);return`
+                      <div class="board-unit">
+                        <span class="unit-number">U${String(t.num).padStart(2,`0`)}</span>
+                        <div class="unit-main">
+                          <strong>${B(t.title)}</strong>
+                          <small>${t.estimated?`⏱ ${t.estimated} min`:`Sin duración estimada`}</small>
+                        </div>
+                        <div class="unit-actions">
+                          ${n&&n.status===`active`?`<span class="pill success">Activa</span>
+                               <span class="pill">${l}/${s.length} alumnos</span>
+                               <button class="btn-mini" data-manage-assignment="${B(n.id)}" data-unit-group="${B(r)}">Alumnos</button>
+                               <button class="btn-mini danger" data-close-assignment="${B(n.id)}">Cerrar</button>`:n&&n.status===`closed`?`<span class="pill pill-red">Cerrada</span>
+                                 <button class="btn-mini" data-reopen-assignment="${B(n.id)}">Reabrir</button>`:r?`<button class="btn-mini primary" data-activate-unit="${B(t.id)}:${B(u)}" data-unit-group="${B(r)}">Activar</button>`:`<span class="pill">Sin activar</span>`}
+                        </div>
+                        <div class="unit-students">
+                          ${o.length?o.map(e=>`
+                            <span class="student-chip ${e.status===`completed`||e.status===`mastered`?`done`:e.status===`in_progress`?`progress`:`todo`}">
+                              ${B(e.name||e.code)} ${e.status===`completed`||e.status===`mastered`?`✓`:e.status===`in_progress`?`…`:`·`}${e.accuracy==null?``:` ${Math.round(e.accuracy)}%`}
+                            </span>
+                          `).join(``):`<span class="subject-meta">Sin avance registrado</span>`}
+                        </div>
+                      </div>
+                    `}).join(``)||`<p class="subject-empty">Esta materia todavía no tiene unidades publicadas.</p>`}
                 </div>
-                <div class="unit-students">
-                  ${o.length?o.map(e=>`
-                    <span class="student-chip ${e.status===`completed`||e.status===`mastered`?`done`:e.status===`in_progress`?`progress`:`todo`}">
-                      ${B(e.name||e.code)} ${e.status===`completed`||e.status===`mastered`?`✓`:e.status===`in_progress`?`…`:`·`}${e.accuracy==null?``:` ${Math.round(e.accuracy)}%`}
-                    </span>
-                  `).join(``):`<span class="muted"><small>Sin avance registrado</small></span>`}
-                </div>
-              </div>
-            `}).join(``)}
+              </section>
 
-          <span class="card-label">Exámenes y tareas</span>
-          ${(t.assessments||[]).map(e=>`
-            <div class="assessment-box" data-assessment-box="${B(e.id)}">
-              <div class="section-title">
-                <div>
-                  <strong>${B(e.title)}</strong>
-                  <div class="muted"><small>${B(ve[e.type]||e.type)} · sobre ${e.max} · ${B(e.date?q(String(e.date).slice(0,10)):`sin fecha`)}</small></div>
+              <section class="subject-block">
+                <div class="subject-block-head">
+                  <span class="card-label">Exámenes y tareas</span>
+                  <span class="pill">${s.length}</span>
                 </div>
-                <button class="btn-mini" data-toggle-grades="${B(e.id)}">Calificar</button>
-              </div>
-              <div class="grades-editor hidden" data-grades-editor="${B(e.id)}">
-                ${i.map(t=>{let n=(e.grades||[]).find(e=>e.student===t.student_code);return`
-                    <div class="grade-row">
-                      <span>${B(t.full_name)}</span>
-                      <input type="number" step="0.1" min="0" max="${B(e.max)}" value="${n?B(n.score??``):``}" data-grade-student="${B(t.id)}" placeholder="—">
-                      <button class="btn-mini primary" data-save-grade="${B(e.id)}" data-student="${B(t.id)}">Guardar</button>
-                    </div>
-                  `}).join(``)}
-              </div>
+                ${s.length?`
+                  <div class="assessment-list">
+                    ${s.map(e=>`
+                      <div class="assessment-box" data-assessment-box="${B(e.id)}">
+                        <div class="assessment-head">
+                          <div>
+                            <strong>${B(e.title)}</strong>
+                            <div class="assessment-meta">${B(ve[e.type]||e.type)} · sobre ${e.max} · ${B(e.date?q(String(e.date).slice(0,10)):`sin fecha`)}</div>
+                          </div>
+                          <button class="btn-mini" data-toggle-grades="${B(e.id)}">Calificar</button>
+                        </div>
+                        <div class="grades-editor hidden" data-grades-editor="${B(e.id)}">
+                          <div class="grades-editor-head"><span>Alumno</span><span>Nota</span><span></span></div>
+                          ${i.map(t=>{let n=(e.grades||[]).find(e=>e.student===t.student_code);return`
+                              <div class="grade-row">
+                                <span>${B(t.full_name)}</span>
+                                <input type="number" step="0.1" min="0" max="${B(e.max)}" value="${n?B(n.score??``):``}" data-grade-student="${B(t.id)}" placeholder="—">
+                                <button class="btn-mini primary" data-save-grade="${B(e.id)}" data-student="${B(t.id)}">Guardar</button>
+                              </div>
+                            `}).join(``)}
+                        </div>
+                      </div>
+                    `).join(``)}
+                  </div>
+                `:`<p class="subject-empty">Sin exámenes ni tareas en esta materia.</p>`}
+
+                ${r?`
+                  <details class="admin-details assessment-create">
+                    <summary>+ Nueva evaluación (examen, tarea, proyecto…)</summary>
+                    <form class="form form-grid" data-create-assessment="${B(t.id)}" data-group="${B(r)}">
+                      <label class="field field-wide"><span>Nombre</span><input name="name" required placeholder="Examen parcial 1"></label>
+                      <label class="field">
+                        <span>Tipo</span>
+                        <select name="type">
+                          ${Object.entries(ve).map(([e,t])=>`<option value="${e}">${B(t)}</option>`).join(``)}
+                        </select>
+                      </label>
+                      <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" step="0.1" value="10" required></label>
+                      <label class="field"><span>Fecha</span><input name="assessment_date" type="date"></label>
+                      <label class="field"><span>Trimestre</span>
+                        <select name="term_id">${o.map(e=>`<option value="${B(e.id)}">${B(e.name)}</option>`).join(``)}</select>
+                      </label>
+                      <div class="row form-grid-actions">
+                        <button class="btn primary" type="submit">Crear evaluación</button>
+                      </div>
+                    </form>
+                  </details>
+                `:``}
+              </section>
             </div>
-          `).join(``)||`<p class="empty-state">Sin exámenes ni tareas en esta materia.</p>`}
-
-          ${r?`
-            <details class="admin-details">
-              <summary>Nueva evaluación (examen, tarea, proyecto…)</summary>
-              <form class="form" data-create-assessment="${B(t.id)}" data-group="${B(r)}">
-                <label class="field"><span>Nombre</span><input name="name" required placeholder="Examen parcial 1"></label>
-                <label class="field">
-                  <span>Tipo</span>
-                  <select name="type">
-                    ${Object.entries(ve).map(([e,t])=>`<option value="${e}">${B(t)}</option>`).join(``)}
-                  </select>
-                </label>
-                <div class="row">
-                  <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" step="0.1" value="10" required></label>
-                  <label class="field"><span>Fecha</span><input name="assessment_date" type="date"></label>
-                  <label class="field"><span>Trimestre</span>
-                    <select name="term_id">${o.map(e=>`<option value="${B(e.id)}">${B(e.name)}</option>`).join(``)}</select>
-                  </label>
-                </div>
-                <button class="btn primary" type="submit">Crear evaluación</button>
-              </form>
-            </details>
-          `:``}
-          </div>
-        </article>
-      `}).join(``)}
+          </article>
+        `}).join(``)}
+    </div>
   `:`
       <div class="section-title"><div><span class="card-label">Materias</span><h2>Contenido</h2></div></div>
       <article class="card wide"><p class="empty-state">Aún no hay materias activas con contenido.</p></article>
