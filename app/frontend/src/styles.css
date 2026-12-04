@@ -1127,25 +1127,143 @@ pre code {
 
 /* ---------------- Configuración de grupos ---------------- */
 
-.group-config-grid {
+.section-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-create-card .card-heading {
+  align-items: center;
+}
+
+.group-create-card .dash-hint {
+  margin: 8px 0 0;
+}
+
+.form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin-top: 14px;
 }
 
-.group-schedule-form {
-  padding: 14px;
+.form-grid-actions {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.group-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.group-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px -12px rgba(47, 109, 246, 0.8);
+}
+
+.group-title {
+  min-width: 0;
+}
+
+.group-title h2 {
+  margin: 2px 0 0;
+  font-size: clamp(18px, 2.4vw, 21px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.group-title small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.group-head-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.group-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group-fact strong {
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.group-config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.group-schedule-form,
+.group-exam-box {
+  padding: 16px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel-2);
+}
+
+.group-schedule-form {
+  align-content: start;
 }
 
 .weekday-picker {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 10px 0;
+  margin: 10px 0 4px;
 }
 
 .weekday-chip {
@@ -1162,13 +1280,19 @@ pre code {
 
 .weekday-chip span {
   display: inline-block;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--panel);
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.weekday-chip:hover span {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  color: var(--text);
 }
 
 .weekday-chip input:checked + span {
@@ -1182,20 +1306,48 @@ pre code {
   outline-offset: 2px;
 }
 
-.group-exam-box {
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel-2);
+.group-schedule-form .row {
+  margin-top: 10px;
+}
+
+.group-schedule-form .field {
+  flex: 1 1 120px;
+}
+
+.group-schedule-form .btn {
+  justify-self: start;
+}
+
+.group-exam-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .group-exam-box h3 {
-  margin: 6px 0;
+  margin: 10px 0 0;
   font-size: 18px;
 }
 
+.group-exam-box .muted {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
 .group-exam-box .btn {
-  margin-top: 10px;
+  margin-top: 12px;
+}
+
+.group-exam-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.group-exam-note strong {
+  color: var(--text);
 }
 
 .group-meta {
@@ -1208,36 +1360,9 @@ pre code {
 }
 
 @media (max-width: 720px) {
+  .form-grid,
   .group-config-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .welcome {
-    align-items: flex-start;
-  }
-
-  .panel {
-    padding: 20px;
-  }
-
-  .mode-tabs {
-    flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
 

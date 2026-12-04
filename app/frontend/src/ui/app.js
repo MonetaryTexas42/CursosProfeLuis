@@ -3283,17 +3283,22 @@ function staffGroupsTabMarkup(data) {
         <span class="card-label">Configuración</span>
         <h2>Grupos y horarios</h2>
       </div>
-      <span class="pill ${globalExamEnabled ? 'success' : ''}">
-        Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'}
-      </span>
+      <div class="section-title-actions">
+        <span class="pill info">${groups.length} ${groups.length === 1 ? 'grupo' : 'grupos'}</span>
+        <span class="pill ${globalExamEnabled ? 'success' : 'pill-amber'}">
+          Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'}
+        </span>
+      </div>
     </div>
 
     ${isAdmin ? `
-      <article class="card wide">
+      <article class="card group-create-card">
         <div class="card-heading">
           <div><span class="card-label">Alta</span><h2>Nuevo grupo</h2></div>
+          <span class="pill">Administración</span>
         </div>
-        <form class="form" id="create-group-form">
+        <p class="dash-hint">Crea el grupo y asigna un profesor. Después podrás ajustar su horario y su examen.</p>
+        <form class="form form-grid" id="create-group-form">
           <label class="field">
             <span>Nombre del grupo</span>
             <input name="name" autocomplete="off" placeholder="Ej. Grupo C" required>
@@ -3315,70 +3320,87 @@ function staffGroupsTabMarkup(data) {
             <span>Año escolar</span>
             <input value="${escapeHtml(data.activeYear?.name || data.year?.name || 'Activo')}" disabled>
           </label>
-          <div class="row">
+          <div class="row form-grid-actions">
             <button class="btn primary" type="submit">Crear grupo</button>
           </div>
         </form>
       </article>
     ` : ''}
 
-    ${groups.length ? groups.map((group) => `
-      <article class="card wide" data-group-id="${escapeHtml(group.id)}">
-        <div class="card-heading">
-          <div>
-            <span class="card-label">Grupo</span>
-            <h2>${escapeHtml(group.name)}</h2>
-            <small>${escapeHtml([group.level, group.teacher_name].filter(Boolean).join(' · ') || 'Sin nivel asignado')}</small>
-          </div>
-          <span class="pill ${group.active === false ? '' : 'success'}">${group.active === false ? 'Inactivo' : 'Activo'}</span>
-        </div>
+    ${groups.length ? groups.map((group) => {
+      const studentCount = (group.students || []).length;
+      const examOn = globalExamEnabled && Boolean(group.exam_enabled);
+      const initial = String(group.name || 'G').trim().slice(0, 1).toUpperCase();
+      const attemptsLabel = Number(group.max_attempts) > 0 ? Number(group.max_attempts) : '∞';
 
-        <div class="group-config-grid">
-          <form class="form group-schedule-form" data-group-schedule-form="${escapeHtml(group.id)}">
-            <span class="card-label">Horario</span>
-            <div class="weekday-picker" role="group" aria-label="Días de la semana">
-              ${WEEKDAY_LABELS.map((label, index) => {
-                const checked = Array.isArray(group.schedule_days) && group.schedule_days.includes(index);
-                return `
-                  <label class="weekday-chip">
-                    <input type="checkbox" name="days" value="${index}" ${checked ? 'checked' : ''}>
-                    <span>${label}</span>
-                  </label>
-                `;
-              }).join('')}
+      return `
+        <article class="card group-card" data-group-id="${escapeHtml(group.id)}">
+          <div class="group-head">
+            <div class="group-identity">
+              <span class="group-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
+              <div class="group-title">
+                <span class="card-label">Grupo</span>
+                <h2>${escapeHtml(group.name)}</h2>
+                <small>${escapeHtml([group.level, group.teacher_name].filter(Boolean).join(' · ') || 'Sin nivel asignado')}</small>
+              </div>
             </div>
-            <div class="row">
-              <label class="field">
-                <span>Desde</span>
-                <input name="start" type="time" value="${escapeHtml(String(group.schedule_start || '').slice(0, 5))}">
-              </label>
-              <label class="field">
-                <span>Hasta</span>
-                <input name="end" type="time" value="${escapeHtml(String(group.schedule_end || '').slice(0, 5))}">
-              </label>
+            <div class="group-head-pills">
+              <span class="pill ${group.active === false ? '' : 'success'}">${group.active === false ? 'Inactivo' : 'Activo'}</span>
+              <span class="pill ${examOn ? 'success' : 'pill-amber'}">🎓 ${examOn ? 'Examen activo' : 'Examen cerrado'}</span>
             </div>
-            <button class="btn primary" type="submit">Guardar horario</button>
-          </form>
-
-          <div class="group-exam-box">
-            <span class="card-label">Examen final</span>
-            <h3>Español</h3>
-            <p class="muted">${globalExamEnabled
-              ? 'El interruptor global está activo. Puedes permitir o bloquear el examen para este grupo.'
-              : 'El interruptor global está inactivo: aunque actives el grupo, el examen seguirá cerrado.'}</p>
-            <button class="btn ${group.exam_enabled ? 'ghost' : 'primary'}" data-toggle-group-exam="${escapeHtml(group.id)}" data-enabled="${group.exam_enabled ? '1' : '0'}">
-              ${group.exam_enabled ? 'Desactivar para este grupo' : 'Activar para este grupo'}
-            </button>
-            <p class="muted"><small>Intentos: <strong>${Number(group.max_attempts) || 0 || '∞'}</strong> · Configúralos en la pestaña Exámenes.</small></p>
           </div>
-        </div>
 
-        <div class="group-meta">
-          <span><strong>${(group.students || []).length}</strong> ${(group.students || []).length === 1 ? 'alumna' : 'alumnos'}</span>
-          <span>Horario: ${escapeHtml(scheduleLabel(group))}</span>
-        </div>
-      </article>
-    `).join('') : `
+          <div class="group-facts">
+            <span class="group-fact"><strong>${studentCount}</strong> ${studentCount === 1 ? 'alumno' : 'alumnos'}</span>
+            <span class="group-fact">🕘 ${escapeHtml(scheduleLabel(group))}</span>
+            <span class="group-fact">🎯 <strong>${attemptsLabel}</strong> ${attemptsLabel === 1 ? 'intento' : 'intentos'}</span>
+          </div>
+
+          <div class="group-config-grid">
+            <form class="form group-schedule-form" data-group-schedule-form="${escapeHtml(group.id)}">
+              <span class="card-label">Horario</span>
+              <div class="weekday-picker" role="group" aria-label="Días de la semana">
+                ${WEEKDAY_LABELS.map((label, index) => {
+                  const checked = Array.isArray(group.schedule_days) && group.schedule_days.includes(index);
+                  return `
+                    <label class="weekday-chip">
+                      <input type="checkbox" name="days" value="${index}" ${checked ? 'checked' : ''}>
+                      <span>${label}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Desde</span>
+                  <input name="start" type="time" value="${escapeHtml(String(group.schedule_start || '').slice(0, 5))}">
+                </label>
+                <label class="field">
+                  <span>Hasta</span>
+                  <input name="end" type="time" value="${escapeHtml(String(group.schedule_end || '').slice(0, 5))}">
+                </label>
+              </div>
+              <button class="btn primary" type="submit">Guardar horario</button>
+            </form>
+
+            <div class="group-exam-box">
+              <div class="group-exam-head">
+                <span class="card-label">Examen final</span>
+                <span class="pill ${group.exam_enabled ? 'success' : ''}">${group.exam_enabled ? 'Habilitado' : 'Bloqueado'}</span>
+              </div>
+              <h3>Español</h3>
+              <p class="muted">${globalExamEnabled
+                ? 'El interruptor global está activo. Puedes permitir o bloquear el examen para este grupo.'
+                : 'El interruptor global está inactivo: aunque actives el grupo, el examen seguirá cerrado.'}</p>
+              <button class="btn ${group.exam_enabled ? 'ghost' : 'primary'}" data-toggle-group-exam="${escapeHtml(group.id)}" data-enabled="${group.exam_enabled ? '1' : '0'}">
+                ${group.exam_enabled ? 'Desactivar para este grupo' : 'Activar para este grupo'}
+              </button>
+              <p class="group-exam-note">Intentos: <strong>${attemptsLabel}</strong> · Configúralos en la pestaña 🎓 Exámenes.</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('') : `
       <article class="card wide"><p class="empty-state">Todavía no hay grupos. Crea el primero para iniciar el piloto.</p></article>
     `}
   `;
