@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-KAQTHjqJ.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-DuRjwUyl.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1010,32 +1010,40 @@ npm run dev</code></pre>
       `}).join(``):`
       <article class="card wide"><p class="empty-state">Todavía no hay grupos. Crea el primero para iniciar el piloto.</p></article>
     `}
-  `}function Ft(e){let t=e.students||[],n=new Map((e.overview?.scores?.students||[]).map(e=>[e.code,e]));return t.length?`
+  `}function Ft(e){let t=e.students||[],n=new Map((e.overview?.scores?.students||[]).map(e=>[e.code,e])),r=new Set(t.map(e=>e.group_name).filter(Boolean)).size,i=t.map(e=>Number(n.get(e.student_code)?.score)).filter(e=>Number.isFinite(e)),a=i.length?Math.round(i.reduce((e,t)=>e+t,0)/i.length):null;return t.length?`
     <div class="section-title">
       <div>
         <span class="card-label">Alumnos</span>
-        <h2>${t.length} ${t.length===1?`alumna inscrita`:`alumnos inscritos`}</h2>
+        <h2>${t.length} ${t.length===1?`alumno inscrito`:`alumnos inscritos`}</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill info">${r} ${r===1?`grupo`:`grupos`}</span>
+        <span class="pill ${a==null?``:`success`}">
+          ${a==null?`Sin promedio`:`Promedio: ${a}`}
+        </span>
       </div>
     </div>
 
     <div class="student-cards">
-      ${t.map(e=>{let t=n.get(e.student_code)||{},r=t.score??0;return`
-          <article class="student-card">
-            <div class="student-card-head">
-              <div class="avatar-big">${B((e.full_name||`A`).slice(0,1).toUpperCase())}</div>
-              <span class="score-ring ${kt(r)}" title="Score general">${r}</span>
+      ${t.map(e=>{let t=n.get(e.student_code)||{},r=t.score??0,i=t.absences??0;return`
+          <article class="student-card" data-student-id="${B(e.id)}">
+            <div class="student-card-body">
+              <div class="student-card-head">
+                <div class="avatar-big">${B((e.full_name||`A`).slice(0,1).toUpperCase())}</div>
+                <span class="score-ring ${kt(r)}" title="Score general">${r}</span>
+              </div>
+              <div class="student-card-copy">
+                <strong>${B(e.full_name)}</strong>
+                <small><span class="student-code">${B(e.student_code)}</span> · ${B(e.group_name||`Sin grupo`)}</small>
+              </div>
+              <div class="student-mini-stats">
+                <span class="pill violet">⚡ ${t.xp??0} XP</span>
+                <span class="pill success">📚 ${t.units_done??0}/${t.units_total??`—`}</span>
+                ${t.accuracy==null?``:`<span class="pill info">🎯 ${Math.round(t.accuracy)}%</span>`}
+                <span class="pill ${i>0?`danger`:``}">Faltas: ${i}</span>
+              </div>
             </div>
-            <div>
-              <strong>${B(e.full_name)}</strong>
-              <div class="muted"><small>${B(e.student_code)} · ${B(e.group_name||`Sin grupo`)}</small></div>
-            </div>
-            <div class="student-mini-stats">
-              <span class="pill pill-pink">⚡ ${t.xp??0} XP</span>
-              <span class="pill pill-green">📚 ${t.units_done??0}/${t.units_total??`—`}</span>
-              ${t.accuracy==null?``:`<span class="pill pill-blue">🎯 ${Math.round(t.accuracy)}%</span>`}
-              <span class="pill ${(t.absences??0)>0?`pill-red`:``}">Faltas: ${t.absences??0}</span>
-            </div>
-            <button class="btn ghost" data-ficha-toggle="${B(e.id)}">Ver ficha completa</button>
+            <button class="btn ghost student-card-action" data-ficha-toggle="${B(e.id)}">Ver ficha completa</button>
           </article>
         `}).join(``)}
     </div>
@@ -1155,11 +1163,13 @@ npm run dev</code></pre>
       <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
     </article>
   `}function Lt(e){let t=e.groups||[],n=e.kind===`admin`;return`
-    <article class="card wide">
+    <article class="card wide create-student-card">
       <div class="card-heading">
         <div><span class="card-label">Alta</span><h2>Nuevo alumno</h2></div>
+        <span class="pill">Cuenta directa</span>
       </div>
-      <form class="form" ${n?`id="admin-create-student-form"`:``} ${n?``:`data-create-student-group="${B(t[0]?.id||``)}"`}>
+      <p class="dash-hint">Crea el acceso del alumno con una contraseña temporal. Podrá cambiarla al entrar.</p>
+      <form class="form form-grid" ${n?`id="admin-create-student-form"`:``} ${n?``:`data-create-student-group="${B(t[0]?.id||``)}"`}>
         ${n?`
           <label class="field">
             <span>Grupo</span>
@@ -1176,18 +1186,18 @@ npm run dev</code></pre>
           <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
         </label>
         <label class="field">
-          <span>Usuario (opcional — si lo dejas vacío, se genera del nombre)</span>
-          <input name="username" autocomplete="off" placeholder="ej. maria.lopez">
-        </label>
-        <label class="field">
-          <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
-          <input name="password" type="text" autocomplete="off" minlength="12" required>
+          <span>Usuario (opcional)</span>
+          <input name="username" autocomplete="off" placeholder="Si lo dejas vacío, se genera del nombre">
         </label>
         <label class="field">
           <span>Matrícula (opcional)</span>
           <input name="student_code" autocomplete="off" placeholder="ECO-2027-001">
         </label>
-        <div class="row">
+        <label class="field field-wide">
+          <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
+          <input name="password" type="text" autocomplete="off" minlength="12" required>
+        </label>
+        <div class="row form-grid-actions">
           <button class="btn primary" type="submit">Dar de alta</button>
         </div>
         <div class="create-student-result" data-create-result="${n?`admin`:`teacher`}"></div>
@@ -1196,7 +1206,7 @@ npm run dev</code></pre>
       <details class="admin-details" ${L.studentInvitation?`open`:``}>
         <summary>Invitar alumno (elige su propia contraseña)</summary>
         <p class="hint">Crea la cuenta y genera un enlace de un solo uso para que el alumno establezca su contraseña. Entrégalo por un canal seguro: vence en 72 h y no se puede reutilizar.</p>
-        <form class="form" data-invite-student-form data-invite-group-default="${B(t[0]?.id||``)}">
+        <form class="form form-grid" data-invite-student-form data-invite-group-default="${B(t[0]?.id||``)}">
           ${n?`
             <label class="field">
               <span>Grupo</span>
@@ -1213,14 +1223,14 @@ npm run dev</code></pre>
             <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
           </label>
           <label class="field">
-            <span>Usuario (opcional — si lo dejas vacío, se genera del nombre)</span>
-            <input name="username" autocomplete="off" placeholder="ej. maria.lopez">
+            <span>Usuario (opcional)</span>
+            <input name="username" autocomplete="off" placeholder="Si lo dejas vacío, se genera del nombre">
           </label>
           <label class="field">
             <span>Matrícula (opcional)</span>
             <input name="student_code" autocomplete="off" placeholder="ECO-2027-001">
           </label>
-          <div class="row">
+          <div class="row form-grid-actions">
             <button class="btn primary" type="submit">Generar invitación</button>
           </div>
           <div class="create-student-result" data-invite-student-result></div>
