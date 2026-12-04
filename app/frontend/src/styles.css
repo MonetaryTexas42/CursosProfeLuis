@@ -6622,3 +6622,376 @@ body.unit-assign-open {
   .voc-scale { grid-template-columns: repeat(5, minmax(42px, 1fr)); overflow-x: auto; }
   .voc-tab { padding: 8px 11px; font-size: 12px; }
 }
+
+/* ---------------- Materias v2 ---------------- */
+.subject-board {
+  display: grid;
+  gap: 16px;
+}
+
+.subjects-actions .subject-group-picker {
+  min-width: 150px;
+  gap: 3px;
+}
+
+.subject-group-picker span {
+  font-size: 11px;
+}
+
+.subject-group-picker select {
+  height: 38px;
+  border-radius: 10px;
+}
+
+.board-subject {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.subject-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.subject-toggle:hover {
+  background: var(--soft-row);
+}
+
+.subject-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+.subject-toggle .chev {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.board-subject.collapsed .subject-toggle .chev {
+  transform: rotate(-90deg);
+}
+
+.subject-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--subject-color, var(--brand)) 15%, transparent);
+  color: var(--subject-color, var(--brand));
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.subject-identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.subject-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.subject-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.subject-head-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.board-subject .board-body {
+  display: grid;
+  gap: 22px;
+  padding: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.board-subject.collapsed .board-body {
+  display: none;
+}
+
+.subject-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.unit-list,
+.assessment-list {
+  display: grid;
+  gap: 10px;
+}
+
+.board-unit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+
+.unit-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--info-soft);
+  color: var(--info);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.unit-main {
+  min-width: 0;
+}
+
+.unit-main strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.unit-main small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.unit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.unit-students {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.student-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-chip.done {
+  border-color: transparent;
+  background: var(--success-soft);
+  color: var(--good);
+}
+
+.student-chip.progress {
+  border-color: transparent;
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.student-chip.todo {
+  color: var(--muted);
+}
+
+.assessment-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+
+.assessment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.assessment-head strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.assessment-meta {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.assessment-head .btn-mini {
+  flex: none;
+}
+
+.grades-editor {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.grades-editor-head,
+.grade-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.grades-editor-head {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.grade-row {
+  font-size: 13px;
+}
+
+.grade-row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grade-row input {
+  width: 100%;
+  height: 38px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  text-align: right;
+}
+
+.grade-row .btn-mini {
+  min-height: 38px;
+}
+
+.assessment-create {
+  margin-top: 12px;
+  border-style: solid;
+  border-radius: 14px;
+}
+
+.assessment-create summary {
+  color: var(--brand);
+}
+
+.subject-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .subject-toggle {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .subject-head-pills {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 66px;
+  }
+
+  .board-subject .board-body {
+    padding: 14px;
+  }
+
+  .board-unit {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .unit-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .subject-head-pills {
+    padding-left: 0;
+  }
+
+  .grades-editor-head,
+  .grade-row {
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
+
+  .grades-editor-head span:last-child {
+    display: none;
+  }
+
+  .grade-row .btn-mini {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .assessment-head .btn-mini {
+    width: 100%;
+  }
+}

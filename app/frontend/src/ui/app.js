@@ -3775,6 +3775,9 @@ function staffSubjectsTabMarkup(data) {
   }
 
   const termOptions = data.terms || [];
+  const totalUnits = subjects.reduce((sum, subject) => sum + (subject.units || []).length, 0);
+  const totalAssessments = subjects.reduce((sum, subject) => sum + (subject.assessments || []).length, 0);
+  const selectedGroup = groups.find((group) => group.id === groupId);
 
   if (!subjects.length) {
     return `
@@ -3789,129 +3792,153 @@ function staffSubjectsTabMarkup(data) {
         <span class="card-label">Materias</span>
         <h2>Unidades, exámenes y calificaciones</h2>
       </div>
-      <div class="row">
+      <div class="section-title-actions subjects-actions">
         ${groups.length > 1 ? `
-          <label class="field inline-field">
+          <label class="field inline-field subject-group-picker">
             <span>Grupo</span>
-            <select data-subjects-group>
+            <select data-subjects-group aria-label="Seleccionar grupo">
               ${groups.map((group) => `<option value="${escapeHtml(group.id)}" ${group.id === groupId ? 'selected' : ''}>${escapeHtml(group.name)}</option>`).join('')}
             </select>
           </label>
-        ` : ''}
-        <span class="pill">${subjects.length} materias</span>
+        ` : selectedGroup ? `<span class="pill">${escapeHtml(selectedGroup.name)}</span>` : ''}
+        <span class="pill info">${subjects.length} materias</span>
+        <span class="pill">${totalUnits} unidades</span>
+        <span class="pill">${totalAssessments} evaluaciones</span>
       </div>
     </div>
 
-    ${subjects.map((subject) => {
-      const assignments = [];
-      for (const unit of subject.units || []) {
-        const assignment = assignmentsByUnit.get(unit.id);
-        if (assignment) assignments.push(assignment);
-      }
-      const collapsed = state.collapsedSubjects.has(subject.id);
-      return `
-        <article class="board-subject ${collapsed ? 'collapsed' : ''}" style="border-left: 5px solid ${escapeHtml(subject.color || '#5b8cff')}">
-          <div class="board-head">
-            <button class="board-toggle" data-subject-toggle="${escapeHtml(subject.id)}" aria-expanded="${collapsed ? 'false' : 'true'}" title="${collapsed ? 'Mostrar' : 'Ocultar'} ${escapeHtml(subject.name)}">
+    <div class="subject-board">
+      ${subjects.map((subject) => {
+        const units = subject.units || [];
+        const assessments = subject.assessments || [];
+        const collapsed = state.collapsedSubjects.has(subject.id);
+        const color = subject.color || '#5b8cff';
+        const initial = String(subject.name || 'M').trim().slice(0, 1).toUpperCase();
+        return `
+          <article class="board-subject ${collapsed ? 'collapsed' : ''}" style="--subject-color: ${escapeHtml(color)}; border-left: 5px solid ${escapeHtml(color)}">
+            <button class="board-head subject-toggle" type="button" data-subject-toggle="${escapeHtml(subject.id)}" aria-expanded="${collapsed ? 'false' : 'true'}" title="${collapsed ? 'Mostrar' : 'Ocultar'} ${escapeHtml(subject.name)}">
               <span class="chev" aria-hidden="true">▾</span>
-              <h3 style="margin:0">${escapeHtml(subject.name)}</h3>
+              <span class="subject-avatar" style="--subject-color: ${escapeHtml(color)}" aria-hidden="true">${escapeHtml(initial)}</span>
+              <span class="subject-identity">
+                <span class="subject-name">${escapeHtml(subject.name)}</span>
+                <span class="subject-meta">${units.length} ${units.length === 1 ? 'unidad' : 'unidades'} · ${assessments.length} ${assessments.length === 1 ? 'evaluación' : 'evaluaciones'}</span>
+              </span>
+              <span class="subject-head-pills">
+                <span class="pill">${units.length} unidades</span>
+                <span class="pill info">${assessments.length} evaluaciones</span>
+              </span>
             </button>
-            <span class="pill">${(subject.units || []).length} unidades</span>
-            <span class="pill">${(subject.assessments || []).length} evaluaciones</span>
-          </div>
 
-          <div class="board-body" data-subject-body="${escapeHtml(subject.id)}">
-          <span class="card-label">Unidades (orden del curso)</span>
-          ${(subject.units || []).map((unit) => {
-            const assignment = assignmentsByUnit.get(unit.id);
-            const unitStudents = unit.students || [];
-            const groupStudents = students.filter((student) => student.group_id === groupId);
-            const excluded = (assignment?.overrides || []).filter((override) => override.status === 'closed').length;
-            const activeCount = Math.max(0, groupStudents.length - excluded);
-            const versionId = unitVersionId(data, unit.id);
-            return `
-              <div class="board-unit">
-                <span class="pill pill-blue">U${String(unit.num).padStart(2, '0')}</span>
-                <div>
-                  <strong>${escapeHtml(unit.title)}</strong>
-                  <div class="muted"><small>${unit.estimated ? `${unit.estimated} min` : ''}</small></div>
+            <div class="board-body" data-subject-body="${escapeHtml(subject.id)}">
+              <section class="subject-block">
+                <div class="subject-block-head">
+                  <span class="card-label">Unidades (orden del curso)</span>
+                  <span class="pill">${units.length}</span>
                 </div>
-                <div class="row">
-                  ${assignment && assignment.status === 'active'
-                    ? `<span class="pill success">Activa</span>
-                       <span class="pill">${activeCount}/${groupStudents.length} alumnos</span>
-                       <button class="btn-mini" data-manage-assignment="${escapeHtml(assignment.id)}" data-unit-group="${escapeHtml(groupId)}">Alumnos</button>
-                       <button class="btn-mini danger" data-close-assignment="${escapeHtml(assignment.id)}">Cerrar</button>`
-                    : assignment && assignment.status === 'closed'
-                      ? `<span class="pill pill-red">Cerrada</span>
-                         <button class="btn-mini" data-reopen-assignment="${escapeHtml(assignment.id)}">Reabrir</button>`
-                      : groupId
-                        ? `<button class="btn-mini primary" data-activate-unit="${escapeHtml(unit.id)}:${escapeHtml(versionId)}" data-unit-group="${escapeHtml(groupId)}">Activar</button>`
-                        : '<span class="pill">Sin activar</span>'
-                  }
+                <div class="unit-list">
+                  ${units.map((unit) => {
+                    const assignment = assignmentsByUnit.get(unit.id);
+                    const unitStudents = unit.students || [];
+                    const groupStudents = students.filter((student) => student.group_id === groupId);
+                    const excluded = (assignment?.overrides || []).filter((override) => override.status === 'closed').length;
+                    const activeCount = Math.max(0, groupStudents.length - excluded);
+                    const versionId = unitVersionId(data, unit.id);
+                    return `
+                      <div class="board-unit">
+                        <span class="unit-number">U${String(unit.num).padStart(2, '0')}</span>
+                        <div class="unit-main">
+                          <strong>${escapeHtml(unit.title)}</strong>
+                          <small>${unit.estimated ? `⏱ ${unit.estimated} min` : 'Sin duración estimada'}</small>
+                        </div>
+                        <div class="unit-actions">
+                          ${assignment && assignment.status === 'active'
+                            ? `<span class="pill success">Activa</span>
+                               <span class="pill">${activeCount}/${groupStudents.length} alumnos</span>
+                               <button class="btn-mini" data-manage-assignment="${escapeHtml(assignment.id)}" data-unit-group="${escapeHtml(groupId)}">Alumnos</button>
+                               <button class="btn-mini danger" data-close-assignment="${escapeHtml(assignment.id)}">Cerrar</button>`
+                            : assignment && assignment.status === 'closed'
+                              ? `<span class="pill pill-red">Cerrada</span>
+                                 <button class="btn-mini" data-reopen-assignment="${escapeHtml(assignment.id)}">Reabrir</button>`
+                              : groupId
+                                ? `<button class="btn-mini primary" data-activate-unit="${escapeHtml(unit.id)}:${escapeHtml(versionId)}" data-unit-group="${escapeHtml(groupId)}">Activar</button>`
+                                : '<span class="pill">Sin activar</span>'
+                          }
+                        </div>
+                        <div class="unit-students">
+                          ${unitStudents.length ? unitStudents.map((row) => `
+                            <span class="student-chip ${row.status === 'completed' || row.status === 'mastered' ? 'done' : row.status === 'in_progress' ? 'progress' : 'todo'}">
+                              ${escapeHtml(row.name || row.code)} ${row.status === 'completed' || row.status === 'mastered' ? '✓' : row.status === 'in_progress' ? '…' : '·'}${row.accuracy != null ? ` ${Math.round(row.accuracy)}%` : ''}
+                            </span>
+                          `).join('') : '<span class="subject-meta">Sin avance registrado</span>'}
+                        </div>
+                      </div>
+                    `;
+                  }).join('') || '<p class="subject-empty">Esta materia todavía no tiene unidades publicadas.</p>'}
                 </div>
-                <div class="unit-students">
-                  ${unitStudents.length ? unitStudents.map((row) => `
-                    <span class="student-chip ${row.status === 'completed' || row.status === 'mastered' ? 'done' : row.status === 'in_progress' ? 'progress' : 'todo'}">
-                      ${escapeHtml(row.name || row.code)} ${row.status === 'completed' || row.status === 'mastered' ? '✓' : row.status === 'in_progress' ? '…' : '·'}${row.accuracy != null ? ` ${Math.round(row.accuracy)}%` : ''}
-                    </span>
-                  `).join('') : '<span class="muted"><small>Sin avance registrado</small></span>'}
-                </div>
-              </div>
-            `;
-          }).join('')}
+              </section>
 
-          <span class="card-label">Exámenes y tareas</span>
-          ${(subject.assessments || []).map((assessment) => `
-            <div class="assessment-box" data-assessment-box="${escapeHtml(assessment.id)}">
-              <div class="section-title">
-                <div>
-                  <strong>${escapeHtml(assessment.title)}</strong>
-                  <div class="muted"><small>${escapeHtml(assessmentTypeLabels[assessment.type] || assessment.type)} · sobre ${assessment.max} · ${escapeHtml(assessment.date ? formatDate(String(assessment.date).slice(0, 10)) : 'sin fecha')}</small></div>
+              <section class="subject-block">
+                <div class="subject-block-head">
+                  <span class="card-label">Exámenes y tareas</span>
+                  <span class="pill">${assessments.length}</span>
                 </div>
-                <button class="btn-mini" data-toggle-grades="${escapeHtml(assessment.id)}">Calificar</button>
-              </div>
-              <div class="grades-editor hidden" data-grades-editor="${escapeHtml(assessment.id)}">
-                ${students.map((student) => {
-                  const grade = (assessment.grades || []).find((item) => item.student === student.student_code);
-                  return `
-                    <div class="grade-row">
-                      <span>${escapeHtml(student.full_name)}</span>
-                      <input type="number" step="0.1" min="0" max="${escapeHtml(assessment.max)}" value="${grade ? escapeHtml(grade.score ?? '') : ''}" data-grade-student="${escapeHtml(student.id)}" placeholder="—">
-                      <button class="btn-mini primary" data-save-grade="${escapeHtml(assessment.id)}" data-student="${escapeHtml(student.id)}">Guardar</button>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+                ${assessments.length ? `
+                  <div class="assessment-list">
+                    ${assessments.map((assessment) => `
+                      <div class="assessment-box" data-assessment-box="${escapeHtml(assessment.id)}">
+                        <div class="assessment-head">
+                          <div>
+                            <strong>${escapeHtml(assessment.title)}</strong>
+                            <div class="assessment-meta">${escapeHtml(assessmentTypeLabels[assessment.type] || assessment.type)} · sobre ${assessment.max} · ${escapeHtml(assessment.date ? formatDate(String(assessment.date).slice(0, 10)) : 'sin fecha')}</div>
+                          </div>
+                          <button class="btn-mini" data-toggle-grades="${escapeHtml(assessment.id)}">Calificar</button>
+                        </div>
+                        <div class="grades-editor hidden" data-grades-editor="${escapeHtml(assessment.id)}">
+                          <div class="grades-editor-head"><span>Alumno</span><span>Nota</span><span></span></div>
+                          ${students.map((student) => {
+                            const grade = (assessment.grades || []).find((item) => item.student === student.student_code);
+                            return `
+                              <div class="grade-row">
+                                <span>${escapeHtml(student.full_name)}</span>
+                                <input type="number" step="0.1" min="0" max="${escapeHtml(assessment.max)}" value="${grade ? escapeHtml(grade.score ?? '') : ''}" data-grade-student="${escapeHtml(student.id)}" placeholder="—">
+                                <button class="btn-mini primary" data-save-grade="${escapeHtml(assessment.id)}" data-student="${escapeHtml(student.id)}">Guardar</button>
+                              </div>
+                            `;
+                          }).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : '<p class="subject-empty">Sin exámenes ni tareas en esta materia.</p>'}
+
+                ${groupId ? `
+                  <details class="admin-details assessment-create">
+                    <summary>+ Nueva evaluación (examen, tarea, proyecto…)</summary>
+                    <form class="form form-grid" data-create-assessment="${escapeHtml(subject.id)}" data-group="${escapeHtml(groupId)}">
+                      <label class="field field-wide"><span>Nombre</span><input name="name" required placeholder="Examen parcial 1"></label>
+                      <label class="field">
+                        <span>Tipo</span>
+                        <select name="type">
+                          ${Object.entries(assessmentTypeLabels).map(([value, label]) => `<option value="${value}">${escapeHtml(label)}</option>`).join('')}
+                        </select>
+                      </label>
+                      <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" step="0.1" value="10" required></label>
+                      <label class="field"><span>Fecha</span><input name="assessment_date" type="date"></label>
+                      <label class="field"><span>Trimestre</span>
+                        <select name="term_id">${termOptions.map((term) => `<option value="${escapeHtml(term.id)}">${escapeHtml(term.name)}</option>`).join('')}</select>
+                      </label>
+                      <div class="row form-grid-actions">
+                        <button class="btn primary" type="submit">Crear evaluación</button>
+                      </div>
+                    </form>
+                  </details>
+                ` : ''}
+              </section>
             </div>
-          `).join('') || '<p class="empty-state">Sin exámenes ni tareas en esta materia.</p>'}
-
-          ${groupId ? `
-            <details class="admin-details">
-              <summary>Nueva evaluación (examen, tarea, proyecto…)</summary>
-              <form class="form" data-create-assessment="${escapeHtml(subject.id)}" data-group="${escapeHtml(groupId)}">
-                <label class="field"><span>Nombre</span><input name="name" required placeholder="Examen parcial 1"></label>
-                <label class="field">
-                  <span>Tipo</span>
-                  <select name="type">
-                    ${Object.entries(assessmentTypeLabels).map(([value, label]) => `<option value="${value}">${escapeHtml(label)}</option>`).join('')}
-                  </select>
-                </label>
-                <div class="row">
-                  <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" step="0.1" value="10" required></label>
-                  <label class="field"><span>Fecha</span><input name="assessment_date" type="date"></label>
-                  <label class="field"><span>Trimestre</span>
-                    <select name="term_id">${termOptions.map((term) => `<option value="${escapeHtml(term.id)}">${escapeHtml(term.name)}</option>`).join('')}</select>
-                  </label>
-                </div>
-                <button class="btn primary" type="submit">Crear evaluación</button>
-              </form>
-            </details>
-          ` : ''}
-          </div>
-        </article>
-      `;
-    }).join('')}
+          </article>
+        `;
+      }).join('')}
+    </div>
   `;
 }
 
