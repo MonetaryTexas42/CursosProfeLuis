@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-CkcyVNQD.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-KAQTHjqJ.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -902,17 +902,22 @@ npm run dev</code></pre>
         <span class="card-label">Configuración</span>
         <h2>Grupos y horarios</h2>
       </div>
-      <span class="pill ${r?`success`:``}">
-        Examen global: ${r?`activo`:`inactivo`}
-      </span>
+      <div class="section-title-actions">
+        <span class="pill info">${n.length} ${n.length===1?`grupo`:`grupos`}</span>
+        <span class="pill ${r?`success`:`pill-amber`}">
+          Examen global: ${r?`activo`:`inactivo`}
+        </span>
+      </div>
     </div>
 
     ${t?`
-      <article class="card wide">
+      <article class="card group-create-card">
         <div class="card-heading">
           <div><span class="card-label">Alta</span><h2>Nuevo grupo</h2></div>
+          <span class="pill">Administración</span>
         </div>
-        <form class="form" id="create-group-form">
+        <p class="dash-hint">Crea el grupo y asigna un profesor. Después podrás ajustar su horario y su examen.</p>
+        <form class="form form-grid" id="create-group-form">
           <label class="field">
             <span>Nombre del grupo</span>
             <input name="name" autocomplete="off" placeholder="Ej. Grupo C" required>
@@ -934,65 +939,75 @@ npm run dev</code></pre>
             <span>Año escolar</span>
             <input value="${B(e.activeYear?.name||e.year?.name||`Activo`)}" disabled>
           </label>
-          <div class="row">
+          <div class="row form-grid-actions">
             <button class="btn primary" type="submit">Crear grupo</button>
           </div>
         </form>
       </article>
     `:``}
 
-    ${n.length?n.map(e=>`
-      <article class="card wide" data-group-id="${B(e.id)}">
-        <div class="card-heading">
-          <div>
-            <span class="card-label">Grupo</span>
-            <h2>${B(e.name)}</h2>
-            <small>${B([e.level,e.teacher_name].filter(Boolean).join(` · `)||`Sin nivel asignado`)}</small>
-          </div>
-          <span class="pill ${e.active===!1?``:`success`}">${e.active===!1?`Inactivo`:`Activo`}</span>
-        </div>
-
-        <div class="group-config-grid">
-          <form class="form group-schedule-form" data-group-schedule-form="${B(e.id)}">
-            <span class="card-label">Horario</span>
-            <div class="weekday-picker" role="group" aria-label="Días de la semana">
-              ${Mt.map((t,n)=>`
-                  <label class="weekday-chip">
-                    <input type="checkbox" name="days" value="${n}" ${Array.isArray(e.schedule_days)&&e.schedule_days.includes(n)?`checked`:``}>
-                    <span>${t}</span>
-                  </label>
-                `).join(``)}
+    ${n.length?n.map(e=>{let t=(e.students||[]).length,n=r&&!!e.exam_enabled,i=String(e.name||`G`).trim().slice(0,1).toUpperCase(),a=Number(e.max_attempts)>0?Number(e.max_attempts):`∞`;return`
+        <article class="card group-card" data-group-id="${B(e.id)}">
+          <div class="group-head">
+            <div class="group-identity">
+              <span class="group-avatar" aria-hidden="true">${B(i)}</span>
+              <div class="group-title">
+                <span class="card-label">Grupo</span>
+                <h2>${B(e.name)}</h2>
+                <small>${B([e.level,e.teacher_name].filter(Boolean).join(` · `)||`Sin nivel asignado`)}</small>
+              </div>
             </div>
-            <div class="row">
-              <label class="field">
-                <span>Desde</span>
-                <input name="start" type="time" value="${B(String(e.schedule_start||``).slice(0,5))}">
-              </label>
-              <label class="field">
-                <span>Hasta</span>
-                <input name="end" type="time" value="${B(String(e.schedule_end||``).slice(0,5))}">
-              </label>
+            <div class="group-head-pills">
+              <span class="pill ${e.active===!1?``:`success`}">${e.active===!1?`Inactivo`:`Activo`}</span>
+              <span class="pill ${n?`success`:`pill-amber`}">🎓 ${n?`Examen activo`:`Examen cerrado`}</span>
             </div>
-            <button class="btn primary" type="submit">Guardar horario</button>
-          </form>
-
-          <div class="group-exam-box">
-            <span class="card-label">Examen final</span>
-            <h3>Español</h3>
-            <p class="muted">${r?`El interruptor global está activo. Puedes permitir o bloquear el examen para este grupo.`:`El interruptor global está inactivo: aunque actives el grupo, el examen seguirá cerrado.`}</p>
-            <button class="btn ${e.exam_enabled?`ghost`:`primary`}" data-toggle-group-exam="${B(e.id)}" data-enabled="${e.exam_enabled?`1`:`0`}">
-              ${e.exam_enabled?`Desactivar para este grupo`:`Activar para este grupo`}
-            </button>
-            <p class="muted"><small>Intentos: <strong>${Number(e.max_attempts)||`∞`}</strong> · Configúralos en la pestaña Exámenes.</small></p>
           </div>
-        </div>
 
-        <div class="group-meta">
-          <span><strong>${(e.students||[]).length}</strong> ${(e.students||[]).length===1?`alumna`:`alumnos`}</span>
-          <span>Horario: ${B(Nt(e))}</span>
-        </div>
-      </article>
-    `).join(``):`
+          <div class="group-facts">
+            <span class="group-fact"><strong>${t}</strong> ${t===1?`alumno`:`alumnos`}</span>
+            <span class="group-fact">🕘 ${B(Nt(e))}</span>
+            <span class="group-fact">🎯 <strong>${a}</strong> ${a===1?`intento`:`intentos`}</span>
+          </div>
+
+          <div class="group-config-grid">
+            <form class="form group-schedule-form" data-group-schedule-form="${B(e.id)}">
+              <span class="card-label">Horario</span>
+              <div class="weekday-picker" role="group" aria-label="Días de la semana">
+                ${Mt.map((t,n)=>`
+                    <label class="weekday-chip">
+                      <input type="checkbox" name="days" value="${n}" ${Array.isArray(e.schedule_days)&&e.schedule_days.includes(n)?`checked`:``}>
+                      <span>${t}</span>
+                    </label>
+                  `).join(``)}
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Desde</span>
+                  <input name="start" type="time" value="${B(String(e.schedule_start||``).slice(0,5))}">
+                </label>
+                <label class="field">
+                  <span>Hasta</span>
+                  <input name="end" type="time" value="${B(String(e.schedule_end||``).slice(0,5))}">
+                </label>
+              </div>
+              <button class="btn primary" type="submit">Guardar horario</button>
+            </form>
+
+            <div class="group-exam-box">
+              <div class="group-exam-head">
+                <span class="card-label">Examen final</span>
+                <span class="pill ${e.exam_enabled?`success`:``}">${e.exam_enabled?`Habilitado`:`Bloqueado`}</span>
+              </div>
+              <h3>Español</h3>
+              <p class="muted">${r?`El interruptor global está activo. Puedes permitir o bloquear el examen para este grupo.`:`El interruptor global está inactivo: aunque actives el grupo, el examen seguirá cerrado.`}</p>
+              <button class="btn ${e.exam_enabled?`ghost`:`primary`}" data-toggle-group-exam="${B(e.id)}" data-enabled="${e.exam_enabled?`1`:`0`}">
+                ${e.exam_enabled?`Desactivar para este grupo`:`Activar para este grupo`}
+              </button>
+              <p class="group-exam-note">Intentos: <strong>${a}</strong> · Configúralos en la pestaña 🎓 Exámenes.</p>
+            </div>
+          </div>
+        </article>
+      `}).join(``):`
       <article class="card wide"><p class="empty-state">Todavía no hay grupos. Crea el primero para iniciar el piloto.</p></article>
     `}
   `}function Ft(e){let t=e.students||[],n=new Map((e.overview?.scores?.students||[]).map(e=>[e.code,e]));return t.length?`
