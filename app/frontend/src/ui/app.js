@@ -3411,6 +3411,13 @@ function staffStudentsTabMarkup(data) {
   const scoreStudents = new Map(
     (data.overview?.scores?.students || []).map((item) => [item.code, item])
   );
+  const groupCount = new Set(students.map((student) => student.group_name).filter(Boolean)).size;
+  const scored = students
+    .map((student) => Number(scoreStudents.get(student.student_code)?.score))
+    .filter((score) => Number.isFinite(score));
+  const average = scored.length
+    ? Math.round(scored.reduce((sum, score) => sum + score, 0) / scored.length)
+    : null;
 
   if (!students.length) {
     return `
@@ -3424,7 +3431,13 @@ function staffStudentsTabMarkup(data) {
     <div class="section-title">
       <div>
         <span class="card-label">Alumnos</span>
-        <h2>${students.length} ${students.length === 1 ? 'alumna inscrita' : 'alumnos inscritos'}</h2>
+        <h2>${students.length} ${students.length === 1 ? 'alumno inscrito' : 'alumnos inscritos'}</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill info">${groupCount} ${groupCount === 1 ? 'grupo' : 'grupos'}</span>
+        <span class="pill ${average == null ? '' : 'success'}">
+          ${average == null ? 'Sin promedio' : `Promedio: ${average}`}
+        </span>
       </div>
     </div>
 
@@ -3432,23 +3445,26 @@ function staffStudentsTabMarkup(data) {
       ${students.map((student) => {
         const scoreRow = scoreStudents.get(student.student_code) || {};
         const score = scoreRow.score ?? 0;
+        const absences = scoreRow.absences ?? 0;
         return `
-          <article class="student-card">
-            <div class="student-card-head">
-              <div class="avatar-big">${escapeHtml((student.full_name || 'A').slice(0, 1).toUpperCase())}</div>
-              <span class="score-ring ${scoreRingClass(score)}" title="Score general">${score}</span>
+          <article class="student-card" data-student-id="${escapeHtml(student.id)}">
+            <div class="student-card-body">
+              <div class="student-card-head">
+                <div class="avatar-big">${escapeHtml((student.full_name || 'A').slice(0, 1).toUpperCase())}</div>
+                <span class="score-ring ${scoreRingClass(score)}" title="Score general">${score}</span>
+              </div>
+              <div class="student-card-copy">
+                <strong>${escapeHtml(student.full_name)}</strong>
+                <small><span class="student-code">${escapeHtml(student.student_code)}</span> · ${escapeHtml(student.group_name || 'Sin grupo')}</small>
+              </div>
+              <div class="student-mini-stats">
+                <span class="pill violet">⚡ ${scoreRow.xp ?? 0} XP</span>
+                <span class="pill success">📚 ${scoreRow.units_done ?? 0}/${scoreRow.units_total ?? '—'}</span>
+                ${scoreRow.accuracy != null ? `<span class="pill info">🎯 ${Math.round(scoreRow.accuracy)}%</span>` : ''}
+                <span class="pill ${absences > 0 ? 'danger' : ''}">Faltas: ${absences}</span>
+              </div>
             </div>
-            <div>
-              <strong>${escapeHtml(student.full_name)}</strong>
-              <div class="muted"><small>${escapeHtml(student.student_code)} · ${escapeHtml(student.group_name || 'Sin grupo')}</small></div>
-            </div>
-            <div class="student-mini-stats">
-              <span class="pill pill-pink">⚡ ${scoreRow.xp ?? 0} XP</span>
-              <span class="pill pill-green">📚 ${scoreRow.units_done ?? 0}/${scoreRow.units_total ?? '—'}</span>
-              ${scoreRow.accuracy != null ? `<span class="pill pill-blue">🎯 ${Math.round(scoreRow.accuracy)}%</span>` : ''}
-              <span class="pill ${(scoreRow.absences ?? 0) > 0 ? 'pill-red' : ''}">Faltas: ${scoreRow.absences ?? 0}</span>
-            </div>
-            <button class="btn ghost" data-ficha-toggle="${escapeHtml(student.id)}">Ver ficha completa</button>
+            <button class="btn ghost student-card-action" data-ficha-toggle="${escapeHtml(student.id)}">Ver ficha completa</button>
           </article>
         `;
       }).join('')}
@@ -3603,11 +3619,13 @@ function staffCreateStudentMarkup(data) {
   const isAdmin = data.kind === 'admin';
 
   return `
-    <article class="card wide">
+    <article class="card wide create-student-card">
       <div class="card-heading">
         <div><span class="card-label">Alta</span><h2>Nuevo alumno</h2></div>
+        <span class="pill">Cuenta directa</span>
       </div>
-      <form class="form" ${isAdmin ? 'id="admin-create-student-form"' : ''} ${!isAdmin ? `data-create-student-group="${escapeHtml(groups[0]?.id || '')}"` : ''}>
+      <p class="dash-hint">Crea el acceso del alumno con una contraseña temporal. Podrá cambiarla al entrar.</p>
+      <form class="form form-grid" ${isAdmin ? 'id="admin-create-student-form"' : ''} ${!isAdmin ? `data-create-student-group="${escapeHtml(groups[0]?.id || '')}"` : ''}>
         ${isAdmin ? `
           <label class="field">
             <span>Grupo</span>
@@ -3624,18 +3642,18 @@ function staffCreateStudentMarkup(data) {
           <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
         </label>
         <label class="field">
-          <span>Usuario (opcional — si lo dejas vacío, se genera del nombre)</span>
-          <input name="username" autocomplete="off" placeholder="ej. maria.lopez">
-        </label>
-        <label class="field">
-          <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
-          <input name="password" type="text" autocomplete="off" minlength="12" required>
+          <span>Usuario (opcional)</span>
+          <input name="username" autocomplete="off" placeholder="Si lo dejas vacío, se genera del nombre">
         </label>
         <label class="field">
           <span>Matrícula (opcional)</span>
           <input name="student_code" autocomplete="off" placeholder="ECO-2027-001">
         </label>
-        <div class="row">
+        <label class="field field-wide">
+          <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
+          <input name="password" type="text" autocomplete="off" minlength="12" required>
+        </label>
+        <div class="row form-grid-actions">
           <button class="btn primary" type="submit">Dar de alta</button>
         </div>
         <div class="create-student-result" data-create-result="${isAdmin ? 'admin' : 'teacher'}"></div>
@@ -3644,7 +3662,7 @@ function staffCreateStudentMarkup(data) {
       <details class="admin-details" ${state.studentInvitation ? 'open' : ''}>
         <summary>Invitar alumno (elige su propia contraseña)</summary>
         <p class="hint">Crea la cuenta y genera un enlace de un solo uso para que el alumno establezca su contraseña. Entrégalo por un canal seguro: vence en 72 h y no se puede reutilizar.</p>
-        <form class="form" data-invite-student-form data-invite-group-default="${escapeHtml(groups[0]?.id || '')}">
+        <form class="form form-grid" data-invite-student-form data-invite-group-default="${escapeHtml(groups[0]?.id || '')}">
           ${isAdmin ? `
             <label class="field">
               <span>Grupo</span>
@@ -3661,14 +3679,14 @@ function staffCreateStudentMarkup(data) {
             <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
           </label>
           <label class="field">
-            <span>Usuario (opcional — si lo dejas vacío, se genera del nombre)</span>
-            <input name="username" autocomplete="off" placeholder="ej. maria.lopez">
+            <span>Usuario (opcional)</span>
+            <input name="username" autocomplete="off" placeholder="Si lo dejas vacío, se genera del nombre">
           </label>
           <label class="field">
             <span>Matrícula (opcional)</span>
             <input name="student_code" autocomplete="off" placeholder="ECO-2027-001">
           </label>
-          <div class="row">
+          <div class="row form-grid-actions">
             <button class="btn primary" type="submit">Generar invitación</button>
           </div>
           <div class="create-student-result" data-invite-student-result></div>
