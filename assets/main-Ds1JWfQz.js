@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-DuRjwUyl.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-HrcMa9U4.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1053,7 +1053,7 @@ npm run dev</code></pre>
       <div class="section-title"><div><span class="card-label">Alumnos</span><h2>Grupo</h2></div></div>
       <article class="card wide"><p class="empty-state">Todavía no hay alumnos. Da de alta al primero aquí abajo.</p></article>
       ${Lt(e)}
-    `}function It(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0),i=t.filter(e=>e.status===`completed`),a=t.filter(e=>e.status===`in_progress`),o=i.filter(e=>Number.isFinite(Number(e.score))),s=o.length?(o.reduce((e,t)=>e+Number(t.score),0)/o.length).toFixed(2):`—`,c=e=>e?new Date(e).toLocaleString(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`—`,l=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`};return`
+    `}function It(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0),i=t.filter(e=>e.status===`completed`),a=t.filter(e=>e.status===`in_progress`),o=i.filter(e=>Number.isFinite(Number(e.score))),s=o.length?(o.reduce((e,t)=>e+Number(t.score),0)/o.length).toFixed(2):`—`,c=e=>{let t=[r,Math.max(0,Number(e)||0)].filter(e=>e>0);return t.length?Math.min(...t):0},l=e=>Number(e)>0?Number(e):`∞`,u=e=>e?new Date(e).toLocaleString(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`—`,d=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`};return`
     ${Dt()}
 
     <div class="section-title">
@@ -1061,94 +1061,115 @@ npm run dev</code></pre>
         <span class="card-label">Evaluación</span>
         <h2>Examen final de Español</h2>
       </div>
-      <div class="row">
+      <div class="section-title-actions">
         <span class="pill ${i.length?`success`:``}">${i.length} ${i.length===1?`resultado`:`resultados`}</span>
-        <button class="btn ghost" data-preview-final-exam>Vista previa del examen →</button>
+        <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
 
-    <article class="card wide">
-      <div class="card-heading">
+    <div class="dash-stats exam-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Sesiones</span><span class="stat-icon" aria-hidden="true">📋</span></div>
+        <div class="stat-num">${t.length}</div>
+        <p class="stat-note">Incluye sesiones terminadas y en curso.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Terminadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${i.length}</div>
+        <p class="stat-note">Con puntaje calculado en el servidor.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
+        <div class="stat-num">${s}${s===`—`?``:` %`}</div>
+        <p class="stat-note">Solo alumnos que terminaron el examen.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">En curso</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${a.length}</div>
+        <p class="stat-note">${t[0]?`Última sesión: ${B(u(t[0].started_at))}`:`Todavía sin actividad.`}</p>
+      </article>
+    </div>
+
+    <article class="card wide exam-policy-card">
+      <div class="card-heading card-heading-center">
         <div>
           <span class="card-label">Configuración</span>
           <h2>Intentos permitidos</h2>
         </div>
-        <span class="pill">${r?`${r} globales`:`Global ilimitado`}</span>
+        <span class="pill info">Se aplica el menor entre global y grupo</span>
       </div>
-      <p class="muted">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor. Usa <strong>0</strong> para no limitar.</p>
-      <div class="row">
-        <label class="field">
-          <span>Intentos globales</span>
-          <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${r}">
-        </label>
-        <button class="btn primary" data-save-global-attempts>Guardar límite global</button>
-      </div>
-      ${n.length?`
-        <div class="data-list">
-          ${n.map(e=>`
-            <div class="feed-item">
-              <div>
-                <strong>${B(e.name)}</strong>
-                <div><small>${(e.students||[]).length} ${(e.students||[]).length===1?`alumna`:`alumnos`}</small></div>
-              </div>
-              <div class="row">
-                <label class="field">
-                  <span>Intentos del grupo</span>
-                  <input type="number" min="0" max="999" step="1" data-group-attempts-value="${B(e.id)}" value="${Number(e.max_attempts)||0}">
-                </label>
-                <button class="btn ghost" data-save-group-attempts="${B(e.id)}">Guardar</button>
-              </div>
-            </div>
-          `).join(``)}
+      <p class="dash-hint">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor.</p>
+      <div class="exam-config-grid">
+        <div class="exam-global-box">
+          <div class="exam-policy-head">
+            <span class="exam-policy-icon" aria-hidden="true">🌐</span>
+            <div><strong>Límite global</strong><small>Todos los grupos</small></div>
+          </div>
+          <div class="exam-policy-control">
+            <label class="field">
+              <span>Intentos permitidos</span>
+              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${r}" inputmode="numeric">
+            </label>
+            <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
+          </div>
+          <p class="group-exam-note">Ahora: <strong>${l(r)}</strong> ${r===1?`intento global`:`intentos globales`}.</p>
+          <ul class="exam-policy-help">
+            <li><span aria-hidden="true">♾️</span> Usa <strong>0</strong> para no limitar.</li>
+            <li><span aria-hidden="true">⚖️</span> Se aplica el menor entre el tope global y el del grupo.</li>
+            <li><span aria-hidden="true">⏳</span> Las sesiones en curso no consumen intentos.</li>
+          </ul>
         </div>
-      `:`<p class="empty-state">Todavía no hay grupos que configurar.</p>`}
+
+        <div class="exam-groups-box">
+          <div class="exam-policy-head">
+            <span class="exam-policy-icon" aria-hidden="true">👥</span>
+            <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
+          </div>
+          ${n.length?`
+            <div class="exam-group-list">
+              ${n.map(e=>{let t=(e.students||[]).length,n=c(e.max_attempts);return`
+                  <div class="exam-group-row">
+                    <div class="exam-group-info">
+                      <strong>${B(e.name)}</strong>
+                      <small>${t} ${t===1?`alumno`:`alumnos`} · Efectivo: <strong>${l(n)}</strong></small>
+                    </div>
+                    <div class="exam-group-actions">
+                      <label class="field">
+                        <span>Intentos</span>
+                        <input type="number" min="0" max="999" step="1" data-group-attempts-value="${B(e.id)}" value="${Math.max(0,Number(e.max_attempts)||0)}" inputmode="numeric">
+                      </label>
+                      <button class="btn ghost" type="button" data-save-group-attempts="${B(e.id)}">Guardar</button>
+                    </div>
+                  </div>
+                `}).join(``)}
+            </div>
+          `:`<p class="empty-state">Todavía no hay grupos que configurar.</p>`}
+        </div>
+      </div>
     </article>
 
-    <div class="dash-grid">
-      <article class="card">
-        <span class="card-label">Sesiones</span>
-        <h2>${t.length}</h2>
-        <p class="muted">Incluye sesiones terminadas y en curso.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">Terminadas</span>
-        <h2>${i.length}</h2>
-        <p class="muted">Con puntaje calculado en el servidor.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">Promedio</span>
-        <h2>${s}${s===`—`?``:` %`}</h2>
-        <p class="muted">Solo alumnos que terminaron el examen.</p>
-      </article>
-      <article class="card">
-        <span class="card-label">En curso</span>
-        <h2>${a.length}</h2>
-        <p class="muted">${t[0]?`Última sesión: ${B(c(t[0].started_at))}`:`Todavía sin actividad.`}</p>
-      </article>
-    </div>
-
-    <article class="card wide">
-      <div class="card-heading">
+    <article class="card wide exam-results-card">
+      <div class="card-heading card-heading-center">
         <div>
           <span class="card-label">Detalle</span>
           <h2>Resultados por alumno</h2>
         </div>
+        <span class="pill ${t.length?``:`pill-amber`}">${t.length} ${t.length===1?`sesión`:`sesiones`}</span>
       </div>
       ${t.length?`
-        <div class="feed-list">
+        <div class="exam-result-list">
           ${t.map(e=>{let t=e.status===`completed`,n=Number(e.score);return`
-              <div class="feed-item">
-                <span class="feed-emoji">${t?`🎓`:`⏳`}</span>
-                <div>
+              <div class="exam-result-row">
+                <span class="exam-result-icon ${t?`done`:`pending`}" aria-hidden="true">${t?`🎓`:`⏳`}</span>
+                <div class="exam-result-copy">
                   <strong>${B(e.student_name||`Alumno`)}</strong>
-                  <div>
-                    <small>
-                      ${B(e.student_code||`—`)} · ${B(e.group_name||`Sin grupo`)}
-                      · ${t?`${Number(e.correct_answers)}/${Number(e.total_questions)} aciertos`:`${Number(e.answered_questions||0)} respondidas`}
-                      · ⏱ ${l(e.duration_ms)}
-                      · ${B(c(e.started_at))}
-                    </small>
-                  </div>
+                  <small>
+                    <span class="student-code">${B(e.student_code||`—`)}</span>
+                    · ${B(e.group_name||`Sin grupo`)}
+                    · ${t?`${Number(e.correct_answers)}/${Number(e.total_questions)} aciertos`:`${Number(e.answered_questions||0)} respondidas`}
+                    · ⏱ ${d(e.duration_ms)}
+                    · ${B(u(e.started_at))}
+                  </small>
                 </div>
                 <span class="pill ${t?`success`:`pill-amber`}">${t&&Number.isFinite(n)?`${n.toFixed(2)} %`:`En curso`}</span>
               </div>
@@ -1157,10 +1178,14 @@ npm run dev</code></pre>
       `:`<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>`}
     </article>
 
-    <article class="card wide">
-      <span class="card-label">Orientación vocacional</span>
-      <h2>Test oficial y taller ampliado</h2>
-      <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
+    <article class="card wide exam-vocational">
+      <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
+      <div>
+        <span class="card-label">Orientación vocacional</span>
+        <h2>Test oficial y taller ampliado</h2>
+        <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
+        <a class="btn ghost" href="./vocacional.html">Abrir taller vocacional →</a>
+      </div>
     </article>
   `}function Lt(e){let t=e.groups||[],n=e.kind===`admin`;return`
     <article class="card wide create-student-card">
