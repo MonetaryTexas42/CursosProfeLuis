@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-Dq0QuUI2.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-P2-FUoYH.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1792,26 +1792,67 @@ npm run dev</code></pre>
           </article>
         `}).join(``):`<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>`}
     </div>
-  `}function sn(e){let t=e.activity||[];return`
+  `}function sn(e){let t=e.activity||[],n=[[`todo`,`Todo`],[`ejercicio`,`Ejercicios`],[`unidad`,`Unidades`],[`tarea`,`Tareas`],[`calificacion`,`Calificaciones`],[`observacion`,`Observaciones`]],r=Object.fromEntries(n.slice(1)),i={ejercicio:0,unidad:0,tarea:0,calificacion:0,observacion:0};for(let e of t)i[e.kind]!=null&&(i[e.kind]+=1);return`
     <div class="section-title">
       <div>
         <span class="card-label">Actividad</span>
         <h2>Registro de actividades</h2>
       </div>
-      <span class="pill">${t.length} eventos recientes</span>
+      <div class="section-title-actions">
+        <span class="pill">${t.length} ${t.length===1?`evento reciente`:`eventos recientes`}</span>
+      </div>
     </div>
-    <article class="card wide">
+
+    <div class="dash-stats activity-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Ejercicios</span><span class="stat-icon" aria-hidden="true">✏️</span></div>
+        <div class="stat-num">${i.ejercicio}</div>
+        <p class="stat-note">Intentos correctos e incorrectos.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Unidades</span><span class="stat-icon" aria-hidden="true">🎓</span></div>
+        <div class="stat-num">${i.unidad}</div>
+        <p class="stat-note">Unidades completadas por alumnos.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Entregas</span><span class="stat-icon" aria-hidden="true">📤</span></div>
+        <div class="stat-num">${i.tarea}</div>
+        <p class="stat-note">Tareas entregadas o actualizadas.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Calificaciones</span><span class="stat-icon" aria-hidden="true">🏅</span></div>
+        <div class="stat-num">${i.calificacion}</div>
+        <p class="stat-note">${i.observacion} ${i.observacion===1?`observación registrada`:`observaciones registradas`}.</p>
+      </article>
+    </div>
+
+    <article class="card wide activity-card">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Línea de tiempo</span>
+          <h2>Movimientos recientes</h2>
+        </div>
+        <span class="pill">${t.length} ${t.length===1?`evento`:`eventos`}</span>
+      </div>
+
       <div class="activity-filters" data-activity-filters>
-        ${[[`todo`,`Todo`],[`ejercicio`,`Ejercicios`],[`unidad`,`Unidades`],[`tarea`,`Tareas`],[`calificacion`,`Calificaciones`],[`observacion`,`Observaciones`]].map(([e,t],n)=>`
-          <button class="filter-chip ${n===0?`active`:``}" type="button" data-activity-filter="${e}">${B(t)}</button>
+        ${n.map(([e,n],r)=>`
+          <button class="filter-chip ${r===0?`active`:``}" type="button" data-activity-filter="${e}">
+            ${B(n)}
+            <span class="filter-count">${e===`todo`?t.length:i[e]??0}</span>
+          </button>
         `).join(``)}
       </div>
+
       <div class="activity-feed" data-activity-feed>
         ${t.length?t.map(e=>`
-          <div class="activity-item" data-activity-kind="${B(e.kind)}">
+          <div class="activity-item kind-${B(e.kind)}" data-activity-kind="${B(e.kind)}">
             <span class="activity-emoji" aria-hidden="true">${B(e.emoji||`•`)}</span>
             <div class="activity-body">
-              <strong>${B(e.title||`Actividad`)}</strong>
+              <div class="activity-title-row">
+                <strong>${B(e.title||`Actividad`)}</strong>
+                <span class="activity-kind">${B(r[e.kind]||e.kind||`Evento`)}</span>
+              </div>
               <span>${B(e.detail||``)}</span>
               <small>${B(e.name||``)}${e.student?` · ${B(e.student)}`:``} · ${B(J(e.ts))}</small>
             </div>

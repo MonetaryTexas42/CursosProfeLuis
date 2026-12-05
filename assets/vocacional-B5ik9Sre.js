@@ -1,4 +1,4 @@
-import{o as e,t}from"./vocational-Dq0QuUI2.js";var n=`/CursosProfeLuis/`,r=document.querySelector(`#app`);function i(e){r.innerHTML=`
+import{o as e,t}from"./vocational-P2-FUoYH.js";var n=`/CursosProfeLuis/`,r=document.querySelector(`#app`);function i(e){r.innerHTML=`
     <div class="shell">
       <header class="top">
         <a class="brand" href="${n}" aria-label="ECOEMS inicio">
