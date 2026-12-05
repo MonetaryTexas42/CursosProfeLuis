@@ -4212,6 +4212,210 @@ body.ficha-open {
   .activity-emoji { width: 30px; height: 30px; font-size: 15px; }
   .activity-filters { gap: 6px; }
   .filter-chip { padding: 6px 10px; font-size: 11.5px; }
+
+  .tutor-item { padding: 12px; }
+  .tutor-actions { width: 100%; }
+  .tutor-actions .btn { flex: 1 1 auto; }
+  .tutor-form-actions .btn { flex: 1 1 auto; }
+  .vocational-hero { flex-direction: column; }
+  .vocational-result-body { grid-template-columns: 1fr; align-items: start; }
+  .vocational-result-body .personality-summary { justify-items: start; }
+}
+
+/* ---------------- Tutores v2 ---------------- */
+.tutor-stats .stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tutor-stats .stat-blue .stat-num { color: var(--info); }
+.tutor-stats .stat-green .stat-num { color: var(--good); }
+.tutor-stats .stat-amber .stat-num { color: var(--amber); }
+.tutor-stats .stat-violet .stat-num { color: var(--brand-2); }
+
+.tutor-card .card-heading {
+  align-items: center;
+}
+
+.tutor-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tutor-item {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+  transition: border-color 0.15s ease;
+}
+
+.tutor-item:hover {
+  border-color: color-mix(in srgb, var(--brand) 24%, var(--line));
+}
+
+.tutor-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tutor-who {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tutor-who-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tutor-who-body strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tutor-who-body small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tutor-who code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.tutor-guardians {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.tutor-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft-row);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.tutor-chip.is-empty {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 34%, var(--line));
+  background: color-mix(in srgb, var(--amber) 9%, var(--panel));
+}
+
+.tutor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tutor-actions .btn {
+  width: auto;
+}
+
+.tutor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.tutor-form-grid .field {
+  min-width: 0;
+}
+
+.tutor-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tutor-form-actions .btn {
+  width: auto;
+}
+
+/* ---------------- Vocacional v2 ---------------- */
+.vocational-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vocational-hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--info) 14%, var(--panel));
+  color: var(--info);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.vocational-hero-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vocational-hero-copy h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.vocational-hero-copy p {
+  margin: 0;
+  max-width: 72ch;
+  line-height: 1.55;
+}
+
+.vocational-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.vocational-hero-actions .btn {
+  width: auto;
+}
+
+.vocational-result-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.vocational-result-body .personality-summary {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.vocational-results p {
+  margin: 0;
+  line-height: 1.55;
 }
 
 /* ---------------- Ficha responsive ---------------- */

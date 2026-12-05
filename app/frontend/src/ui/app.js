@@ -4942,7 +4942,6 @@ function staffActivityTabMarkup(data) {
 
 function staffVocacionalTabMarkup(data) {
   const profile = state.profile;
-  const isAdmin = profile && profile.role === 'admin';
   const vocational = testResultFor(profile, 'vocational');
   const vocationalDone = Boolean(vocational?.completed_at);
   const personalityDone = vocational?.personality_result ? 1 : 0;
@@ -4955,31 +4954,25 @@ function staffVocacionalTabMarkup(data) {
         <span class="card-label">Orientación</span>
         <h2>Taller vocacional</h2>
       </div>
+      <div class="section-title-actions">
+        <span class="pill ${vocationalDone ? 'success' : ''}">${vocationalDone ? 'Test completado' : 'Test pendiente'}</span>
+      </div>
     </div>
 
-    ${isAdmin ? `
-      <article class="card wide">
-        <div class="card-heading">
-          <div><span class="card-label">Test</span><h2>Realizar test vocacional</h2></div>
+    <article class="card wide vocational-hero">
+      <span class="vocational-hero-icon" aria-hidden="true">🧭</span>
+      <div class="vocational-hero-copy">
+        <span class="card-label">Test RIASEC y checklist</span>
+        <h2>Catálogo de escuelas, test y guía vocacional</h2>
+        <p class="muted">Incluye el test RIASEC de 60 preguntas, comparador de 47 planteles en 12 instituciones (UNAM, IPN, Bachilleres, CONALEP, CBTIS y más) y guía imprimible para acompañar la elección de bachillerato de tus alumnos.</p>
+        <div class="vocational-hero-actions">
+          <a class="btn primary" href="./vocacional.html">Abrir taller vocacional completo →</a>
         </div>
-        <form class="form" id="vocational-test-form">
-          <label class="field">
-            <span>Selecciona un test</span>
-            <select name="test-type" required>
-              <option value="">Elige un test...</option>
-              <option value="riasec">Test RIASEC</option>
-              <option value="checklist">Checklist de habilidades</option>
-            </select>
-          </label>
-          <div class="row">
-            <button class="btn primary" type="submit">Iniciar test</button>
-          </div>
-        </form>
-      </article>
-    ` : ''}
+      </div>
+    </article>
 
     ${vocational ? `
-      <article class="card wide">
+      <article class="card wide vocational-result-card">
         <div class="card-heading">
           <div>
             <span class="card-label">Resultado</span>
@@ -4988,24 +4981,34 @@ function staffVocacionalTabMarkup(data) {
           <small>${escapeHtml(vocational.completed_at || '')}</small>
         </div>
 
-        <div class="personality-summary">
-          <div class="personality-circle ${personalityDone >= 1 ? 'done' : ''}" title="Personalidad completada"></div>
-          <span class="pill">${personalityDone >= 1 ? 'Completado' : 'Pendiente'}</span>
-        </div>
+        <div class="vocational-result-body">
+          <div class="personality-summary">
+            <div class="personality-circle ${personalityDone >= 1 ? 'done' : ''}" title="Personalidad completada"></div>
+            <span class="pill ${personalityDone >= 1 ? 'success' : ''}">${personalityDone >= 1 ? 'Completado' : 'Pendiente'}</span>
+          </div>
 
-        <div class="vocational-results">
-          ${personalityDone ? `
-            <p>${escapeHtml(vocational.personality_result || 'Sin resultado')}</p>` : ''}
+          <div class="vocational-results">
+            ${personalityDone
+              ? `<p>${escapeHtml(vocational.personality_result || 'Sin resultado')}</p>`
+              : '<p class="empty-state">Aún no hay un resultado de personalidad registrado. Completa el taller para verlo aquí.</p>'}
           </div>
         </div>
       </article>
     ` : `
-      <article class="card wide"><p class="empty-state">Realiza el test vocacional para ver tus resultados aquí.</p></article>
+      <article class="card wide">
+        <p class="empty-state">Realiza el test vocacional para ver tus resultados aquí. También puedes abrir el taller completo desde el botón de arriba.</p>
+      </article>
     `}
   `;
 }
+
 function staffTutoresTabMarkup(data) {
   const students = data.students || [];
+  const totalGuardians = students.reduce((sum, student) => sum + (student.guardians || []).length, 0);
+  const withoutTutor = students.filter((student) => !(student.guardians || []).length).length;
+  const coverage = students.length
+    ? Math.round(((students.length - withoutTutor) * 100) / students.length)
+    : null;
 
   return `
     <div class="section-title">
@@ -5013,37 +5016,83 @@ function staffTutoresTabMarkup(data) {
         <span class="card-label">Tutores</span>
         <h2>Invitaciones por correo y avisos a tutores</h2>
       </div>
+      <div class="section-title-actions">
+        <span class="pill ${students.length ? 'info' : ''}">${students.length} ${students.length === 1 ? 'alumno' : 'alumnos'}</span>
+      </div>
     </div>
-    <article class="card wide">
-      <div class="card-heading"><div><span class="card-label">Alumnos</span><h2>Vínculos con tutores</h2></div></div>
+
+    <div class="dash-stats tutor-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Alumnos</span><span class="stat-icon" aria-hidden="true">👥</span></div>
+        <div class="stat-num">${students.length}</div>
+        <p class="stat-note">Con expediente activo.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Tutores vinculados</span><span class="stat-icon" aria-hidden="true">🔗</span></div>
+        <div class="stat-num">${totalGuardians}</div>
+        <p class="stat-note">Contactos con correo o WhatsApp.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Sin tutor</span><span class="stat-icon" aria-hidden="true">⚠️</span></div>
+        <div class="stat-num">${withoutTutor}</div>
+        <p class="stat-note">${withoutTutor === 1 ? 'Alumno pendiente de invitar.' : 'Alumnos pendientes de invitar.'}</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Cobertura</span><span class="stat-icon" aria-hidden="true">📊</span></div>
+        <div class="stat-num">${coverage === null ? '—' : `${coverage}%`}</div>
+        <p class="stat-note">Alumnos con al menos un tutor.</p>
+      </article>
+    </div>
+
+    <article class="card wide tutor-card">
+      <div class="card-heading">
+        <div><span class="card-label">Alumnos</span><h2>Vínculos con tutores</h2></div>
+        <span class="pill">${totalGuardians} ${totalGuardians === 1 ? 'vínculo' : 'vínculos'}</span>
+      </div>
       ${students.length ? `
-        <ul class="data-list invite-list">
-          ${students.map((student) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(student.full_name)}</strong>
-                <small>${escapeHtml(student.student_code)} · ${(student.guardians || []).length} ${(student.guardians || []).length === 1 ? 'tutor' : 'tutores'} vinculado(s)</small>
-              </div>
-              <div class="row">
-                <button class="btn ghost" data-invite-toggle="${escapeHtml(student.id)}">Invitar tutor</button>
-                <button class="btn ghost" data-advise-student="${escapeHtml(student.id)}">Avisar tutor</button>
-                <button class="btn ghost" data-reissue-invite="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.full_name)}">Enlace de acceso</button>
-              </div>
-              <form class="form invite-form hidden" data-invite-form="${escapeHtml(student.id)}" data-student-code="${escapeHtml(student.student_code)}">
-                <label class="field"><span>Nombre del tutor</span><input name="full_name" required placeholder="Nombre completo"></label>
-                <label class="field"><span>Teléfono (WhatsApp)</span><input name="phone" type="tel" placeholder="52 1 55 1234 5678"></label>
-                <label class="field"><span>Parentesco (opcional)</span><input name="relationship" placeholder="madre, padre…"></label>
-                <label class="field"><span>Correo (opcional — si no tiene, se genera uno interno)</span><input name="email" type="email"></label>
-                <div class="row">
-                  <button class="btn primary" type="submit">Crear invitación</button>
-                  <button class="btn ghost" type="button" data-invite-cancel="${escapeHtml(student.id)}">Cancelar</button>
+        <div class="tutor-list">
+          ${students.map((student) => {
+            const guardians = student.guardians || [];
+            return `
+              <div class="tutor-item">
+                <div class="tutor-item-head">
+                  <div class="tutor-who">
+                    <span class="avatar small">${escapeHtml((student.full_name || '?').slice(0, 1).toUpperCase())}</span>
+                    <div class="tutor-who-body">
+                      <strong>${escapeHtml(student.full_name)}</strong>
+                      <small><code>${escapeHtml(student.student_code)}</code> · ${guardians.length} ${guardians.length === 1 ? 'tutor vinculado' : 'tutores vinculados'}</small>
+                      <div class="tutor-guardians">
+                        ${guardians.length
+                          ? guardians.map((guardian) => `<span class="tutor-chip">${escapeHtml(guardian.full_name || 'Tutor')}${guardian.relationship ? ` · ${escapeHtml(guardian.relationship)}` : ''}</span>`).join('')
+                          : '<span class="tutor-chip is-empty">Sin tutor vinculado</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tutor-actions">
+                    <button class="btn ghost" type="button" data-invite-toggle="${escapeHtml(student.id)}">Invitar tutor</button>
+                    <button class="btn ghost" type="button" data-advise-student="${escapeHtml(student.id)}">Avisar tutor</button>
+                    <button class="btn ghost" type="button" data-reissue-invite="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.full_name)}">Enlace de acceso</button>
+                  </div>
                 </div>
-              </form>
-              <div class="invite-result hidden" data-invite-result="${escapeHtml(student.id)}"></div>
-              <div class="advise-form hidden" data-advise-form="${escapeHtml(student.id)}"></div>
-            </li>
-          `).join('')}
-        </ul>
+
+                <form class="form invite-form hidden" data-invite-form="${escapeHtml(student.id)}" data-student-code="${escapeHtml(student.student_code)}">
+                  <div class="tutor-form-grid">
+                    <label class="field"><span>Nombre del tutor</span><input name="full_name" required placeholder="Nombre completo"></label>
+                    <label class="field"><span>Teléfono (WhatsApp)</span><input name="phone" type="tel" placeholder="52 1 55 1234 5678"></label>
+                    <label class="field"><span>Parentesco (opcional)</span><input name="relationship" placeholder="madre, padre…"></label>
+                    <label class="field"><span>Correo (opcional)</span><input name="email" type="email" placeholder="Se genera uno interno si se deja vacío"></label>
+                  </div>
+                  <div class="tutor-form-actions">
+                    <button class="btn primary" type="submit">Crear invitación</button>
+                    <button class="btn ghost" type="button" data-invite-cancel="${escapeHtml(student.id)}">Cancelar</button>
+                  </div>
+                </form>
+                <div class="invite-result hidden" data-invite-result="${escapeHtml(student.id)}"></div>
+                <div class="advise-form hidden" data-advise-form="${escapeHtml(student.id)}"></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
       ` : '<p class="empty-state">No hay alumnos. Da de alta primero.</p>'}
     </article>
   `;
