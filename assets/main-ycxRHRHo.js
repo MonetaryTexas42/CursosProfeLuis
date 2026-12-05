@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-BNk8t5g8.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-xvzHX0Eu.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -410,27 +410,67 @@ npm run dev</code></pre>
         </section>
       </main>
     </div>
-  `,R.querySelector(`#retry-btn`).addEventListener(`click`,()=>{L.error=``,Le(),r.auth.getSession().then(({data:e})=>{e.session?tt(e.session):W()})}),R.querySelector(`#fatal-logout`).addEventListener(`click`,pi)}function q(e){if(!e)return``;let[t,n,r]=String(e).split(`-`).map(Number);return!t||!n||!r?String(e):new Intl.DateTimeFormat(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,timeZone:`UTC`}).format(new Date(Date.UTC(t,n-1,r)))}function lt(e,t,n){return`${e} ${e===1?t:n}`}function ut(e){return Tt(e)}function dt(e){let t=e.profiles.filter(e=>e.role===`teacher`),n=e.guardians,r=e.externalAccounts||[],i=new Set((e.students||[]).map(e=>e.profile_id)),a=e.profiles.filter(e=>e.role===`student`&&!i.has(e.id));return`
-    <article class="card wide">
+  `,R.querySelector(`#retry-btn`).addEventListener(`click`,()=>{L.error=``,Le(),r.auth.getSession().then(({data:e})=>{e.session?tt(e.session):W()})}),R.querySelector(`#fatal-logout`).addEventListener(`click`,pi)}function q(e){if(!e)return``;let[t,n,r]=String(e).split(`-`).map(Number);return!t||!n||!r?String(e):new Intl.DateTimeFormat(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,timeZone:`UTC`}).format(new Date(Date.UTC(t,n-1,r)))}function lt(e,t,n){return`${e} ${e===1?t:n}`}function ut(e){return Tt(e)}function dt(e){let t=e.profiles.filter(e=>e.role===`teacher`),n=e.guardians,r=e.externalAccounts||[],i=e.students||[],a=new Set(i.map(e=>e.profile_id)),o=e.profiles.filter(e=>e.role===`student`&&!a.has(e.id));return`
+    <div class="section-title">
+      <div>
+        <span class="card-label">Usuarios</span>
+        <h2>Profesores, alumnos y tutores</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill">${e.profiles.length} ${e.profiles.length===1?`perfil`:`perfiles`}</span>
+      </div>
+    </div>
+
+    <div class="dash-stats admin-user-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Profesores</span><span class="stat-icon" aria-hidden="true">🧑‍🏫</span></div>
+        <div class="stat-num">${t.length}</div>
+        <p class="stat-note">Con acceso al panel docente.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Alumnos</span><span class="stat-icon" aria-hidden="true">🎓</span></div>
+        <div class="stat-num">${i.length}</div>
+        <p class="stat-note">${o.length} ${o.length===1?`perfil sin ficha`:`perfiles sin ficha`}.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Tutores</span><span class="stat-icon" aria-hidden="true">👪</span></div>
+        <div class="stat-num">${n.length}</div>
+        <p class="stat-note">Vinculados a un alumno.</p>
+      </article>
+      <article class="stat-card ${r.length?`stat-amber`:`stat-green`}">
+        <div class="stat-top"><span class="stat-label">Cuentas externas</span><span class="stat-icon" aria-hidden="true">🛡️</span></div>
+        <div class="stat-num">${r.length}</div>
+        <p class="stat-note">${r.length?`Revisa y bloquea colados.`:`Sin cuentas coladas.`}</p>
+      </article>
+    </div>
+
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Profesores y admin</span>
           <h2>${t.length?lt(t.length,`profesor`,`profesores`):`Sin profesores`}</h2>
         </div>
+        <span class="pill">${e.profiles.filter(e=>e.role===`teacher`||e.role===`admin`).length} ${e.profiles.filter(e=>e.role===`teacher`||e.role===`admin`).length===1?`cuenta`:`cuentas`}</span>
       </div>
-      <ul class="data-list">
+      <ul class="data-list user-list">
         ${e.profiles.filter(e=>e.role===`teacher`||e.role===`admin`).map(e=>`
-    <li>
-      <div>
-        <strong>${B(e.full_name)}${e.role===`admin`?` · Tú`:``}</strong>
-        <small>${B(e.email||e.username||`Sin identificador`)}</small>
+    <li class="user-row">
+      <div class="user-identity">
+        <span class="avatar small">${B((e.full_name||`?`).slice(0,1).toUpperCase())}</span>
+        <div class="user-meta">
+          <strong>${B(e.full_name)}${e.role===`admin`?` · Tú`:``}</strong>
+          <small>${B(e.email||e.username||`Sin identificador`)}</small>
+        </div>
       </div>
       ${e.role===`admin`?`
         <span class="pill success">Activo</span>
       `:`
-        <button class="btn ghost" data-toggle-user="${B(e.id)}" data-active="${e.active?`1`:`0`}">
-          ${e.active?`Desactivar`:`Activar`}
-        </button>
+        <div class="user-actions">
+          <span class="pill ${e.active?`success`:`pill-red`}">${e.active?`Activo`:`Inactivo`}</span>
+          <button class="btn ghost" data-toggle-user="${B(e.id)}" data-active="${e.active?`1`:`0`}">
+            ${e.active?`Desactivar`:`Activar`}
+          </button>
+        </div>
       `}
     </li>
   `).join(``)}
@@ -439,39 +479,47 @@ npm run dev</code></pre>
       <details class="admin-details">
         <summary>Crear profesor</summary>
         <form class="form" id="create-teacher-form">
-          <label class="field">
-            <span>Nombre completo</span>
-            <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
-          </label>
-          <label class="field">
-            <span>Correo</span>
-            <input name="email" type="email" autocomplete="off" placeholder="profesor@colegio.mx" required>
-          </label>
-          <label class="field">
-            <span>Contraseña (mínimo 12, con mayúscula, minúscula y número)</span>
-            <input name="password" type="text" autocomplete="off" minlength="12" placeholder="Contraseña temporal" required>
-          </label>
-          <button class="btn primary" type="submit">Crear profesor</button>
+          <div class="admin-form-grid">
+            <label class="field">
+              <span>Nombre completo</span>
+              <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
+            </label>
+            <label class="field">
+              <span>Correo</span>
+              <input name="email" type="email" autocomplete="off" placeholder="profesor@colegio.mx" required>
+            </label>
+            <label class="field field-wide">
+              <span>Contraseña (mínimo 12, con mayúscula, minúscula y número)</span>
+              <input name="password" type="text" autocomplete="off" minlength="12" placeholder="Contraseña temporal" required>
+            </label>
+          </div>
+          <div class="admin-form-actions">
+            <button class="btn primary" type="submit">Crear profesor</button>
+          </div>
         </form>
       </details>
     </article>
 
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Alumnos</span>
-          <h2>${e.students.length?lt(e.students.length,`alumno`,`alumnos`):`Sin alumnos`}</h2>
+          <h2>${i.length?lt(i.length,`alumno`,`alumnos`):`Sin alumnos`}</h2>
         </div>
+        <span class="pill">${i.length}</span>
       </div>
-      ${e.students.length?`
-        <ul class="data-list">
-          ${e.students.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.full_name)}</strong>
-                <small>${B(e.student_code)} · ${B(e.group_name)} · ${B(e.status)}</small>
+      ${i.length?`
+        <ul class="data-list user-list">
+          ${i.map(e=>`
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${B((e.full_name||`?`).slice(0,1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${B(e.full_name)}</strong>
+                  <small>${B(e.student_code)} · ${B(e.group_name)} · ${B(e.status)}</small>
+                </div>
               </div>
-              <div class="row">
+              <div class="user-actions">
                 <button class="btn ghost" data-reset-student="${B(e.id)}" data-student-name="${B(e.full_name)}">Nueva contraseña</button>
                 <button class="btn ghost" data-reissue-invite="${B(e.id)}" data-student-name="${B(e.full_name)}">Enlace de acceso</button>
               </div>
@@ -481,31 +529,35 @@ npm run dev</code></pre>
       `:`<p class="empty-state">Todavía no hay alumnos.</p>`}
     </article>
 
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Tutores</span>
           <h2>${n.length?lt(n.length,`tutor`,`tutores`):`Sin tutores`}</h2>
         </div>
+        <span class="pill">${n.length}</span>
       </div>
       ${n.length?`
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${n.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.full_name)}</strong>
-                <small>${B(e.email||e.phone||`Sin contacto`)} · Alumnos: ${e.students.map(B).join(`, `)||`—`}</small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${B((e.full_name||`?`).slice(0,1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${B(e.full_name)}</strong>
+                  <small>${B(e.email||e.phone||`Sin contacto`)} · Alumnos: ${e.students.map(B).join(`, `)||`—`}</small>
+                </div>
               </div>
-              <span class="pill ${e.active?`success`:``}">${e.active?`Activo`:`Inactivo`}</span>
+              <span class="pill ${e.active?`success`:`pill-red`}">${e.active?`Activo`:`Inactivo`}</span>
             </li>
           `).join(``)}
         </ul>
       `:`<p class="empty-state">Todavía no hay tutores. Invítalos desde el panel del profesor.</p>`}
     </article>
 
-    ${ft(r,a)}
+    ${ft(r,o)}
   `}function ft(e,t){return`
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Detección de colados</span>
@@ -515,16 +567,19 @@ npm run dev</code></pre>
       </div>
       <p class="muted">Cuentas creadas fuera de la plataforma (sin perfil ni grupo). No pueden ver nada del curso. Aquí puedes <strong>bloquearlas</strong> o vincularlas desde el alta de alumnos con su correo.</p>
       ${e.length?`
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${e.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.email)}</strong>
-                <small>
-                  ${e.banned?`⛔ Bloqueada`:e.email_confirmed?`Correo confirmado`:`⚠️ Correo sin confirmar`}
-                  · Creada ${B(J(e.created_at))}
-                  · Último acceso: ${e.last_sign_in_at?B(J(e.last_sign_in_at)):`nunca`}
-                </small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${B((e.email||`?`).slice(0,1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${B(e.email)}</strong>
+                  <small>
+                    ${e.banned?`⛔ Bloqueada`:e.email_confirmed?`Correo confirmado`:`⚠️ Correo sin confirmar`}
+                    · Creada ${B(J(e.created_at))}
+                    · Último acceso: ${e.last_sign_in_at?B(J(e.last_sign_in_at)):`nunca`}
+                  </small>
+                </div>
               </div>
               <button class="btn ghost ${e.banned?``:`danger`}" data-ban-account="${B(e.id)}" data-ban="${e.banned?`0`:`1`}">
                 ${e.banned?`Desbloquear`:`Bloquear`}
@@ -536,7 +591,7 @@ npm run dev</code></pre>
     </article>
 
     ${t.length?`
-      <article class="card wide">
+      <article class="card wide admin-user-card">
         <div class="card-heading">
           <div>
             <span class="card-label">Revisar</span>
@@ -544,12 +599,15 @@ npm run dev</code></pre>
           </div>
           <span class="pill pill-amber">${t.length}</span>
         </div>
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${t.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.full_name)}</strong>
-                <small>${B(e.email||e.username||`Sin identificador`)} · Sin ficha de alumno en ningún grupo</small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${B((e.full_name||`?`).slice(0,1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${B(e.full_name)}</strong>
+                  <small>${B(e.email||e.username||`Sin identificador`)} · Sin ficha de alumno en ningún grupo</small>
+                </div>
               </div>
               <button class="btn ghost" data-toggle-user="${B(e.id)}" data-active="${e.active?`1`:`0`}">
                 ${e.active?`Desactivar`:`Activar`}
@@ -559,95 +617,174 @@ npm run dev</code></pre>
         </ul>
       </article>
     `:``}
-  `}function pt(e){let t=new Map;for(let n of e.units)t.has(n.subject_id)||t.set(n.subject_id,[]),t.get(n.subject_id).push(n);return`
-    <article class="card wide">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Contenido</span>
-          <h2>Materias y unidades</h2>
-        </div>
+  `}function pt(e){let t=new Map;for(let n of e.units)t.has(n.subject_id)||t.set(n.subject_id,[]),t.get(n.subject_id).push(n);let n=e.stats.reduce((e,t)=>(e.units+=Number(t.units_total||0),e.published+=Number(t.units_published||0),e.exercises+=Number(t.exercises||0),e.quizzes+=Number(t.quiz_count||0),e),{units:0,published:0,exercises:0,quizzes:0});return`
+    <div class="section-title">
+      <div>
+        <span class="card-label">Contenido</span>
+        <h2>Materias y unidades</h2>
+      </div>
+      <div class="section-title-actions">
         <span class="pill">Versión 1 publicada</span>
       </div>
+    </div>
+
+    <div class="dash-stats admin-content-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Materias</span><span class="stat-icon" aria-hidden="true">📚</span></div>
+        <div class="stat-num">${e.stats.length}</div>
+        <p class="stat-note">${e.stats.filter(e=>e.subject_active).length} activas.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Unidades</span><span class="stat-icon" aria-hidden="true">📦</span></div>
+        <div class="stat-num">${n.units}</div>
+        <p class="stat-note">${n.published} publicadas.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Ejercicios</span><span class="stat-icon" aria-hidden="true">✏️</span></div>
+        <div class="stat-num">${n.exercises}</div>
+        <p class="stat-note">Disponibles para los alumnos.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Quiz</span><span class="stat-icon" aria-hidden="true">📝</span></div>
+        <div class="stat-num">${n.quizzes}</div>
+        <p class="stat-note">Evaluaciones cortas.</p>
+      </article>
+    </div>
+
+    <article class="card wide content-board">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Plan de estudios</span>
+          <h2>Materias y sus unidades</h2>
+        </div>
+        <span class="pill">${n.units} ${n.units===1?`unidad`:`unidades`}</span>
+      </div>
       ${e.stats.length?`
-        <ul class="data-list">
-          ${e.stats.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.subject_name)}</strong>
-                <small>
-                  ${e.units_total} unidades · ${e.units_published} publicadas ·
-                  ${e.exercises} ejercicios · ${e.quiz_count} quiz · ${Number(e.has_reto)>0?`con reto`:`sin reto`}
-                </small>
-              </div>
-              <span class="pill ${e.subject_active?`success`:``}">${e.subject_active?`Activa`:`Inactiva`}</span>
-            </li>
-            ${(t.get(e.subject_id)||[]).map(e=>`
-              <li class="unit-row">
-                <div>
-                  <small>U${String(e.num).padStart(2,`0`)} · ${B(e.title)}</small>
+        <div class="content-subject-list">
+          ${e.stats.map(e=>{let n=t.get(e.subject_id)||[],r=n.filter(e=>e.status===`published`).length,i=n.length?Math.round(r*100/n.length):0;return`
+              <section class="content-subject">
+                <header class="content-subject-head">
+                  <div class="content-subject-copy">
+                    <strong>${B(e.subject_name)}</strong>
+                    <small>
+                      ${e.units_total} unidades · ${e.units_published} publicadas ·
+                      ${e.exercises} ejercicios · ${e.quiz_count} quiz · ${Number(e.has_reto)>0?`con reto`:`sin reto`}
+                    </small>
+                  </div>
+                  <span class="pill ${e.subject_active?`success`:`pill-red`}">${e.subject_active?`Activa`:`Inactiva`}</span>
+                </header>
+                <div class="content-progress" role="img" aria-label="${i}% de unidades publicadas">
+                  <span style="width:${i}%"></span>
                 </div>
-                <span class="pill ${e.status===`published`?`success`:``}">${B(e.status)}</span>
-              </li>
-            `).join(``)}
-          `).join(``)}
-        </ul>
+                ${n.length?`
+                  <ul class="content-units">
+                    ${n.map(e=>`
+                      <li class="content-unit">
+                        <div>
+                          <span class="content-unit-num">U${String(e.num).padStart(2,`0`)}</span>
+                          <span>${B(e.title)}</span>
+                        </div>
+                        <span class="pill ${e.status===`published`?`success`:`pill-amber`}">${e.status===`published`?`Publicada`:B(e.status)}</span>
+                      </li>
+                    `).join(``)}
+                  </ul>
+                `:`<p class="empty-state">Esta materia aún no tiene unidades.</p>`}
+              </section>
+            `}).join(``)}
+        </div>
       `:`<p class="empty-state">Sin estadísticas de contenido.</p>`}
     </article>
-  `}var mt={access:`Acceso`,rectification:`Rectificación`,cancellation:`Cancelación`,opposition:`Oposición`,portability:`Portabilidad`,revocation:`Revocación`},ht={received:`Recibida`,in_progress:`En proceso`,resolved:`Resuelta`,rejected:`Rechazada`};function gt(e){let t=e.auditLog||[],n=e.dataRequests||[],r=new Map((e.profiles||[]).map(e=>[e.id,e.full_name||e.email||e.id]));return`
+  `}var mt={access:`Acceso`,rectification:`Rectificación`,cancellation:`Cancelación`,opposition:`Oposición`,portability:`Portabilidad`,revocation:`Revocación`},ht={received:`Recibida`,in_progress:`En proceso`,resolved:`Resuelta`,rejected:`Rechazada`};function gt(e){let t=e.auditLog||[],n=e.dataRequests||[],r=new Map((e.profiles||[]).map(e=>[e.id,e.full_name||e.email||e.id])),i=n.filter(e=>e.status===`received`||e.status===`in_progress`),a=n.filter(e=>e.status===`resolved`);return`
     <div class="section-title">
       <div>
         <span class="card-label">Gobierno</span>
         <h2>Auditoría y solicitudes ARCO</h2>
       </div>
-      <span class="pill">${t.length} eventos · ${n.length} solicitudes</span>
+      <div class="section-title-actions">
+        <span class="pill">${t.length} ${t.length===1?`evento`:`eventos`} · ${n.length} ${n.length===1?`solicitud`:`solicitudes`}</span>
+      </div>
     </div>
 
-    <article class="card wide">
+    <div class="dash-stats admin-audit-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Eventos auditados</span><span class="stat-icon" aria-hidden="true">🧾</span></div>
+        <div class="stat-num">${t.length}</div>
+        <p class="stat-note">Acciones registradas por el sistema.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Solicitudes ARCO</span><span class="stat-icon" aria-hidden="true">📬</span></div>
+        <div class="stat-num">${n.length}</div>
+        <p class="stat-note">Derechos de acceso y datos personales.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">En atención</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${i.length}</div>
+        <p class="stat-note">Recibidas o en proceso.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Resueltas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${a.length}</div>
+        <p class="stat-note">Con resolución registrada.</p>
+      </article>
+    </div>
+
+    <article class="card wide audit-requests-card">
       <div class="card-heading">
         <div>
           <span class="card-label">PRIV-06</span>
           <h2>Solicitudes de datos</h2>
         </div>
+        <span class="pill ${i.length?`pill-amber`:``}">${i.length?`${i.length} ${i.length===1?`pendiente`:`pendientes`}`:`Al día`}</span>
       </div>
       ${n.length?`
-        <ul class="data-list audit-list">
-          ${n.map(e=>`
-            <li>
-              <div>
-                <strong>${B(mt[e.kind]||e.kind)} · ${B(ht[e.status]||e.status)}</strong>
-                <small>Recibida: ${B(q(String(e.received_at).slice(0,10)))} · Plazo: ${B(q(String(e.due_at).slice(0,10)))}${e.resolved_at?` · Resuelta: ${B(q(String(e.resolved_at).slice(0,10)))}`:``}</small>
-                ${e.details?`<p>${B(e.details)}</p>`:``}
-                ${e.resolution?`<p class="muted"><strong>Resolución:</strong> ${B(e.resolution)}</p>`:``}
-              </div>
-              ${e.status===`received`||e.status===`in_progress`?`
-                <div class="row">
-                  <select data-request-status="${B(e.id)}" aria-label="Nuevo estado">
-                    <option value="in_progress">En proceso</option>
-                    <option value="resolved">Resuelta</option>
-                    <option value="rejected">Rechazada</option>
-                  </select>
-                  <input data-request-resolution="${B(e.id)}" placeholder="Motivo de la resolución" minlength="10" aria-label="Motivo de la resolución">
-                  <button class="btn primary" data-resolve-request="${B(e.id)}">Resolver</button>
+        <ul class="audit-request-list">
+          ${n.map(e=>{let t=e.status===`received`||e.status===`in_progress`;return`
+              <li class="audit-request status-${B(e.status)}">
+                <div class="audit-request-head">
+                  <div class="audit-request-copy">
+                    <strong>${B(mt[e.kind]||e.kind)}</strong>
+                    <small>
+                      Recibida: ${B(q(String(e.received_at).slice(0,10)))}
+                      · Plazo: ${B(q(String(e.due_at).slice(0,10)))}
+                      ${e.resolved_at?`· Resuelta: ${B(q(String(e.resolved_at).slice(0,10)))}`:``}
+                    </small>
+                  </div>
+                  <span class="pill ${e.status===`resolved`?`success`:e.status===`rejected`?`pill-red`:`pill-amber`}">
+                    ${B(ht[e.status]||e.status)}
+                  </span>
                 </div>
-              `:``}
-            </li>
-          `).join(``)}
+                ${e.details?`<p class="audit-request-detail">${B(e.details)}</p>`:``}
+                ${e.resolution?`<p class="audit-request-resolution"><strong>Resolución:</strong> ${B(e.resolution)}</p>`:``}
+                ${t?`
+                  <div class="audit-request-actions">
+                    <select data-request-status="${B(e.id)}" aria-label="Nuevo estado">
+                      <option value="in_progress">En proceso</option>
+                      <option value="resolved">Resuelta</option>
+                      <option value="rejected">Rechazada</option>
+                    </select>
+                    <input data-request-resolution="${B(e.id)}" placeholder="Motivo de la resolución (mín. 10)" minlength="10" aria-label="Motivo de la resolución">
+                    <button class="btn primary" data-resolve-request="${B(e.id)}">Resolver</button>
+                  </div>
+                `:``}
+              </li>
+            `}).join(``)}
         </ul>
       `:`<p class="empty-state">No hay solicitudes registradas.</p>`}
     </article>
 
-    <article class="card wide">
+    <article class="card wide audit-log-card">
       <div class="card-heading">
         <div>
           <span class="card-label">SEC-07</span>
           <h2>Registro de acciones</h2>
         </div>
+        <span class="pill">${t.length}</span>
       </div>
       ${t.length?`
         <ul class="data-list audit-list">
           ${t.map(e=>`
-            <li>
-              <div>
+            <li class="audit-log-row">
+              <div class="audit-log-copy">
                 <strong>${B(e.action)}</strong>
                 <small>${B(r.get(e.actor_id)||`Sistema`)} · ${B(e.entity_type)}${e.entity_id?` · ${B(e.entity_id)}`:``}</small>
               </div>
@@ -658,18 +795,51 @@ npm run dev</code></pre>
       `:`<p class="empty-state">Todavía no hay eventos auditados.</p>`}
     </article>
   `}async function _t(e){let t=e.dataset.resolveRequest,n=R.querySelector(`[data-request-status="${t}"]`)?.value,i=String(R.querySelector(`[data-request-resolution="${t}"]`)?.value||``).trim();if(n!==`in_progress`&&n!==`resolved`&&n!==`rejected`){V(`Selecciona un estado válido.`),$();return}if(n!==`in_progress`&&i.length<10){V(`Escribe una resolución de al menos 10 caracteres.`),$();return}e.disabled=!0,e.textContent=`Guardando…`;let{error:a}=await r.rpc(`app_resolve_data_request`,{p_request_id:t,p_status:n,p_resolution:i||`Solicitud tomada en atención.`});a?V(a.message||`No se pudo actualizar la solicitud.`):H(`Solicitud actualizada y registrada en auditoría.`),$(),await G(L.profile)}function vt(e){return`
-    <article class="card wide">
+    <div class="section-title">
+      <div>
+        <span class="card-label">Configuración</span>
+        <h2>Parámetros del sistema</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill">${e.settings.length} ${e.settings.length===1?`parámetro`:`parámetros`}</span>
+      </div>
+    </div>
+
+    <div class="dash-stats admin-settings-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Parámetros</span><span class="stat-icon" aria-hidden="true">⚙️</span></div>
+        <div class="stat-num">${e.settings.length}</div>
+        <p class="stat-note">Valores editables del sistema.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Entorno</span><span class="stat-icon" aria-hidden="true">🌐</span></div>
+        <div class="stat-num stat-num-sm">${B(i)}</div>
+        <p class="stat-note">GitHub Pages.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Aviso de privacidad</span><span class="stat-icon" aria-hidden="true">🔒</span></div>
+        <div class="stat-num stat-num-sm">${B(pe)}</div>
+        <p class="stat-note">Versión vigente.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Supabase</span><span class="stat-icon" aria-hidden="true">🗄️</span></div>
+        <div class="stat-num stat-num-sm">${B(yt())}</div>
+        <p class="stat-note">Proyecto conectado.</p>
+      </article>
+    </div>
+
+    <article class="card wide settings-card">
       <div class="card-heading">
         <div>
-          <span class="card-label">Configuración</span>
-          <h2>Parámetros del sistema</h2>
+          <span class="card-label">Valores</span>
+          <h2>Parámetros editables</h2>
         </div>
       </div>
       ${e.settings.length?`
         <ul class="data-list settings-list">
           ${e.settings.map(e=>`
-            <li>
-              <div>
+            <li class="setting-row">
+              <div class="setting-copy">
                 <strong>${B(e.key)}</strong>
                 <small>Actualizado: ${B(e.updated_at?new Date(e.updated_at).toLocaleString():`—`)}</small>
               </div>
@@ -683,17 +853,17 @@ npm run dev</code></pre>
       `:`<p class="empty-state">Sin parámetros configurados.</p>`}
     </article>
 
-    <article class="card wide">
+    <article class="card wide settings-env-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Entorno</span>
           <h2>Información técnica</h2>
         </div>
       </div>
-      <ul class="data-list">
-        <li><div><strong>App</strong><small>${B(i)} · GitHub Pages</small></div></li>
-        <li><div><strong>Supabase</strong><small>${B(yt())}</small></div></li>
-        <li><div><strong>Aviso de privacidad vigente</strong><small>${B(pe)}</small></div></li>
+      <ul class="settings-info">
+        <li><span>App</span><strong>${B(i)} · GitHub Pages</strong></li>
+        <li><span>Supabase</span><strong>${B(yt())}</strong></li>
+        <li><span>Aviso de privacidad vigente</span><strong>${B(pe)}</strong></li>
       </ul>
     </article>
   `}function yt(){try{return new URL(`https://ioikcrdxneuydylyhvwi.supabase.co`).host}catch{return`sin configurar`}}function bt(e){if(!e)return``;let t=new Date(`${String(e).slice(0,10)}T12:00:00`);return Number.isNaN(t.getTime())?``:t.toLocaleDateString(`es-MX`,{weekday:`short`,day:`numeric`})}function J(e){if(!e)return``;let t=new Date(e);if(Number.isNaN(t.getTime()))return``;let n=Math.max(0,Math.round((Date.now()-t.getTime())/1e3));if(n<60)return`ahora`;let r=Math.round(n/60);if(r<60)return`hace ${r} min`;let i=Math.round(r/60);if(i<24)return`hace ${i} h`;let a=Math.round(i/24);return a===1?`ayer`:a<30?`hace ${a} días`:t.toLocaleDateString(`es-MX`)}function xt(e){let t=[],n=e?.pending_consent||[],r=e?.inactive_students||[],i=e?.assignments_ending_soon||[];n.length&&t.push(`
