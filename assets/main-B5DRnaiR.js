@@ -1363,7 +1363,7 @@ npm run dev</code></pre>
       <div class="section-title"><div><span class="card-label">Alumnos</span><h2>Grupo</h2></div></div>
       <article class="card wide"><p class="empty-state">Todavía no hay alumnos. Da de alta al primero aquí abajo.</p></article>
       ${Xt(e)}
-    `}function Yt(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0),i=t.filter(e=>e.status===`completed`),a=t.filter(e=>e.status===`in_progress`),o=i.filter(e=>Number.isFinite(Number(e.score))),s=o.length?(o.reduce((e,t)=>e+Number(t.score),0)/o.length).toFixed(2):`—`,c=e=>{let t=[r,Math.max(0,Number(e)||0)].filter(e=>e>0);return t.length?Math.min(...t):0},l=e=>Number(e)>0?Number(e):`∞`,u=e=>e?new Date(e).toLocaleString(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`—`,d=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`};return`
+    `}function Yt(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=!!(e.settings||[]).find(e=>e.key===`final_exam_spanish_enabled`)?.value,i=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0),a=t.filter(e=>e.status===`completed`),o=t.filter(e=>e.status===`in_progress`),s=a.filter(e=>Number.isFinite(Number(e.score))),c=s.length?(s.reduce((e,t)=>e+Number(t.score),0)/s.length).toFixed(2):`—`,l=e=>{let t=[i,Math.max(0,Number(e)||0)].filter(e=>e>0);return t.length?Math.min(...t):0},u=e=>Number(e)>0?Number(e):`∞`,d=e=>e?new Date(e).toLocaleString(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`—`,f=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`};return`
     ${Bt()}
 
     <div class="section-title">
@@ -1372,7 +1372,7 @@ npm run dev</code></pre>
         <h2>Examen final de Español</h2>
       </div>
       <div class="section-title-actions">
-        <span class="pill ${i.length?`success`:``}">${i.length} ${i.length===1?`resultado`:`resultados`}</span>
+        <span class="pill ${a.length?`success`:``}">${a.length} ${a.length===1?`resultado`:`resultados`}</span>
         <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
@@ -1385,18 +1385,18 @@ npm run dev</code></pre>
       </article>
       <article class="stat-card stat-green">
         <div class="stat-top"><span class="stat-label">Terminadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
-        <div class="stat-num">${i.length}</div>
+        <div class="stat-num">${a.length}</div>
         <p class="stat-note">Con puntaje calculado en el servidor.</p>
       </article>
       <article class="stat-card stat-violet">
         <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
-        <div class="stat-num">${s}${s===`—`?``:` %`}</div>
+        <div class="stat-num">${c}${c===`—`?``:` %`}</div>
         <p class="stat-note">Solo alumnos que terminaron el examen.</p>
       </article>
       <article class="stat-card stat-amber">
         <div class="stat-top"><span class="stat-label">En curso</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
-        <div class="stat-num">${a.length}</div>
-        <p class="stat-note">${t[0]?`Última sesión: ${V(u(t[0].started_at))}`:`Todavía sin actividad.`}</p>
+        <div class="stat-num">${o.length}</div>
+        <p class="stat-note">${t[0]?`Última sesión: ${V(d(t[0].started_at))}`:`Todavía sin actividad.`}</p>
       </article>
     </div>
 
@@ -1418,11 +1418,11 @@ npm run dev</code></pre>
           <div class="exam-policy-control">
             <label class="field">
               <span>Intentos permitidos</span>
-              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${r}" inputmode="numeric">
+              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${i}" inputmode="numeric">
             </label>
             <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
           </div>
-          <p class="group-exam-note">Ahora: <strong>${l(r)}</strong> ${r===1?`intento global`:`intentos globales`}.</p>
+          <p class="group-exam-note">Ahora: <strong>${u(i)}</strong> ${i===1?`intento global`:`intentos globales`}.</p>
           <ul class="exam-policy-help">
             <li><span aria-hidden="true">♾️</span> Usa <strong>0</strong> para no limitar.</li>
             <li><span aria-hidden="true">⚖️</span> Se aplica el menor entre el tope global y el del grupo.</li>
@@ -1437,11 +1437,11 @@ npm run dev</code></pre>
           </div>
           ${n.length?`
             <div class="exam-group-list">
-              ${n.map(e=>{let t=(e.students||[]).length,n=c(e.max_attempts);return`
+              ${n.map(e=>{let t=(e.students||[]).length,n=l(e.max_attempts);return`
                   <div class="exam-group-row">
                     <div class="exam-group-info">
                       <strong>${V(e.name)}</strong>
-                      <small>${t} ${t===1?`alumno`:`alumnos`} · Efectivo: <strong>${l(n)}</strong></small>
+                      <small>${t} ${t===1?`alumno`:`alumnos`} · Efectivo: <strong>${u(n)}</strong></small>
                     </div>
                     <div class="exam-group-actions">
                       <label class="field">
@@ -1509,8 +1509,8 @@ npm run dev</code></pre>
                     <span class="student-code">${V(e.student_code||`—`)}</span>
                     · ${V(e.group_name||`Sin grupo`)}
                     · ${t?`${Number(e.correct_answers)}/${Number(e.total_questions)} aciertos`:`${Number(e.answered_questions||0)} respondidas`}
-                    · ⏱ ${d(e.duration_ms)}
-                    · ${V(u(e.started_at))}
+                    · ⏱ ${f(e.duration_ms)}
+                    · ${V(d(e.started_at))}
                   </small>
                 </div>
                 <span class="pill ${t?`success`:`pill-amber`}">${t&&Number.isFinite(n)?`${n.toFixed(2)} %`:`En curso`}</span>
@@ -1538,15 +1538,15 @@ npm run dev</code></pre>
             <div class="exam-card-pills">
               <span class="pill violet">13 secciones</span>
               <span class="pill info">136 preguntas</span>
-              <span class="pill ${globalExamEnabled?`success`:`pill-amber`}">${globalExamEnabled?`Activo (global)`:`Bloqueado (global)`}</span>
+              <span class="pill ${r?`success`:`pill-amber`}">${r?`Activo (global)`:`Bloqueado (global)`}</span>
             </div>
           </div>
         </div>
-        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${maxAttempts>0?`Tienes ${maxAttempts} ${maxAttempts===1?`intento`:`intentos`}.`:`Sin límite de intentos.`} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
+        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${i>0?`Tienes ${i} ${i===1?`intento`:`intentos`}.`:`Sin límite de intentos.`} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
         <div class="exam-facts">
           <div><strong>13</strong><small>secciones</small></div>
           <div><strong>136</strong><small>preguntas</small></div>
-          <div><strong>${l(r)}</strong><small>${r===1?`intento`:`intentos`} (global)</small></div>
+          <div><strong>${u(i)}</strong><small>${i===1?`intento`:`intentos`} (global)</small></div>
         </div>
         <p class="exam-tip"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${y}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
         <div class="exam-card-actions">
