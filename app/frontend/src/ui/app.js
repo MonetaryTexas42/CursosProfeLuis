@@ -4861,6 +4861,12 @@ function staffActivityTabMarkup(data) {
     ['calificacion', 'Calificaciones'],
     ['observacion', 'Observaciones']
   ];
+  const kindLabels = Object.fromEntries(filters.slice(1));
+
+  const counts = { ejercicio: 0, unidad: 0, tarea: 0, calificacion: 0, observacion: 0 };
+  for (const entry of entries) {
+    if (counts[entry.kind] != null) counts[entry.kind] += 1;
+  }
 
   return `
     <div class="section-title">
@@ -4868,20 +4874,61 @@ function staffActivityTabMarkup(data) {
         <span class="card-label">Actividad</span>
         <h2>Registro de actividades</h2>
       </div>
-      <span class="pill">${entries.length} eventos recientes</span>
+      <div class="section-title-actions">
+        <span class="pill">${entries.length} ${entries.length === 1 ? 'evento reciente' : 'eventos recientes'}</span>
+      </div>
     </div>
-    <article class="card wide">
+
+    <div class="dash-stats activity-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Ejercicios</span><span class="stat-icon" aria-hidden="true">✏️</span></div>
+        <div class="stat-num">${counts.ejercicio}</div>
+        <p class="stat-note">Intentos correctos e incorrectos.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Unidades</span><span class="stat-icon" aria-hidden="true">🎓</span></div>
+        <div class="stat-num">${counts.unidad}</div>
+        <p class="stat-note">Unidades completadas por alumnos.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Entregas</span><span class="stat-icon" aria-hidden="true">📤</span></div>
+        <div class="stat-num">${counts.tarea}</div>
+        <p class="stat-note">Tareas entregadas o actualizadas.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Calificaciones</span><span class="stat-icon" aria-hidden="true">🏅</span></div>
+        <div class="stat-num">${counts.calificacion}</div>
+        <p class="stat-note">${counts.observacion} ${counts.observacion === 1 ? 'observación registrada' : 'observaciones registradas'}.</p>
+      </article>
+    </div>
+
+    <article class="card wide activity-card">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Línea de tiempo</span>
+          <h2>Movimientos recientes</h2>
+        </div>
+        <span class="pill">${entries.length} ${entries.length === 1 ? 'evento' : 'eventos'}</span>
+      </div>
+
       <div class="activity-filters" data-activity-filters>
         ${filters.map(([key, label], index) => `
-          <button class="filter-chip ${index === 0 ? 'active' : ''}" type="button" data-activity-filter="${key}">${escapeHtml(label)}</button>
+          <button class="filter-chip ${index === 0 ? 'active' : ''}" type="button" data-activity-filter="${key}">
+            ${escapeHtml(label)}
+            <span class="filter-count">${key === 'todo' ? entries.length : counts[key] ?? 0}</span>
+          </button>
         `).join('')}
       </div>
+
       <div class="activity-feed" data-activity-feed>
         ${entries.length ? entries.map((entry) => `
-          <div class="activity-item" data-activity-kind="${escapeHtml(entry.kind)}">
+          <div class="activity-item kind-${escapeHtml(entry.kind)}" data-activity-kind="${escapeHtml(entry.kind)}">
             <span class="activity-emoji" aria-hidden="true">${escapeHtml(entry.emoji || '•')}</span>
             <div class="activity-body">
-              <strong>${escapeHtml(entry.title || 'Actividad')}</strong>
+              <div class="activity-title-row">
+                <strong>${escapeHtml(entry.title || 'Actividad')}</strong>
+                <span class="activity-kind">${escapeHtml(kindLabels[entry.kind] || entry.kind || 'Evento')}</span>
+              </div>
               <span>${escapeHtml(entry.detail || '')}</span>
               <small>${escapeHtml(entry.name || '')}${entry.student ? ` · ${escapeHtml(entry.student)}` : ''} · ${escapeHtml(formatRelative(entry.ts))}</small>
             </div>

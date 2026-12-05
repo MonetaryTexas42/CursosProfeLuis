@@ -4032,63 +4032,171 @@ body.ficha-open {
   }
 }
 
-/* ---------------- Registro de actividad ---------------- */
+/* ---------------- Registro de actividad v2 ---------------- */
+.activity-stats .stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.activity-stats .stat-blue .stat-num { color: var(--info); }
+.activity-stats .stat-green .stat-num { color: var(--good); }
+.activity-stats .stat-violet .stat-num { color: var(--brand-2); }
+.activity-stats .stat-amber .stat-num { color: var(--amber); }
+
+.activity-card .card-heading {
+  align-items: center;
+}
+
 .activity-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 1px solid var(--line);
   background: var(--panel-2);
   color: var(--muted);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 7px 12px;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.filter-chip:hover { color: var(--text); }
+.filter-chip:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--brand) 26%, var(--line));
+}
 
 .filter-chip.active {
   background: linear-gradient(120deg, var(--brand), var(--brand-2));
   border-color: transparent;
   color: #fff;
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--brand) 65%, transparent);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.filter-chip.active .filter-count {
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .activity-feed {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .activity-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-left: 3px solid var(--line);
+  border-radius: 12px;
   background: var(--soft-row);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+.activity-item:hover {
+  background: var(--panel-2);
+}
+
+.activity-item.kind-ejercicio { border-left-color: var(--info); }
+.activity-item.kind-unidad { border-left-color: var(--good); }
+.activity-item.kind-tarea { border-left-color: var(--brand-2); }
+.activity-item.kind-calificacion { border-left-color: var(--amber); }
+.activity-item.kind-observacion { border-left-color: var(--brand); }
+
 .activity-emoji {
-  font-size: 18px;
-  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 17px;
+  line-height: 1;
 }
 
 .activity-body {
   display: grid;
-  gap: 2px;
+  gap: 3px;
+  min-width: 0;
   font-size: 13px;
 }
 
-.activity-body span { color: var(--muted); font-size: 12.5px; }
-.activity-body small { color: var(--muted); font-size: 11.5px; }
+.activity-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.activity-title-row strong {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.activity-kind {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kind-ejercicio .activity-kind { color: var(--info); border-color: color-mix(in srgb, var(--info) 35%, var(--line)); }
+.kind-unidad .activity-kind { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+.kind-tarea .activity-kind { color: var(--brand-2); border-color: color-mix(in srgb, var(--brand-2) 35%, var(--line)); }
+.kind-calificacion .activity-kind { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
+.kind-observacion .activity-kind { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+
+.activity-body > span {
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.activity-body small {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
 
 @media (max-width: 640px) {
   .attendance-row { grid-template-columns: 1fr; }
@@ -4099,6 +4207,11 @@ body.ficha-open {
   .task-student .attendance-who { grid-column: 1 / -1; }
   .task-student .status-seg { grid-column: 1 / -1; justify-self: start; overflow-x: auto; max-width: 100%; }
   .task-student .task-score { width: 100%; }
+
+  .activity-item { padding: 11px 12px; }
+  .activity-emoji { width: 30px; height: 30px; font-size: 15px; }
+  .activity-filters { gap: 6px; }
+  .filter-chip { padding: 6px 10px; font-size: 11.5px; }
 }
 
 /* ---------------- Ficha responsive ---------------- */
