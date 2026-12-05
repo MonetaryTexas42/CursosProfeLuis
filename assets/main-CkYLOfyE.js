@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-P2-FUoYH.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-BNk8t5g8.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1860,7 +1860,7 @@ npm run dev</code></pre>
         `).join(``):`<p class="empty-state">Todavía no hay actividad registrada. En cuanto haya ejercicios, entregas o calificaciones aparecerán aquí.</p>`}
       </div>
     </article>
-  `}function cn(e){let t=L.profile,n=t&&t.role===`admin`,r=pn(t,`vocational`);r?.completed_at;let i=+!!r?.personality_result;return`
+  `}function cn(e){let t=L.profile,n=pn(t,`vocational`),r=!!n?.completed_at,i=+!!n?.personality_result;return`
     ${Dt()}
 
     <div class="section-title">
@@ -1868,90 +1868,127 @@ npm run dev</code></pre>
         <span class="card-label">Orientación</span>
         <h2>Taller vocacional</h2>
       </div>
+      <div class="section-title-actions">
+        <span class="pill ${r?`success`:``}">${r?`Test completado`:`Test pendiente`}</span>
+      </div>
     </div>
 
-    ${n?`
-      <article class="card wide">
-        <div class="card-heading">
-          <div><span class="card-label">Test</span><h2>Realizar test vocacional</h2></div>
+    <article class="card wide vocational-hero">
+      <span class="vocational-hero-icon" aria-hidden="true">🧭</span>
+      <div class="vocational-hero-copy">
+        <span class="card-label">Test RIASEC y checklist</span>
+        <h2>Catálogo de escuelas, test y guía vocacional</h2>
+        <p class="muted">Incluye el test RIASEC de 60 preguntas, comparador de 47 planteles en 12 instituciones (UNAM, IPN, Bachilleres, CONALEP, CBTIS y más) y guía imprimible para acompañar la elección de bachillerato de tus alumnos.</p>
+        <div class="vocational-hero-actions">
+          <a class="btn primary" href="./vocacional.html">Abrir taller vocacional completo →</a>
         </div>
-        <form class="form" id="vocational-test-form">
-          <label class="field">
-            <span>Selecciona un test</span>
-            <select name="test-type" required>
-              <option value="">Elige un test...</option>
-              <option value="riasec">Test RIASEC</option>
-              <option value="checklist">Checklist de habilidades</option>
-            </select>
-          </label>
-          <div class="row">
-            <button class="btn primary" type="submit">Iniciar test</button>
-          </div>
-        </form>
-      </article>
-    `:``}
+      </div>
+    </article>
 
-    ${r?`
-      <article class="card wide">
+    ${n?`
+      <article class="card wide vocational-result-card">
         <div class="card-heading">
           <div>
             <span class="card-label">Resultado</span>
             <h2>Test completado</h2>
           </div>
-          <small>${B(r.completed_at||``)}</small>
+          <small>${B(n.completed_at||``)}</small>
         </div>
 
-        <div class="personality-summary">
-          <div class="personality-circle ${i>=1?`done`:``}" title="Personalidad completada"></div>
-          <span class="pill">${i>=1?`Completado`:`Pendiente`}</span>
-        </div>
+        <div class="vocational-result-body">
+          <div class="personality-summary">
+            <div class="personality-circle ${i>=1?`done`:``}" title="Personalidad completada"></div>
+            <span class="pill ${i>=1?`success`:``}">${i>=1?`Completado`:`Pendiente`}</span>
+          </div>
 
-        <div class="vocational-results">
-          ${i?`
-            <p>${B(r.personality_result||`Sin resultado`)}</p>`:``}
+          <div class="vocational-results">
+            ${i?`<p>${B(n.personality_result||`Sin resultado`)}</p>`:`<p class="empty-state">Aún no hay un resultado de personalidad registrado. Completa el taller para verlo aquí.</p>`}
           </div>
         </div>
       </article>
     `:`
-      <article class="card wide"><p class="empty-state">Realiza el test vocacional para ver tus resultados aquí.</p></article>
+      <article class="card wide">
+        <p class="empty-state">Realiza el test vocacional para ver tus resultados aquí. También puedes abrir el taller completo desde el botón de arriba.</p>
+      </article>
     `}
-  `}function ln(e){let t=e.students||[];return`
+  `}function ln(e){let t=e.students||[],n=t.reduce((e,t)=>e+(t.guardians||[]).length,0),r=t.filter(e=>!(e.guardians||[]).length).length,i=t.length?Math.round((t.length-r)*100/t.length):null;return`
     <div class="section-title">
       <div>
         <span class="card-label">Tutores</span>
         <h2>Invitaciones por correo y avisos a tutores</h2>
       </div>
+      <div class="section-title-actions">
+        <span class="pill ${t.length?`info`:``}">${t.length} ${t.length===1?`alumno`:`alumnos`}</span>
+      </div>
     </div>
-    <article class="card wide">
-      <div class="card-heading"><div><span class="card-label">Alumnos</span><h2>Vínculos con tutores</h2></div></div>
+
+    <div class="dash-stats tutor-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Alumnos</span><span class="stat-icon" aria-hidden="true">👥</span></div>
+        <div class="stat-num">${t.length}</div>
+        <p class="stat-note">Con expediente activo.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Tutores vinculados</span><span class="stat-icon" aria-hidden="true">🔗</span></div>
+        <div class="stat-num">${n}</div>
+        <p class="stat-note">Contactos con correo o WhatsApp.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Sin tutor</span><span class="stat-icon" aria-hidden="true">⚠️</span></div>
+        <div class="stat-num">${r}</div>
+        <p class="stat-note">${r===1?`Alumno pendiente de invitar.`:`Alumnos pendientes de invitar.`}</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Cobertura</span><span class="stat-icon" aria-hidden="true">📊</span></div>
+        <div class="stat-num">${i===null?`—`:`${i}%`}</div>
+        <p class="stat-note">Alumnos con al menos un tutor.</p>
+      </article>
+    </div>
+
+    <article class="card wide tutor-card">
+      <div class="card-heading">
+        <div><span class="card-label">Alumnos</span><h2>Vínculos con tutores</h2></div>
+        <span class="pill">${n} ${n===1?`vínculo`:`vínculos`}</span>
+      </div>
       ${t.length?`
-        <ul class="data-list invite-list">
-          ${t.map(e=>`
-            <li>
-              <div>
-                <strong>${B(e.full_name)}</strong>
-                <small>${B(e.student_code)} · ${(e.guardians||[]).length} ${(e.guardians||[]).length===1?`tutor`:`tutores`} vinculado(s)</small>
-              </div>
-              <div class="row">
-                <button class="btn ghost" data-invite-toggle="${B(e.id)}">Invitar tutor</button>
-                <button class="btn ghost" data-advise-student="${B(e.id)}">Avisar tutor</button>
-                <button class="btn ghost" data-reissue-invite="${B(e.id)}" data-student-name="${B(e.full_name)}">Enlace de acceso</button>
-              </div>
-              <form class="form invite-form hidden" data-invite-form="${B(e.id)}" data-student-code="${B(e.student_code)}">
-                <label class="field"><span>Nombre del tutor</span><input name="full_name" required placeholder="Nombre completo"></label>
-                <label class="field"><span>Teléfono (WhatsApp)</span><input name="phone" type="tel" placeholder="52 1 55 1234 5678"></label>
-                <label class="field"><span>Parentesco (opcional)</span><input name="relationship" placeholder="madre, padre…"></label>
-                <label class="field"><span>Correo (opcional — si no tiene, se genera uno interno)</span><input name="email" type="email"></label>
-                <div class="row">
-                  <button class="btn primary" type="submit">Crear invitación</button>
-                  <button class="btn ghost" type="button" data-invite-cancel="${B(e.id)}">Cancelar</button>
+        <div class="tutor-list">
+          ${t.map(e=>{let t=e.guardians||[];return`
+              <div class="tutor-item">
+                <div class="tutor-item-head">
+                  <div class="tutor-who">
+                    <span class="avatar small">${B((e.full_name||`?`).slice(0,1).toUpperCase())}</span>
+                    <div class="tutor-who-body">
+                      <strong>${B(e.full_name)}</strong>
+                      <small><code>${B(e.student_code)}</code> · ${t.length} ${t.length===1?`tutor vinculado`:`tutores vinculados`}</small>
+                      <div class="tutor-guardians">
+                        ${t.length?t.map(e=>`<span class="tutor-chip">${B(e.full_name||`Tutor`)}${e.relationship?` · ${B(e.relationship)}`:``}</span>`).join(``):`<span class="tutor-chip is-empty">Sin tutor vinculado</span>`}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tutor-actions">
+                    <button class="btn ghost" type="button" data-invite-toggle="${B(e.id)}">Invitar tutor</button>
+                    <button class="btn ghost" type="button" data-advise-student="${B(e.id)}">Avisar tutor</button>
+                    <button class="btn ghost" type="button" data-reissue-invite="${B(e.id)}" data-student-name="${B(e.full_name)}">Enlace de acceso</button>
+                  </div>
                 </div>
-              </form>
-              <div class="invite-result hidden" data-invite-result="${B(e.id)}"></div>
-              <div class="advise-form hidden" data-advise-form="${B(e.id)}"></div>
-            </li>
-          `).join(``)}
-        </ul>
+
+                <form class="form invite-form hidden" data-invite-form="${B(e.id)}" data-student-code="${B(e.student_code)}">
+                  <div class="tutor-form-grid">
+                    <label class="field"><span>Nombre del tutor</span><input name="full_name" required placeholder="Nombre completo"></label>
+                    <label class="field"><span>Teléfono (WhatsApp)</span><input name="phone" type="tel" placeholder="52 1 55 1234 5678"></label>
+                    <label class="field"><span>Parentesco (opcional)</span><input name="relationship" placeholder="madre, padre…"></label>
+                    <label class="field"><span>Correo (opcional)</span><input name="email" type="email" placeholder="Se genera uno interno si se deja vacío"></label>
+                  </div>
+                  <div class="tutor-form-actions">
+                    <button class="btn primary" type="submit">Crear invitación</button>
+                    <button class="btn ghost" type="button" data-invite-cancel="${B(e.id)}">Cancelar</button>
+                  </div>
+                </form>
+                <div class="invite-result hidden" data-invite-result="${B(e.id)}"></div>
+                <div class="advise-form hidden" data-advise-form="${B(e.id)}"></div>
+              </div>
+            `}).join(``)}
+        </div>
       `:`<p class="empty-state">No hay alumnos. Da de alta primero.</p>`}
     </article>
   `}var un=[`var(--brand)`,`var(--brand-2)`,`#0ea5e9`,`#f59e0b`,`#10b981`,`#ef4444`,`#ec4899`,`#14b8a6`];function dn(e){let t=0;for(let n of String(e||``))t=t*31+n.charCodeAt(0)|0;return un[Math.abs(t)%un.length]}function fn(e){if(!e.student)return`
