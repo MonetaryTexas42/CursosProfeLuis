@@ -207,16 +207,16 @@ export function lecturaExamStudentCard() {
           </div>
         </div>
         <div class="exam-card-pills">
-          <span class="pill violet">3 lecturas</span>
-          <span class="pill info">12 preguntas</span>
+          <span class="pill violet">5 lecturas largas</span>
+          <span class="pill info">30 preguntas</span>
           <span class="pill pill-amber">En preparación</span>
         </div>
       </div>
-      <p class="muted">Un examen con lecturas completas: un cuento, un texto informativo y un artículo de opinión. Se abrirá cuando tu profesor lo active.</p>
+      <p class="muted">Un examen con lecturas completas: un cuento, un texto de divulgación, un artículo de opinión, una crónica y un texto cultural. Se abrirá cuando tu profesor lo active.</p>
       <div class="exam-facts">
-        <div><strong>3</strong><small>lecturas</small></div>
-        <div><strong>12</strong><small>preguntas</small></div>
-        <div><strong>30</strong><small>minutos sugeridos</small></div>
+        <div><strong>5</strong><small>lecturas</small></div>
+        <div><strong>30</strong><small>preguntas</small></div>
+        <div><strong>60</strong><small>minutos sugeridos</small></div>
       </div>
       <div class="row exam-card-actions">
         <div class="exam-attempts-note">

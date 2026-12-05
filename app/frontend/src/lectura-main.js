@@ -154,24 +154,24 @@ function render() {
         <div class="section-title">
           <div>
             <span class="card-label">Lecturas</span>
-            <h2>Tres textos para leer con calma</h2>
+            <h2>Cinco textos para leer con calma</h2>
           </div>
-          <span class="pill info">Un cuento · Un texto informativo · Un artículo de opinión</span>
+          <span class="pill info">Un cuento · Un texto de divulgación · Un artículo de opinión · Una crónica · Un texto cultural</span>
         </div>
         ${LECTURAS.map(readingMarkup).join('')}
 
         <div class="section-title">
           <div>
             <span class="card-label">Preguntas</span>
-            <h2>Doce reactivos de opción múltiple</h2>
+            <h2>Treinta reactivos de opción múltiple</h2>
           </div>
-          <span class="pill violet">4 por lectura</span>
+          <span class="pill violet">6 por lectura</span>
         </div>
         ${EXAMEN_LECTURAS.map(questionMarkup).join('')}
 
         <article class="card wide lec-note">
           <span class="card-label">Siguiente paso</span>
-          <p>Este borrador está listo para integrarse al banco de preguntas del examen final: cada lectura se convertiría en una sección y los 12 reactivos en preguntas del banco, con la misma política de intentos y modo supervisado.</p>
+          <p>Este borrador está listo para integrarse al banco de preguntas del examen final: cada lectura se convertiría en una sección y los 30 reactivos en preguntas del banco, con la misma política de intentos y modo supervisado.</p>
         </article>
       </main>
     </div>
