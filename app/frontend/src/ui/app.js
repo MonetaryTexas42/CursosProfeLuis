@@ -4685,7 +4685,8 @@ async function savePayDialog(event, form) {  event.preventDefault();
   }
 }
 
-function staffTasksTabMarkup(data) {  const tasks = data.tasks || [];
+function staffTasksTabMarkup(data) {
+  const tasks = data.tasks || [];
   const groups = data.groups || [];
   const subjects = data.board || [];
   const units = data.publishedUnits || data.units || [];
@@ -4703,21 +4704,58 @@ function staffTasksTabMarkup(data) {  const tasks = data.tasks || [];
     return late ? `Venció ${formatted}` : `Entrega ${formatted}`;
   };
 
+  const totals = { submissions: 0, delivered: 0, pending: 0 };
+  for (const task of tasks) {
+    const submissions = task.submissions || [];
+    totals.submissions += submissions.length;
+    totals.delivered += submissions.filter((sub) => sub.status === 'submitted' || sub.status === 'late').length;
+  }
+  totals.pending = Math.max(0, totals.submissions - totals.delivered);
+  const deliveryRate = totals.submissions
+    ? Math.round((totals.delivered * 100) / totals.submissions)
+    : null;
+
   return `
     <div class="section-title">
       <div>
         <span class="card-label">Tareas</span>
         <h2>Asignar, revisar y calificar</h2>
       </div>
-      <span class="pill">${tasks.length} ${tasks.length === 1 ? 'tarea activa' : 'tareas activas'}</span>
+      <div class="section-title-actions">
+        <span class="pill ${tasks.length ? 'info' : ''}">${tasks.length} ${tasks.length === 1 ? 'tarea activa' : 'tareas activas'}</span>
+      </div>
     </div>
 
-    <article class="card wide">
+    <div class="dash-stats task-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Tareas activas</span><span class="stat-icon" aria-hidden="true">📝</span></div>
+        <div class="stat-num">${tasks.length}</div>
+        <p class="stat-note">Asignadas a tus grupos.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Entregadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${totals.delivered}</div>
+        <p class="stat-note">A tiempo o con retraso.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Pendientes</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${totals.pending}</div>
+        <p class="stat-note">Sin marcar como entregadas.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Tasa de entrega</span><span class="stat-icon" aria-hidden="true">📈</span></div>
+        <div class="stat-num">${deliveryRate === null ? '—' : `${deliveryRate}%`}</div>
+        <p class="stat-note">Sobre ${totals.submissions} ${totals.submissions === 1 ? 'entrega esperada' : 'entregas esperadas'}.</p>
+      </article>
+    </div>
+
+    <article class="card wide task-create-card">
       <div class="card-heading">
         <div><span class="card-label">Nueva tarea</span><h2>Asignar al grupo</h2></div>
+        <span class="pill">Se guarda al instante</span>
       </div>
       <form class="form task-form" id="create-task-form">
-        <label class="field"><span>Título</span><input name="title" required placeholder="Investigación sobre figuras literarias"></label>
+        <label class="field field-wide"><span>Título</span><input name="title" required placeholder="Investigación sobre figuras literarias"></label>
         <div class="task-form-grid">
           <label class="field"><span>Grupo</span>
             <select name="group_id" required>
@@ -4744,52 +4782,72 @@ function staffTasksTabMarkup(data) {  const tasks = data.tasks || [];
           <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" min="0.1" step="0.1" value="10" required></label>
         </div>
         <label class="field"><span>Instrucciones</span><textarea name="instructions" rows="3" placeholder="Qué debe entregar el alumno, formato y criterios."></textarea></label>
-        <button class="btn primary" type="submit">Crear tarea</button>
+        <div class="task-form-actions">
+          <button class="btn primary" type="submit">Crear tarea</button>
+        </div>
       </form>
     </article>
 
-    ${tasks.length ? tasks.map((task) => {
-      const submissions = task.submissions || [];
-      const done = submissions.filter((sub) => sub.status === 'submitted' || sub.status === 'late').length;
-      return `
-        <article class="task-card" data-task-card="${escapeHtml(task.id)}">
-          <div class="task-head">
-            <div>
-              <span class="card-label" style="color:${escapeHtml(task.subject_color || 'var(--brand)')}">${escapeHtml(task.subject_name || 'Materia')}</span>
-              <h3>${escapeHtml(task.title)}</h3>
-              <div class="task-meta">
-                <span class="pill pill-blue">${escapeHtml(task.group_name || 'Grupo')}</span>
-                <span class="pill ${task.due_at && new Date(task.due_at) < new Date() ? 'pill-red' : 'pill-green'}">${escapeHtml(dueLabel(task))}</span>
-                <span class="pill">${escapeHtml(task.max_score)} pts</span>
-                <span class="pill" data-task-count="${escapeHtml(task.id)}">${done}/${submissions.length} entregadas</span>
-                ${task.unit_title ? `<span class="pill">${escapeHtml(task.unit_title)}</span>` : ''}
+    <div class="task-list">
+      ${tasks.length ? tasks.map((task) => {
+        const submissions = task.submissions || [];
+        const done = submissions.filter((sub) => sub.status === 'submitted' || sub.status === 'late').length;
+        const total = submissions.length;
+        const pct = total ? Math.round((done * 100) / total) : 0;
+        const pending = Math.max(0, total - done);
+        return `
+          <article class="task-card" data-task-card="${escapeHtml(task.id)}">
+            <div class="task-card-head">
+              <div class="task-title-block">
+                <span class="task-subject" style="color:${escapeHtml(task.subject_color || 'var(--brand)')}">${escapeHtml(task.subject_name || 'Materia')}</span>
+                <h3>${escapeHtml(task.title)}</h3>
+                <div class="task-meta">
+                  <span class="pill pill-blue">${escapeHtml(task.group_name || 'Grupo')}</span>
+                  <span class="pill ${task.due_at && new Date(task.due_at) < new Date() ? 'pill-red' : 'pill-green'}">${escapeHtml(dueLabel(task))}</span>
+                  <span class="pill">${escapeHtml(task.max_score)} pts</span>
+                  ${task.unit_title ? `<span class="pill">${escapeHtml(task.unit_title)}</span>` : ''}
+                </div>
+              </div>
+              <div class="task-progress">
+                <div class="task-progress-copy">
+                  <strong data-task-count="${escapeHtml(task.id)}">${done}/${total}</strong>
+                  <small>${done === 1 ? 'entregada' : 'entregadas'} · ${pending} ${pending === 1 ? 'pendiente' : 'pendientes'}</small>
+                </div>
+                <div class="task-progress-bar" role="img" aria-label="${pct}% de entregas">
+                  <span style="width:${pct}%"></span>
+                </div>
               </div>
             </div>
-          </div>
-          ${task.instructions ? `<p class="muted task-instructions">${escapeHtml(task.instructions)}</p>` : ''}
-          <div class="task-students">
-            ${submissions.length ? submissions.map((sub) => `
-              <div class="task-student" data-task-row data-task-id="${escapeHtml(task.id)}" data-student-id="${escapeHtml(sub.student_id)}" data-status="${escapeHtml(sub.status || 'pending')}">
-                <div class="attendance-who">
-                  <span class="avatar small">${escapeHtml((sub.name || '?').slice(0, 1).toUpperCase())}</span>
-                  <div>
-                    <strong>${escapeHtml(sub.name)}</strong>
-                    <small>${escapeHtml(sub.code)}</small>
+
+            ${task.instructions ? `<p class="muted task-instructions">${escapeHtml(task.instructions)}</p>` : ''}
+
+            <div class="task-students">
+              ${submissions.length ? submissions.map((sub) => {
+                const status = sub.status || 'pending';
+                return `
+                  <div class="task-student" data-task-row data-task-id="${escapeHtml(task.id)}" data-student-id="${escapeHtml(sub.student_id)}" data-status="${escapeHtml(status)}">
+                    <div class="attendance-who">
+                      <span class="avatar small">${escapeHtml((sub.name || '?').slice(0, 1).toUpperCase())}</span>
+                      <div>
+                        <strong>${escapeHtml(sub.name)}</strong>
+                        <small>${escapeHtml(sub.code)}</small>
+                      </div>
+                    </div>
+                    <div class="status-seg" role="group" aria-label="Entrega de ${escapeHtml(sub.name)}">
+                      ${Object.entries(taskStatusLabels).map(([value, label]) => `
+                        <button class="status-btn ${status === value ? 'active' : ''}" type="button" data-task-status="${value}">${escapeHtml(label)}</button>
+                      `).join('')}
+                    </div>
+                    <input class="task-score" type="number" min="0" max="${escapeHtml(task.max_score)}" step="0.1" value="${sub.score ?? ''}" placeholder="Pts" data-task-score aria-label="Puntaje de ${escapeHtml(sub.name)}">
+                    <button class="btn-mini primary" type="button" data-save-task-submission>Guardar</button>
                   </div>
-                </div>
-                <div class="status-seg" role="group" aria-label="Entrega de ${escapeHtml(sub.name)}">
-                  ${Object.entries(taskStatusLabels).map(([value, label]) => `
-                    <button class="status-btn ${((sub.status || 'pending') === value) ? 'active' : ''}" type="button" data-task-status="${value}">${escapeHtml(label)}</button>
-                  `).join('')}
-                </div>
-                <input class="task-score" type="number" min="0" max="${escapeHtml(task.max_score)}" step="0.1" value="${sub.score ?? ''}" placeholder="Pts" data-task-score aria-label="Puntaje de ${escapeHtml(sub.name)}">
-                <button class="btn-mini primary" type="button" data-save-task-submission>Guardar</button>
-              </div>
-            `).join('') : '<p class="empty-state">Este grupo no tiene alumnos activos.</p>'}
-          </div>
-        </article>
-      `;
-    }).join('') : '<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>'}
+                `;
+              }).join('') : '<p class="empty-state">Este grupo no tiene alumnos activos.</p>'}
+            </div>
+          </article>
+        `;
+      }).join('') : '<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>'}
+    </div>
   `;
 }
 
