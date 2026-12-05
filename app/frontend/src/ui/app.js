@@ -2287,77 +2287,124 @@ function adminUsersMarkup(data) {
   const teachers = data.profiles.filter((profile) => profile.role === 'teacher');
   const guardians = data.guardians;
   const external = data.externalAccounts || [];
-  const linkedProfileIds = new Set(
-    (data.students || []).map((student) => student.profile_id)
-  );
+  const students = data.students || [];
+  const linkedProfileIds = new Set(students.map((student) => student.profile_id));
   const unlinkedStudents = data.profiles.filter(
     (profile) => profile.role === 'student' && !linkedProfileIds.has(profile.id)
   );
 
   const userRow = (profile) => `
-    <li>
-      <div>
-        <strong>${escapeHtml(profile.full_name)}${profile.role === 'admin' ? ' · Tú' : ''}</strong>
-        <small>${escapeHtml(profile.email || profile.username || 'Sin identificador')}</small>
+    <li class="user-row">
+      <div class="user-identity">
+        <span class="avatar small">${escapeHtml((profile.full_name || '?').slice(0, 1).toUpperCase())}</span>
+        <div class="user-meta">
+          <strong>${escapeHtml(profile.full_name)}${profile.role === 'admin' ? ' · Tú' : ''}</strong>
+          <small>${escapeHtml(profile.email || profile.username || 'Sin identificador')}</small>
+        </div>
       </div>
       ${profile.role === 'admin' ? `
         <span class="pill success">Activo</span>
       ` : `
-        <button class="btn ghost" data-toggle-user="${escapeHtml(profile.id)}" data-active="${profile.active ? '1' : '0'}">
-          ${profile.active ? 'Desactivar' : 'Activar'}
-        </button>
+        <div class="user-actions">
+          <span class="pill ${profile.active ? 'success' : 'pill-red'}">${profile.active ? 'Activo' : 'Inactivo'}</span>
+          <button class="btn ghost" data-toggle-user="${escapeHtml(profile.id)}" data-active="${profile.active ? '1' : '0'}">
+            ${profile.active ? 'Desactivar' : 'Activar'}
+          </button>
+        </div>
       `}
     </li>
   `;
 
   return `
-    <article class="card wide">
+    <div class="section-title">
+      <div>
+        <span class="card-label">Usuarios</span>
+        <h2>Profesores, alumnos y tutores</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill">${data.profiles.length} ${data.profiles.length === 1 ? 'perfil' : 'perfiles'}</span>
+      </div>
+    </div>
+
+    <div class="dash-stats admin-user-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Profesores</span><span class="stat-icon" aria-hidden="true">🧑‍🏫</span></div>
+        <div class="stat-num">${teachers.length}</div>
+        <p class="stat-note">Con acceso al panel docente.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Alumnos</span><span class="stat-icon" aria-hidden="true">🎓</span></div>
+        <div class="stat-num">${students.length}</div>
+        <p class="stat-note">${unlinkedStudents.length} ${unlinkedStudents.length === 1 ? 'perfil sin ficha' : 'perfiles sin ficha'}.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Tutores</span><span class="stat-icon" aria-hidden="true">👪</span></div>
+        <div class="stat-num">${guardians.length}</div>
+        <p class="stat-note">Vinculados a un alumno.</p>
+      </article>
+      <article class="stat-card ${external.length ? 'stat-amber' : 'stat-green'}">
+        <div class="stat-top"><span class="stat-label">Cuentas externas</span><span class="stat-icon" aria-hidden="true">🛡️</span></div>
+        <div class="stat-num">${external.length}</div>
+        <p class="stat-note">${external.length ? 'Revisa y bloquea colados.' : 'Sin cuentas coladas.'}</p>
+      </article>
+    </div>
+
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Profesores y admin</span>
           <h2>${teachers.length ? countLabel(teachers.length, 'profesor', 'profesores') : 'Sin profesores'}</h2>
         </div>
+        <span class="pill">${data.profiles.filter((profile) => profile.role === 'teacher' || profile.role === 'admin').length} ${data.profiles.filter((profile) => profile.role === 'teacher' || profile.role === 'admin').length === 1 ? 'cuenta' : 'cuentas'}</span>
       </div>
-      <ul class="data-list">
+      <ul class="data-list user-list">
         ${data.profiles.filter((profile) => profile.role === 'teacher' || profile.role === 'admin').map(userRow).join('')}
       </ul>
 
       <details class="admin-details">
         <summary>Crear profesor</summary>
         <form class="form" id="create-teacher-form">
-          <label class="field">
-            <span>Nombre completo</span>
-            <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
-          </label>
-          <label class="field">
-            <span>Correo</span>
-            <input name="email" type="email" autocomplete="off" placeholder="profesor@colegio.mx" required>
-          </label>
-          <label class="field">
-            <span>Contraseña (mínimo 12, con mayúscula, minúscula y número)</span>
-            <input name="password" type="text" autocomplete="off" minlength="12" placeholder="Contraseña temporal" required>
-          </label>
-          <button class="btn primary" type="submit">Crear profesor</button>
+          <div class="admin-form-grid">
+            <label class="field">
+              <span>Nombre completo</span>
+              <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
+            </label>
+            <label class="field">
+              <span>Correo</span>
+              <input name="email" type="email" autocomplete="off" placeholder="profesor@colegio.mx" required>
+            </label>
+            <label class="field field-wide">
+              <span>Contraseña (mínimo 12, con mayúscula, minúscula y número)</span>
+              <input name="password" type="text" autocomplete="off" minlength="12" placeholder="Contraseña temporal" required>
+            </label>
+          </div>
+          <div class="admin-form-actions">
+            <button class="btn primary" type="submit">Crear profesor</button>
+          </div>
         </form>
       </details>
     </article>
 
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Alumnos</span>
-          <h2>${data.students.length ? countLabel(data.students.length, 'alumno', 'alumnos') : 'Sin alumnos'}</h2>
+          <h2>${students.length ? countLabel(students.length, 'alumno', 'alumnos') : 'Sin alumnos'}</h2>
         </div>
+        <span class="pill">${students.length}</span>
       </div>
-      ${data.students.length ? `
-        <ul class="data-list">
-          ${data.students.map((student) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(student.full_name)}</strong>
-                <small>${escapeHtml(student.student_code)} · ${escapeHtml(student.group_name)} · ${escapeHtml(student.status)}</small>
+      ${students.length ? `
+        <ul class="data-list user-list">
+          ${students.map((student) => `
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${escapeHtml((student.full_name || '?').slice(0, 1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${escapeHtml(student.full_name)}</strong>
+                  <small>${escapeHtml(student.student_code)} · ${escapeHtml(student.group_name)} · ${escapeHtml(student.status)}</small>
+                </div>
               </div>
-              <div class="row">
+              <div class="user-actions">
                 <button class="btn ghost" data-reset-student="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.full_name)}">Nueva contraseña</button>
                 <button class="btn ghost" data-reissue-invite="${escapeHtml(student.id)}" data-student-name="${escapeHtml(student.full_name)}">Enlace de acceso</button>
               </div>
@@ -2367,22 +2414,26 @@ function adminUsersMarkup(data) {
       ` : '<p class="empty-state">Todavía no hay alumnos.</p>'}
     </article>
 
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Tutores</span>
           <h2>${guardians.length ? countLabel(guardians.length, 'tutor', 'tutores') : 'Sin tutores'}</h2>
         </div>
+        <span class="pill">${guardians.length}</span>
       </div>
       ${guardians.length ? `
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${guardians.map((guardian) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(guardian.full_name)}</strong>
-                <small>${escapeHtml(guardian.email || guardian.phone || 'Sin contacto')} · Alumnos: ${guardian.students.map(escapeHtml).join(', ') || '—'}</small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${escapeHtml((guardian.full_name || '?').slice(0, 1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${escapeHtml(guardian.full_name)}</strong>
+                  <small>${escapeHtml(guardian.email || guardian.phone || 'Sin contacto')} · Alumnos: ${guardian.students.map(escapeHtml).join(', ') || '—'}</small>
+                </div>
               </div>
-              <span class="pill ${guardian.active ? 'success' : ''}">${guardian.active ? 'Activo' : 'Inactivo'}</span>
+              <span class="pill ${guardian.active ? 'success' : 'pill-red'}">${guardian.active ? 'Activo' : 'Inactivo'}</span>
             </li>
           `).join('')}
         </ul>
@@ -2395,7 +2446,7 @@ function adminUsersMarkup(data) {
 
 function adminExternalAccountsMarkup(external, unlinkedStudents) {
   return `
-    <article class="card wide">
+    <article class="card wide admin-user-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Detección de colados</span>
@@ -2405,16 +2456,19 @@ function adminExternalAccountsMarkup(external, unlinkedStudents) {
       </div>
       <p class="muted">Cuentas creadas fuera de la plataforma (sin perfil ni grupo). No pueden ver nada del curso. Aquí puedes <strong>bloquearlas</strong> o vincularlas desde el alta de alumnos con su correo.</p>
       ${external.length ? `
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${external.map((account) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(account.email)}</strong>
-                <small>
-                  ${account.banned ? '⛔ Bloqueada' : account.email_confirmed ? 'Correo confirmado' : '⚠️ Correo sin confirmar'}
-                  · Creada ${escapeHtml(formatRelative(account.created_at))}
-                  · Último acceso: ${account.last_sign_in_at ? escapeHtml(formatRelative(account.last_sign_in_at)) : 'nunca'}
-                </small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${escapeHtml((account.email || '?').slice(0, 1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${escapeHtml(account.email)}</strong>
+                  <small>
+                    ${account.banned ? '⛔ Bloqueada' : account.email_confirmed ? 'Correo confirmado' : '⚠️ Correo sin confirmar'}
+                    · Creada ${escapeHtml(formatRelative(account.created_at))}
+                    · Último acceso: ${account.last_sign_in_at ? escapeHtml(formatRelative(account.last_sign_in_at)) : 'nunca'}
+                  </small>
+                </div>
               </div>
               <button class="btn ghost ${account.banned ? '' : 'danger'}" data-ban-account="${escapeHtml(account.id)}" data-ban="${account.banned ? '0' : '1'}">
                 ${account.banned ? 'Desbloquear' : 'Bloquear'}
@@ -2426,7 +2480,7 @@ function adminExternalAccountsMarkup(external, unlinkedStudents) {
     </article>
 
     ${unlinkedStudents.length ? `
-      <article class="card wide">
+      <article class="card wide admin-user-card">
         <div class="card-heading">
           <div>
             <span class="card-label">Revisar</span>
@@ -2434,12 +2488,15 @@ function adminExternalAccountsMarkup(external, unlinkedStudents) {
           </div>
           <span class="pill pill-amber">${unlinkedStudents.length}</span>
         </div>
-        <ul class="data-list">
+        <ul class="data-list user-list">
           ${unlinkedStudents.map((profile) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(profile.full_name)}</strong>
-                <small>${escapeHtml(profile.email || profile.username || 'Sin identificador')} · Sin ficha de alumno en ningún grupo</small>
+            <li class="user-row">
+              <div class="user-identity">
+                <span class="avatar small">${escapeHtml((profile.full_name || '?').slice(0, 1).toUpperCase())}</span>
+                <div class="user-meta">
+                  <strong>${escapeHtml(profile.full_name)}</strong>
+                  <small>${escapeHtml(profile.email || profile.username || 'Sin identificador')} · Sin ficha de alumno en ningún grupo</small>
+                </div>
               </div>
               <button class="btn ghost" data-toggle-user="${escapeHtml(profile.id)}" data-active="${profile.active ? '1' : '0'}">
                 ${profile.active ? 'Desactivar' : 'Activar'}
@@ -2459,38 +2516,94 @@ function adminContentMarkup(data) {
     unitsBySubject.get(unit.subject_id).push(unit);
   }
 
+  const totals = data.stats.reduce((acc, row) => {
+    acc.units += Number(row.units_total || 0);
+    acc.published += Number(row.units_published || 0);
+    acc.exercises += Number(row.exercises || 0);
+    acc.quizzes += Number(row.quiz_count || 0);
+    return acc;
+  }, { units: 0, published: 0, exercises: 0, quizzes: 0 });
+
   return `
-    <article class="card wide">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Contenido</span>
-          <h2>Materias y unidades</h2>
-        </div>
+    <div class="section-title">
+      <div>
+        <span class="card-label">Contenido</span>
+        <h2>Materias y unidades</h2>
+      </div>
+      <div class="section-title-actions">
         <span class="pill">Versión 1 publicada</span>
       </div>
+    </div>
+
+    <div class="dash-stats admin-content-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Materias</span><span class="stat-icon" aria-hidden="true">📚</span></div>
+        <div class="stat-num">${data.stats.length}</div>
+        <p class="stat-note">${data.stats.filter((row) => row.subject_active).length} activas.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Unidades</span><span class="stat-icon" aria-hidden="true">📦</span></div>
+        <div class="stat-num">${totals.units}</div>
+        <p class="stat-note">${totals.published} publicadas.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Ejercicios</span><span class="stat-icon" aria-hidden="true">✏️</span></div>
+        <div class="stat-num">${totals.exercises}</div>
+        <p class="stat-note">Disponibles para los alumnos.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Quiz</span><span class="stat-icon" aria-hidden="true">📝</span></div>
+        <div class="stat-num">${totals.quizzes}</div>
+        <p class="stat-note">Evaluaciones cortas.</p>
+      </article>
+    </div>
+
+    <article class="card wide content-board">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Plan de estudios</span>
+          <h2>Materias y sus unidades</h2>
+        </div>
+        <span class="pill">${totals.units} ${totals.units === 1 ? 'unidad' : 'unidades'}</span>
+      </div>
       ${data.stats.length ? `
-        <ul class="data-list">
-          ${data.stats.map((row) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(row.subject_name)}</strong>
-                <small>
-                  ${row.units_total} unidades · ${row.units_published} publicadas ·
-                  ${row.exercises} ejercicios · ${row.quiz_count} quiz · ${Number(row.has_reto) > 0 ? 'con reto' : 'sin reto'}
-                </small>
-              </div>
-              <span class="pill ${row.subject_active ? 'success' : ''}">${row.subject_active ? 'Activa' : 'Inactiva'}</span>
-            </li>
-            ${(unitsBySubject.get(row.subject_id) || []).map((unit) => `
-              <li class="unit-row">
-                <div>
-                  <small>U${String(unit.num).padStart(2, '0')} · ${escapeHtml(unit.title)}</small>
+        <div class="content-subject-list">
+          ${data.stats.map((row) => {
+            const units = unitsBySubject.get(row.subject_id) || [];
+            const published = units.filter((unit) => unit.status === 'published').length;
+            const pct = units.length ? Math.round((published * 100) / units.length) : 0;
+            return `
+              <section class="content-subject">
+                <header class="content-subject-head">
+                  <div class="content-subject-copy">
+                    <strong>${escapeHtml(row.subject_name)}</strong>
+                    <small>
+                      ${row.units_total} unidades · ${row.units_published} publicadas ·
+                      ${row.exercises} ejercicios · ${row.quiz_count} quiz · ${Number(row.has_reto) > 0 ? 'con reto' : 'sin reto'}
+                    </small>
+                  </div>
+                  <span class="pill ${row.subject_active ? 'success' : 'pill-red'}">${row.subject_active ? 'Activa' : 'Inactiva'}</span>
+                </header>
+                <div class="content-progress" role="img" aria-label="${pct}% de unidades publicadas">
+                  <span style="width:${pct}%"></span>
                 </div>
-                <span class="pill ${unit.status === 'published' ? 'success' : ''}">${escapeHtml(unit.status)}</span>
-              </li>
-            `).join('')}
-          `).join('')}
-        </ul>
+                ${units.length ? `
+                  <ul class="content-units">
+                    ${units.map((unit) => `
+                      <li class="content-unit">
+                        <div>
+                          <span class="content-unit-num">U${String(unit.num).padStart(2, '0')}</span>
+                          <span>${escapeHtml(unit.title)}</span>
+                        </div>
+                        <span class="pill ${unit.status === 'published' ? 'success' : 'pill-amber'}">${unit.status === 'published' ? 'Publicada' : escapeHtml(unit.status)}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                ` : '<p class="empty-state">Esta materia aún no tiene unidades.</p>'}
+              </section>
+            `;
+          }).join('')}
+        </div>
       ` : '<p class="empty-state">Sin estadísticas de contenido.</p>'}
     </article>
   `;
@@ -2518,6 +2631,8 @@ function adminAuditMarkup(data) {
   const logs = data.auditLog || [];
   const requests = data.dataRequests || [];
   const actorNames = new Map((data.profiles || []).map((item) => [item.id, item.full_name || item.email || item.id]));
+  const pending = requests.filter((request) => request.status === 'received' || request.status === 'in_progress');
+  const resolved = requests.filter((request) => request.status === 'resolved');
 
   return `
     <div class="section-title">
@@ -2525,55 +2640,94 @@ function adminAuditMarkup(data) {
         <span class="card-label">Gobierno</span>
         <h2>Auditoría y solicitudes ARCO</h2>
       </div>
-      <span class="pill">${logs.length} eventos · ${requests.length} solicitudes</span>
+      <div class="section-title-actions">
+        <span class="pill">${logs.length} ${logs.length === 1 ? 'evento' : 'eventos'} · ${requests.length} ${requests.length === 1 ? 'solicitud' : 'solicitudes'}</span>
+      </div>
     </div>
 
-    <article class="card wide">
+    <div class="dash-stats admin-audit-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Eventos auditados</span><span class="stat-icon" aria-hidden="true">🧾</span></div>
+        <div class="stat-num">${logs.length}</div>
+        <p class="stat-note">Acciones registradas por el sistema.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Solicitudes ARCO</span><span class="stat-icon" aria-hidden="true">📬</span></div>
+        <div class="stat-num">${requests.length}</div>
+        <p class="stat-note">Derechos de acceso y datos personales.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">En atención</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${pending.length}</div>
+        <p class="stat-note">Recibidas o en proceso.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Resueltas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${resolved.length}</div>
+        <p class="stat-note">Con resolución registrada.</p>
+      </article>
+    </div>
+
+    <article class="card wide audit-requests-card">
       <div class="card-heading">
         <div>
           <span class="card-label">PRIV-06</span>
           <h2>Solicitudes de datos</h2>
         </div>
+        <span class="pill ${pending.length ? 'pill-amber' : ''}">${pending.length ? `${pending.length} ${pending.length === 1 ? 'pendiente' : 'pendientes'}` : 'Al día'}</span>
       </div>
       ${requests.length ? `
-        <ul class="data-list audit-list">
-          ${requests.map((request) => `
-            <li>
-              <div>
-                <strong>${escapeHtml(dataRequestKindLabels[request.kind] || request.kind)} · ${escapeHtml(dataRequestStatusLabels[request.status] || request.status)}</strong>
-                <small>Recibida: ${escapeHtml(formatDate(String(request.received_at).slice(0, 10)))} · Plazo: ${escapeHtml(formatDate(String(request.due_at).slice(0, 10)))}${request.resolved_at ? ` · Resuelta: ${escapeHtml(formatDate(String(request.resolved_at).slice(0, 10)))}` : ''}</small>
-                ${request.details ? `<p>${escapeHtml(request.details)}</p>` : ''}
-                ${request.resolution ? `<p class="muted"><strong>Resolución:</strong> ${escapeHtml(request.resolution)}</p>` : ''}
-              </div>
-              ${request.status === 'received' || request.status === 'in_progress' ? `
-                <div class="row">
-                  <select data-request-status="${escapeHtml(request.id)}" aria-label="Nuevo estado">
-                    <option value="in_progress">En proceso</option>
-                    <option value="resolved">Resuelta</option>
-                    <option value="rejected">Rechazada</option>
-                  </select>
-                  <input data-request-resolution="${escapeHtml(request.id)}" placeholder="Motivo de la resolución" minlength="10" aria-label="Motivo de la resolución">
-                  <button class="btn primary" data-resolve-request="${escapeHtml(request.id)}">Resolver</button>
+        <ul class="audit-request-list">
+          ${requests.map((request) => {
+            const isPending = request.status === 'received' || request.status === 'in_progress';
+            return `
+              <li class="audit-request status-${escapeHtml(request.status)}">
+                <div class="audit-request-head">
+                  <div class="audit-request-copy">
+                    <strong>${escapeHtml(dataRequestKindLabels[request.kind] || request.kind)}</strong>
+                    <small>
+                      Recibida: ${escapeHtml(formatDate(String(request.received_at).slice(0, 10)))}
+                      · Plazo: ${escapeHtml(formatDate(String(request.due_at).slice(0, 10)))}
+                      ${request.resolved_at ? `· Resuelta: ${escapeHtml(formatDate(String(request.resolved_at).slice(0, 10)))}` : ''}
+                    </small>
+                  </div>
+                  <span class="pill ${request.status === 'resolved' ? 'success' : request.status === 'rejected' ? 'pill-red' : 'pill-amber'}">
+                    ${escapeHtml(dataRequestStatusLabels[request.status] || request.status)}
+                  </span>
                 </div>
-              ` : ''}
-            </li>
-          `).join('')}
+                ${request.details ? `<p class="audit-request-detail">${escapeHtml(request.details)}</p>` : ''}
+                ${request.resolution ? `<p class="audit-request-resolution"><strong>Resolución:</strong> ${escapeHtml(request.resolution)}</p>` : ''}
+                ${isPending ? `
+                  <div class="audit-request-actions">
+                    <select data-request-status="${escapeHtml(request.id)}" aria-label="Nuevo estado">
+                      <option value="in_progress">En proceso</option>
+                      <option value="resolved">Resuelta</option>
+                      <option value="rejected">Rechazada</option>
+                    </select>
+                    <input data-request-resolution="${escapeHtml(request.id)}" placeholder="Motivo de la resolución (mín. 10)" minlength="10" aria-label="Motivo de la resolución">
+                    <button class="btn primary" data-resolve-request="${escapeHtml(request.id)}">Resolver</button>
+                  </div>
+                ` : ''}
+              </li>
+            `;
+          }).join('')}
         </ul>
       ` : '<p class="empty-state">No hay solicitudes registradas.</p>'}
     </article>
 
-    <article class="card wide">
+    <article class="card wide audit-log-card">
       <div class="card-heading">
         <div>
           <span class="card-label">SEC-07</span>
           <h2>Registro de acciones</h2>
         </div>
+        <span class="pill">${logs.length}</span>
       </div>
       ${logs.length ? `
         <ul class="data-list audit-list">
           ${logs.map((entry) => `
-            <li>
-              <div>
+            <li class="audit-log-row">
+              <div class="audit-log-copy">
                 <strong>${escapeHtml(entry.action)}</strong>
                 <small>${escapeHtml(actorNames.get(entry.actor_id) || 'Sistema')} · ${escapeHtml(entry.entity_type)}${entry.entity_id ? ` · ${escapeHtml(entry.entity_id)}` : ''}</small>
               </div>
@@ -2623,18 +2777,51 @@ async function resolveDataRequest(button) {
 
 function adminSettingsMarkup(data) {
   return `
-    <article class="card wide">
+    <div class="section-title">
+      <div>
+        <span class="card-label">Configuración</span>
+        <h2>Parámetros del sistema</h2>
+      </div>
+      <div class="section-title-actions">
+        <span class="pill">${data.settings.length} ${data.settings.length === 1 ? 'parámetro' : 'parámetros'}</span>
+      </div>
+    </div>
+
+    <div class="dash-stats admin-settings-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Parámetros</span><span class="stat-icon" aria-hidden="true">⚙️</span></div>
+        <div class="stat-num">${data.settings.length}</div>
+        <p class="stat-note">Valores editables del sistema.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Entorno</span><span class="stat-icon" aria-hidden="true">🌐</span></div>
+        <div class="stat-num stat-num-sm">${escapeHtml(appEnv)}</div>
+        <p class="stat-note">GitHub Pages.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Aviso de privacidad</span><span class="stat-icon" aria-hidden="true">🔒</span></div>
+        <div class="stat-num stat-num-sm">${escapeHtml(PRIVACY_DOCUMENT_VERSION)}</div>
+        <p class="stat-note">Versión vigente.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Supabase</span><span class="stat-icon" aria-hidden="true">🗄️</span></div>
+        <div class="stat-num stat-num-sm">${escapeHtml(projectUrlLabel())}</div>
+        <p class="stat-note">Proyecto conectado.</p>
+      </article>
+    </div>
+
+    <article class="card wide settings-card">
       <div class="card-heading">
         <div>
-          <span class="card-label">Configuración</span>
-          <h2>Parámetros del sistema</h2>
+          <span class="card-label">Valores</span>
+          <h2>Parámetros editables</h2>
         </div>
       </div>
       ${data.settings.length ? `
         <ul class="data-list settings-list">
           ${data.settings.map((setting) => `
-            <li>
-              <div>
+            <li class="setting-row">
+              <div class="setting-copy">
                 <strong>${escapeHtml(setting.key)}</strong>
                 <small>Actualizado: ${escapeHtml(setting.updated_at ? new Date(setting.updated_at).toLocaleString() : '—')}</small>
               </div>
@@ -2648,17 +2835,17 @@ function adminSettingsMarkup(data) {
       ` : '<p class="empty-state">Sin parámetros configurados.</p>'}
     </article>
 
-    <article class="card wide">
+    <article class="card wide settings-env-card">
       <div class="card-heading">
         <div>
           <span class="card-label">Entorno</span>
           <h2>Información técnica</h2>
         </div>
       </div>
-      <ul class="data-list">
-        <li><div><strong>App</strong><small>${escapeHtml(appEnv)} · GitHub Pages</small></div></li>
-        <li><div><strong>Supabase</strong><small>${escapeHtml(projectUrlLabel())}</small></div></li>
-        <li><div><strong>Aviso de privacidad vigente</strong><small>${escapeHtml(PRIVACY_DOCUMENT_VERSION)}</small></div></li>
+      <ul class="settings-info">
+        <li><span>App</span><strong>${escapeHtml(appEnv)} · GitHub Pages</strong></li>
+        <li><span>Supabase</span><strong>${escapeHtml(projectUrlLabel())}</strong></li>
+        <li><span>Aviso de privacidad vigente</span><strong>${escapeHtml(PRIVACY_DOCUMENT_VERSION)}</strong></li>
       </ul>
     </article>
   `;

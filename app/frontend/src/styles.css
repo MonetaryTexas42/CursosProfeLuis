@@ -4220,6 +4220,19 @@ body.ficha-open {
   .vocational-hero { flex-direction: column; }
   .vocational-result-body { grid-template-columns: 1fr; align-items: start; }
   .vocational-result-body .personality-summary { justify-items: start; }
+
+  .user-list li.user-row { align-items: flex-start; }
+  .user-actions { width: 100%; }
+  .user-actions .btn { flex: 1 1 auto; }
+  .admin-form-actions .btn { width: 100%; }
+  .content-subject { padding: 12px; }
+  .audit-request { padding: 12px; }
+  .audit-request-actions { width: 100%; }
+  .audit-request-actions .btn { flex: 1 1 auto; }
+  .audit-request-actions input { flex: 1 1 100%; }
+  .setting-edit { flex: 1 1 100%; justify-content: stretch; }
+  .setting-edit input { flex: 1 1 100%; }
+  .setting-edit .btn { width: 100%; }
 }
 
 /* ---------------- Tutores v2 ---------------- */
@@ -4416,6 +4429,361 @@ body.ficha-open {
 .vocational-results p {
   margin: 0;
   line-height: 1.55;
+}
+
+/* ---------------- Administración v2 ---------------- */
+.admin-user-stats .stat-note,
+.admin-content-stats .stat-note,
+.admin-audit-stats .stat-note,
+.admin-settings-stats .stat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-user-stats .stat-blue .stat-num,
+.admin-content-stats .stat-blue .stat-num,
+.admin-audit-stats .stat-blue .stat-num,
+.admin-settings-stats .stat-blue .stat-num { color: var(--info); }
+
+.admin-user-stats .stat-green .stat-num,
+.admin-content-stats .stat-green .stat-num,
+.admin-audit-stats .stat-green .stat-num,
+.admin-settings-stats .stat-green .stat-num { color: var(--good); }
+
+.admin-user-stats .stat-violet .stat-num,
+.admin-content-stats .stat-violet .stat-num,
+.admin-audit-stats .stat-violet .stat-num,
+.admin-settings-stats .stat-violet .stat-num { color: var(--brand-2); }
+
+.admin-user-stats .stat-amber .stat-num,
+.admin-content-stats .stat-amber .stat-num,
+.admin-audit-stats .stat-amber .stat-num,
+.admin-settings-stats .stat-amber .stat-num { color: var(--amber); }
+
+.stat-num-sm {
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+  word-break: break-word;
+}
+
+.admin-user-card .card-heading,
+.content-board .card-heading,
+.audit-requests-card .card-heading,
+.audit-log-card .card-heading,
+.settings-card .card-heading,
+.settings-env-card .card-heading {
+  align-items: center;
+}
+
+.user-list {
+  gap: 10px;
+}
+
+.user-list li.user-row {
+  padding: 11px 14px;
+  border-radius: 12px;
+}
+
+.user-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.user-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.user-meta small {
+  overflow-wrap: anywhere;
+}
+
+.user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-actions .btn {
+  width: auto;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.admin-form-grid .field-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.admin-form-actions .btn {
+  width: auto;
+}
+
+.content-subject-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.content-subject {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel-2);
+}
+
+.content-subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.content-subject-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.content-subject-copy strong {
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.content-subject-copy small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.content-progress {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.content-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transition: width 0.2s ease;
+}
+
+.content-units {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-unit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 13px;
+}
+
+.content-unit > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.content-unit-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--panel));
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.audit-request-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-request {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.audit-request.status-received,
+.audit-request.status-in_progress { border-left-color: var(--amber); }
+.audit-request.status-resolved { border-left-color: var(--good); }
+.audit-request.status-rejected { border-left-color: var(--bad); }
+
+.audit-request-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.audit-request-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.audit-request-copy small {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.audit-request-detail,
+.audit-request-resolution {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.audit-request-resolution {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--soft-row);
+  color: var(--muted);
+}
+
+.audit-request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.audit-request-actions select,
+.audit-request-actions input {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.audit-request-actions input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.audit-request-actions .btn {
+  width: auto;
+}
+
+.audit-log-row {
+  align-items: flex-start;
+}
+
+.audit-log-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.audit-log-copy small {
+  overflow-wrap: anywhere;
+}
+
+.settings-list li.setting-row {
+  align-items: flex-start;
+}
+
+.setting-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setting-copy strong {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+.setting-edit {
+  flex: 1 1 280px;
+  justify-content: flex-end;
+}
+
+.setting-edit input {
+  flex: 1 1 180px;
+}
+
+.settings-info {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-info li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft-row);
+}
+
+.settings-info span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.settings-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 /* ---------------- Ficha responsive ---------------- */
