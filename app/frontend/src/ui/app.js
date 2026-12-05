@@ -3892,14 +3892,14 @@ function staffExamTabMarkup(data) {
         <div class="exam-card-identity">
           <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
           <div>
-            <span class="card-label">Borrador · Segundo examen de Español</span>
+            <span class="card-label">Aprobado · Segundo examen de Español</span>
             <h2>Lectura y comprensión</h2>
           </div>
         </div>
         <div class="exam-card-pills">
           <span class="pill violet">5 lecturas largas</span>
           <span class="pill info">30 preguntas</span>
-          <span class="pill pill-amber">En preparación</span>
+          <span class="pill success">Disponible para alumnos</span>
         </div>
       </div>
       <p class="muted">Un cuento, un texto de divulgación, un artículo de opinión, una crónica y un texto cultural, con 6 preguntas por lectura. Cada reactivo incluye su clave y explicación para revisión docente.</p>
@@ -3910,11 +3910,11 @@ function staffExamTabMarkup(data) {
       </div>
       <div class="row exam-card-actions">
         <div class="exam-attempts-note">
-          <strong>Listo para revisión</strong>
-          <small>Cuando se apruebe, se integra al banco de preguntas con la misma política de intentos y modo supervisado.</small>
+          <strong>Aprobado y visible para alumnos</strong>
+          <small>Los alumnos ya pueden abrirlo desde su panel. (Esta versión es de práctica en la página; si quieres guardarlo en el banco con intentos/calificación oficial, lo integro al backend cuando me lo indiques.)</small>
         </div>
         <div class="exam-card-buttons">
-          <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir borrador →</a>
+          <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
         </div>
       </div>
     </article>

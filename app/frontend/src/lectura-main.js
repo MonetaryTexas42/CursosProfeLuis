@@ -117,7 +117,7 @@ function render() {
         <section class="student-hero lec-hero">
           <div class="student-hero-row">
             <div class="student-hero-copy">
-              <span class="kicker">Borrador · Revisión docente</span>
+              <span class="kicker">Disponible para alumnos · Práctica de comprensión lectora</span>
               <h1>${esc(EXAMEN_LECTURA_META.titulo)}</h1>
               <p class="muted">${esc(EXAMEN_LECTURA_META.descripcion)}</p>
             </div>
@@ -170,8 +170,8 @@ function render() {
         ${EXAMEN_LECTURAS.map(questionMarkup).join('')}
 
         <article class="card wide lec-note">
-          <span class="card-label">Siguiente paso</span>
-          <p>Este borrador está listo para integrarse al banco de preguntas del examen final: cada lectura se convertiría en una sección y los 30 reactivos en preguntas del banco, con la misma política de intentos y modo supervisado.</p>
+          <span class="card-label">Nota</span>
+          <p>Este examen ya está disponible para que los alumnos lo practiquen aquí. Si más adelante quieres que cuente como calificación oficial (con intentos, tiempo y registro en el panel), se puede integrar al banco del examen final con la misma política de intentos y modo supervisado.</p>
         </article>
       </main>
     </div>
