@@ -6941,6 +6941,17 @@ body.unit-assign-open {
   margin-top: 18px;
 }
 
+/* Tarjeta del borrador del examen de lectura (alumno y profesor) */
+.lec-draft-card {
+  border-left: 4px solid var(--brand-2);
+}
+
+.lec-draft-icon {
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  font-size: 19px;
+  box-shadow: 0 10px 24px rgba(124, 77, 255, 0.32);
+}
+
 @media print {
   .lec-answer-foot,
   .lec-page .student-hero-actions,

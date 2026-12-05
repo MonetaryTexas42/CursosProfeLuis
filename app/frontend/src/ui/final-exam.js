@@ -195,6 +195,42 @@ export function examDashboardCard(summary) {
   `;
 }
 
+export function lecturaExamStudentCard() {
+  return `
+    <article class="card wide exam-card lec-draft-card" style="margin-top:14px">
+      <div class="exam-card-head">
+        <div class="exam-card-identity">
+          <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
+          <div>
+            <span class="card-label">Próximamente · Segundo examen de Español</span>
+            <h2>Lectura y comprensión</h2>
+          </div>
+        </div>
+        <div class="exam-card-pills">
+          <span class="pill violet">3 lecturas</span>
+          <span class="pill info">12 preguntas</span>
+          <span class="pill pill-amber">En preparación</span>
+        </div>
+      </div>
+      <p class="muted">Un examen con lecturas completas: un cuento, un texto informativo y un artículo de opinión. Se abrirá cuando tu profesor lo active.</p>
+      <div class="exam-facts">
+        <div><strong>3</strong><small>lecturas</small></div>
+        <div><strong>12</strong><small>preguntas</small></div>
+        <div><strong>30</strong><small>minutos sugeridos</small></div>
+      </div>
+      <div class="row exam-card-actions">
+        <div class="exam-attempts-note">
+          <strong>Disponible pronto</strong>
+          <small>Mientras tanto, sigue practicando con la guía y tus unidades de Español.</small>
+        </div>
+        <div class="exam-card-buttons">
+          <button class="btn ghost" disabled>🔒 En preparación</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 let exam = null;
 
 export function openFinalExam(root, { onClose, preview = false, resume = false } = {}) {

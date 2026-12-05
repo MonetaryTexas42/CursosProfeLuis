@@ -1,6 +1,6 @@
 import { supabase, isConfigured, toStudentEmail, studentEmailDomain, appEnv } from '../lib/supabase.js';
 import { downloadReceiptPdf } from './receipt-pdf.js';
-import { fetchExamSummary, examDashboardCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
+import { fetchExamSummary, examDashboardCard, lecturaExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
 import { vocationalDashboardCard } from './vocational.js';
 
 const roleLabels = {
@@ -3767,7 +3767,6 @@ function staffExamTabMarkup(data) {
       </div>
       <div class="section-title-actions">
         <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
-        <a class="btn ghost" href="./lectura-examen.html" target="_blank" rel="noopener">📖 Examen de lectura (borrador)</a>
         <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
@@ -3853,6 +3852,38 @@ function staffExamTabMarkup(data) {
               }).join('')}
             </div>
           ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
+        </div>
+      </div>
+    </article>
+
+    <article class="card wide lec-draft-card">
+      <div class="exam-card-head">
+        <div class="exam-card-identity">
+          <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
+          <div>
+            <span class="card-label">Borrador · Segundo examen de Español</span>
+            <h2>Lectura y comprensión</h2>
+          </div>
+        </div>
+        <div class="exam-card-pills">
+          <span class="pill violet">3 lecturas</span>
+          <span class="pill info">12 preguntas</span>
+          <span class="pill pill-amber">En preparación</span>
+        </div>
+      </div>
+      <p class="muted">Un cuento, un texto informativo y un artículo de opinión, con 4 preguntas por lectura. Cada reactivo incluye su clave y explicación para revisión docente.</p>
+      <div class="exam-facts">
+        <div><strong>3</strong><small>lecturas completas</small></div>
+        <div><strong>12</strong><small>preguntas con clave</small></div>
+        <div><strong>30</strong><small>minutos sugeridos</small></div>
+      </div>
+      <div class="row exam-card-actions">
+        <div class="exam-attempts-note">
+          <strong>Listo para revisión</strong>
+          <small>Cuando se apruebe, se integra al banco de preguntas con la misma política de intentos y modo supervisado.</small>
+        </div>
+        <div class="exam-card-buttons">
+          <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir borrador →</a>
         </div>
       </div>
     </article>
@@ -5541,6 +5572,7 @@ function studentDashboardMarkup(data) {
 
     <section id="examenes-finales" class="scroll-mt">
       ${examDashboardCard(data.exam)}
+      ${lecturaExamStudentCard()}
     </section>
     ${vocationalDashboardCard()}
     ${studentTestsMarkup(data)}
