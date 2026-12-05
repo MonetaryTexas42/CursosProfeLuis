@@ -6865,30 +6865,31 @@ function unitMarkup(unitView) {
     return `
       <div class="shell">
         ${headerMarkup()}
-        <main id="main-content" tabindex="-1" class="dashboard">
-          <section class="welcome">
-            <div>
-              <span class="kicker">Unidad activa</span>
-              <h1>Abriendo unidad…</h1>
-              <p class="muted">Estamos cargando el contenido y tu avance.</p>
-            </div>
-          </section>
-          <div class="grid">
-            <article class="card wide">
-              <div class="spinner" aria-hidden="true"></div>
-              <p>Cargando…</p>
-            </article>
+        <main id="main-content" tabindex="-1" class="dashboard unit-page">
+          <div class="unit-topbar">
+            <button class="btn ghost" id="back-btn" type="button">← Volver a mis unidades</button>
+            <span class="unit-topbar-note">Cargando contenido</span>
           </div>
-          <div class="row end">
-            <button class="btn ghost" id="back-btn">Volver al panel</button>
+          <header class="unit-hero" style="--unit-accent:var(--brand)">
+            <div class="unit-hero-grid">
+              <div class="unit-hero-copy">
+                <span class="kicker">Unidad activa</span>
+                <h1>Abriendo unidad…</h1>
+                <p class="unit-hero-objective">Estamos cargando el contenido y tu avance.</p>
+              </div>
+            </div>
+          </header>
+          <div class="unit-block unit-loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Cargando…</p>
           </div>
         </main>
       </div>
     `;
   }
 
-  const assignment = unitView.assignment;
-  const unit = unitView.unit;
+  const assignment = unitView.assignment || {};
+  const unit = unitView.unit || {};
   const content = unitView.version?.content || {};
   const hasSections = Array.isArray(content.sections) && content.sections.length > 0;
   const progress = unitView.progress;
@@ -6898,10 +6899,9 @@ function unitMarkup(unitView) {
     : (content.unit?.objective || '');
   const estimated = unit?.estimated_minutes || content.unit?.estimatedMinutes;
   const subject = unit?.subject_name || content.unit?.subjectKey || 'Materia';
-  const hasQuestions = hasSections
-    || (Array.isArray(content.exercises) && content.exercises.length > 0)
-    || (Array.isArray(content.quiz) && content.quiz.length > 0)
-    || Boolean(content.reto);
+  const accent = subjectColor(subject);
+  const statusLabel = progressText(progress);
+  const initial = String(unit?.title || subject || 'U').trim().slice(0, 1).toUpperCase();
   const canComplete = unitView.requirements ? unitView.requirements.can_complete : true;
   const maxAttempts = unitView.quizPolicy?.max_attempts;
   const attemptCopy = maxAttempts === 0
@@ -6910,60 +6910,165 @@ function unitMarkup(unitView) {
       ? `${maxAttempts} intentos por pregunta`
       : '');
 
+  const theory = Array.isArray(content.theory) ? content.theory : [];
+  const guides = Array.isArray(content.guides) ? content.guides : [];
+  const examples = Array.isArray(content.examples) ? content.examples : [];
+  const mistakes = Array.isArray(content.commonMistakes) ? content.commonMistakes : [];
+  const exercises = Array.isArray(content.exercises) ? content.exercises : [];
+  const quiz = Array.isArray(content.quiz) ? content.quiz : [];
+  const chapterBlocks = Array.isArray(content.chapter?.bloques) ? content.chapter.bloques.length : 0;
+  const sectionCount = hasSections
+    ? content.sections.length
+    : (
+      (content.unit?.hook ? 1 : 0) + theory.length + (content.unit?.truco ? 1 : 0)
+      + guides.length + examples.length + mistakes.length + chapterBlocks
+    );
+  const quizCount = quiz.length + (content.reto ? 1 : 0);
+  const practiceCount = hasSections
+    ? content.sections.filter((section) => section.type === 'exercise').length
+    : exercises.length;
+  const hasContent = hasSections || sectionCount > 0 || practiceCount > 0;
+  const contentCards = hasSections
+    ? content.sections.map((section) => sectionMarkup(section, state.unitResults)).join('')
+    : realContentMarkup(content);
+
+  const indexItems = [];
+  if (assignment.instructions) indexItems.push(['unit-indicaciones', 'Indicaciones']);
+  if (hasContent) indexItems.push(['unit-contenido', 'Contenido']);
+  if (quizCount > 0) indexItems.push(['unit-evaluacion', 'Evaluación']);
+  if (unitView.requirements) indexItems.push(['unit-requisitos', 'Requisitos']);
+
   return `
     <div class="shell">
       ${headerMarkup()}
-      <main id="main-content" tabindex="-1" class="dashboard">
-        <section class="welcome">
-          <div>
-            <span class="kicker">Unidad activa</span>
-            <h1>${escapeHtml(unit?.title || 'Unidad')}</h1>
-            <p class="muted">${escapeHtml(objective || 'Contenido de la unidad.')}</p>
-          </div>
-          <div class="identity">
-            <span class="avatar">${escapeHtml((unit?.title || 'U').slice(0, 1).toUpperCase())}</span>
-            <div>
-              <strong>${escapeHtml(subject)}</strong>
-              <small>${escapeHtml(progressText(progress))}${estimated ? ` · ${estimated} min` : ''}</small>
+      <main id="main-content" tabindex="-1" class="dashboard unit-page">
+        <div class="unit-topbar">
+          <button class="btn ghost" id="back-btn" type="button">← Volver a mis unidades</button>
+          <span class="unit-topbar-note">${escapeHtml(subject)}${estimated ? ` · ${escapeHtml(String(estimated))} min` : ''}</span>
+        </div>
+
+        <header class="unit-hero" style="--unit-accent:${accent}">
+          <div class="unit-hero-grid">
+            <div class="unit-hero-copy">
+              <div class="unit-hero-badges">
+                <span class="pill ${isDone ? 'success' : progress?.status === 'in_progress' ? 'pill-blue' : ''}">${escapeHtml(statusLabel)}</span>
+                ${estimated ? `<span class="pill">⏱ ${escapeHtml(String(estimated))} min</span>` : ''}
+                ${unitView.version?.version ? `<span class="pill">Versión ${escapeHtml(String(unitView.version.version))}</span>` : ''}
+              </div>
+              <span class="kicker">${escapeHtml(subject)} · Unidad activa</span>
+              <h1>${escapeHtml(unit?.title || 'Unidad')}</h1>
+              <p class="unit-hero-objective">${escapeHtml(objective || 'Contenido de la unidad.')}</p>
+              <div class="unit-hero-chips">
+                ${sectionCount ? `<span class="hero-chip">📚 ${sectionCount} ${sectionCount === 1 ? 'bloque' : 'bloques'}</span>` : ''}
+                ${practiceCount ? `<span class="hero-chip">✍️ ${practiceCount} ${practiceCount === 1 ? 'ejercicio' : 'ejercicios'}</span>` : ''}
+                ${quizCount ? `<span class="hero-chip">🎯 ${quizCount} ${quizCount === 1 ? 'pregunta' : 'preguntas'}</span>` : ''}
+              </div>
+            </div>
+            <div class="unit-hero-aside">
+              <span class="unit-hero-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
+              <div class="unit-hero-progress">
+                <span class="card-label">Tu avance</span>
+                <strong>${escapeHtml(statusLabel)}</strong>
+                <small>${isDone ? 'Unidad completada. Puedes repasar cuando quieras.' : 'Avanza a tu ritmo y completa los requisitos al final.'}</small>
+              </div>
             </div>
           </div>
-        </section>
+          ${(hasContent || quizCount > 0) ? `
+            <div class="unit-hero-actions">
+              <button class="btn primary" type="button" data-unit-scroll="${hasContent ? 'unit-contenido' : 'unit-evaluacion'}">
+                ${hasContent ? 'Comenzar la lección' : 'Ir a la evaluación'}
+              </button>
+            </div>
+          ` : ''}
+        </header>
 
         ${alertMarkup()}
 
-        <div class="grid">
-          <article class="card wide">
-            <div class="card-heading">
-              <div>
-                <span class="card-label">Sesión</span>
-                <h2>${escapeHtml(unit?.title || 'Unidad')}</h2>
-              </div>
-              <span class="pill ${isDone ? 'success' : ''}">${escapeHtml(progressText(progress))}</span>
+        <div class="unit-layout">
+          <div class="unit-main">
+            ${assignment.instructions ? `
+              <section class="unit-block" id="unit-indicaciones">
+                <div class="unit-block-head">
+                  <div>
+                    <span class="card-label">Indicaciones</span>
+                    <h2>Lo que pide tu profesor</h2>
+                  </div>
+                </div>
+                <p class="unit-body">${textBlock(assignment.instructions)}</p>
+              </section>
+            ` : ''}
+
+            ${hasContent ? `
+              <section class="unit-block" id="unit-contenido">
+                <div class="unit-block-head">
+                  <div>
+                    <span class="card-label">Contenido</span>
+                    <h2>Aprende paso a paso</h2>
+                  </div>
+                  ${sectionCount ? `<span class="pill">${sectionCount} ${sectionCount === 1 ? 'bloque' : 'bloques'}</span>` : ''}
+                </div>
+                <div class="unit-content-grid">${contentCards}</div>
+              </section>
+            ` : ''}
+
+            ${quizCount > 0 ? `
+              <section class="unit-block" id="unit-evaluacion">
+                <div class="unit-block-head">
+                  <div>
+                    <span class="card-label">Evaluación</span>
+                    <h2>Comprueba tu comprensión</h2>
+                  </div>
+                  <span class="pill pill-blue">${quizCount} ${quizCount === 1 ? 'pregunta' : 'preguntas'}</span>
+                </div>
+                <div class="unit-content-grid">${quizBlockMarkup(content, state.unitResults)}</div>
+                ${attemptCopy ? `<p class="hint">Política de intentos: ${escapeHtml(attemptCopy)}.</p>` : ''}
+              </section>
+            ` : ''}
+
+            ${!hasContent && quizCount === 0 ? `
+              <section class="unit-block">
+                <p class="empty-state">Esta versión todavía no tiene contenido ni ejercicios.</p>
+              </section>
+            ` : ''}
+
+            ${unitView.requirements ? `
+              <section class="unit-block unit-requirement-block" id="unit-requisitos" role="status" aria-live="polite">
+                <div class="unit-block-head">
+                  <div>
+                    <span class="card-label">Requisitos de completado</span>
+                    <h2>Para terminar la unidad</h2>
+                  </div>
+                  <span class="pill ${canComplete ? 'success' : 'warning'}">${canComplete ? 'Cumplidos' : 'Pendientes'}</span>
+                </div>
+                <p>${escapeHtml(unitView.requirements.message)}</p>
+                <small class="muted">Mínimo ${escapeHtml(String(unitView.requirements.rules?.min_exercises_pct ?? 60))} % de ejercicios y ${escapeHtml(String(unitView.requirements.rules?.min_quiz_accuracy ?? 70))} % de precisión en el quiz.</small>
+              </section>
+            ` : ''}
+          </div>
+
+          <aside class="unit-index" aria-label="Índice de la unidad">
+            <span class="card-label">Índice de la unidad</span>
+            <nav class="unit-index-nav">
+              ${indexItems.map(([id, label], index) => `
+                <button type="button" data-unit-scroll="${id}">
+                  <span class="unit-index-num">${index + 1}</span>
+                  ${escapeHtml(label)}
+                </button>
+              `).join('')}
+            </nav>
+            <div class="unit-index-status">
+              <div class="unit-index-row"><span>Estado</span><strong>${escapeHtml(statusLabel)}</strong></div>
+              ${practiceCount ? `<div class="unit-index-row"><span>Práctica</span><strong>${practiceCount}</strong></div>` : ''}
+              ${quizCount ? `<div class="unit-index-row"><span>Preguntas</span><strong>${quizCount}</strong></div>` : ''}
+              ${estimated ? `<div class="unit-index-row"><span>Duración</span><strong>${escapeHtml(String(estimated))} min</strong></div>` : ''}
             </div>
-            <p>${escapeHtml(subject)}${estimated ? ` · ${estimated} minutos estimados` : ''}${unitView.version?.version ? ` · versión ${unitView.version.version}` : ''}</p>
-            ${assignment.instructions ? `<p class="unit-body">${textBlock(assignment.instructions)}</p>` : ''}
-          </article>
-
-          ${hasSections
-            ? content.sections.map((section) => sectionMarkup(section, state.unitResults)).join('')
-            : realContentMarkup(content)}
-          ${quizBlockMarkup(content, state.unitResults)}
-          ${attemptCopy ? `<p class="hint">Política de intentos: ${escapeHtml(attemptCopy)}.</p>` : ''}
-
-          ${hasQuestions ? '' : '<article class="card wide"><p class="empty-state">Esta versión todavía no tiene ejercicios.</p></article>'}
-
-          ${unitView.requirements ? `
-            <article class="card wide requirement-card" role="status" aria-live="polite">
-              <span class="card-label">Requisitos de completado</span>
-              <p>${escapeHtml(unitView.requirements.message)}</p>
-              <small class="muted">Mínimo ${escapeHtml(String(unitView.requirements.rules?.min_exercises_pct ?? 60))} % de ejercicios y ${escapeHtml(String(unitView.requirements.rules?.min_quiz_accuracy ?? 70))} % de precisión en el quiz.</small>
-            </article>
-          ` : ''}
+            <button class="btn ghost" type="button" data-unit-back>Volver al panel</button>
+          </aside>
         </div>
 
-        <div class="row end">
-          <button class="btn ghost" id="back-btn">Volver al panel</button>
-          <button class="btn primary" id="complete-unit-btn" ${isDone || !canComplete ? 'disabled' : ''}>
+        <div class="unit-actions">
+          <button class="btn ghost" type="button" data-unit-back>Volver al panel</button>
+          <button class="btn primary" id="complete-unit-btn" type="button" ${isDone || !canComplete ? 'disabled' : ''}>
             ${isDone ? 'Unidad completada' : (canComplete ? 'Marcar como completada' : 'Faltan requisitos')}
           </button>
         </div>
@@ -6971,12 +7076,23 @@ function unitMarkup(unitView) {
     </div>
   `;
 }
-
 function renderUnit() {
   appRoot.innerHTML = unitMarkup(state.unitView);
 
   const backButton = appRoot.querySelector('#back-btn');
   if (backButton) backButton.addEventListener('click', closeUnit);
+
+  appRoot.querySelectorAll('[data-unit-back]').forEach((button) => {
+    button.addEventListener('click', closeUnit);
+  });
+
+  appRoot.querySelectorAll('[data-unit-scroll]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = appRoot.querySelector(`#${button.dataset.unitScroll}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 
   const completeButton = appRoot.querySelector('#complete-unit-btn');
   if (completeButton) completeButton.addEventListener('click', completeUnit);
