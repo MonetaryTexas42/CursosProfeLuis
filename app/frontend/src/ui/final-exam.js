@@ -111,45 +111,85 @@ export function examDashboardCard(summary) {
   const maxAttempts = Number(summary.maxAttempts) || 0;
   const attemptsUsed = Number(summary.attemptsUsed) || 0;
   const exhausted = maxAttempts > 0 && Number(summary.attemptsRemaining) <= 0;
-  const badge = enabled
-    ? `<span class="pill success">Activo</span>${maxAttempts > 0 ? `<span class="pill">${attemptsUsed}/${maxAttempts} intentos</span>` : ''}`
-    : '<span class="pill pill-amber">Aún no activado</span>';
+  const status = summary.status || {};
+  const sections = status.sections ?? 13;
+  const questions = status.questions ?? 136;
+  const remaining = maxAttempts > 0 ? Math.max(0, maxAttempts - attemptsUsed) : null;
 
-  const result = [
+  const toneFor = (score) => (Number(score) >= 70 ? 'success' : Number(score) >= 60 ? 'warning' : 'danger');
+  const banners = [
     inProgress
-      ? `<p class="exam-last-result">Tienes un examen en curso desde ${esc(formatDate(inProgress.started_at))}. Tus respuestas siguen guardadas.</p>`
-      : '',
+      ? {
+          tone: 'warning',
+          html: `Tienes un examen en curso desde ${esc(formatDate(inProgress.started_at))}. Tus respuestas siguen guardadas.`
+        }
+      : null,
     lastCompleted
-      ? `<p class="exam-last-result">Último resultado: <strong>${Number(lastCompleted.score).toFixed(2)}%</strong> · ${lastCompleted.correct_answers}/${lastCompleted.total_questions} aciertos <small>${esc(formatDate(lastCompleted.finished_at))}</small></p>`
-      : '',
-    best
-      ? `<p class="exam-last-result">Mejor resultado: <strong>${Number(best.score).toFixed(2)}%</strong> · ${best.correct_answers}/${best.total_questions} aciertos <small>${esc(formatDate(best.finished_at))}</small></p>`
-      : '',
-    maxAttempts > 0
-      ? `<p class="exam-last-result">Intentos usados: <strong>${attemptsUsed} de ${maxAttempts}</strong>${exhausted ? ' · Ya no puedes iniciar otro examen.' : ''}</p>`
-      : ''
-  ].filter(Boolean).join('');
+      ? {
+          tone: toneFor(lastCompleted.score),
+          html: `Último resultado: <strong>${Number(lastCompleted.score).toFixed(2)}%</strong> · ${lastCompleted.correct_answers}/${lastCompleted.total_questions} aciertos <small>${esc(formatDate(lastCompleted.finished_at))}</small>`
+        }
+      : null,
+    best && best !== lastCompleted
+      ? {
+          tone: toneFor(best.score),
+          html: `Mejor resultado: <strong>${Number(best.score).toFixed(2)}%</strong> · ${best.correct_answers}/${best.total_questions} aciertos <small>${esc(formatDate(best.finished_at))}</small>`
+        }
+      : null
+  ].filter(Boolean);
+
+  const buttonLabel = !enabled
+    ? '🔒 No disponible'
+    : exhausted
+      ? '🔒 Intentos agotados'
+      : inProgress
+        ? 'Continuar examen →'
+        : attemptsUsed
+          ? 'Nuevo intento →'
+          : 'Contestar examen →';
+  const buttonDisabled = !enabled || (exhausted && !inProgress) ? 'disabled' : '';
 
   return `
     <article class="card wide exam-card">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Evaluación</span>
-          <h2>Examen final de Español</h2>
+      <div class="exam-card-head">
+        <div class="exam-card-identity">
+          <span class="exam-card-icon" aria-hidden="true">E</span>
+          <div>
+            <span class="card-label">Examen final</span>
+            <h2>Español</h2>
+          </div>
         </div>
-        ${badge}
+        <div class="exam-card-pills">
+          <span class="pill violet">🛡 Modo examen supervisado</span>
+          <span class="pill ${enabled ? 'success' : 'pill-amber'}">${enabled ? 'Disponible' : 'Aún no activado'}</span>
+        </div>
       </div>
       <p class="muted">${enabled
-        ? '13 secciones con temas vistos en desorden. Tus respuestas, aciertos y tiempos quedan registrados.'
+        ? '13 secciones con temas vistos en desorden. Tus respuestas, aciertos y tiempos quedan registrados en el servidor.'
         : 'El examen se abrirá cuando se active oficialmente. Mientras tanto, ya puedes estudiar con la guía.'}</p>
-      ${result}
+      <div class="exam-facts">
+        <div><strong>${sections}</strong><small>secciones (temas vistos)</small></div>
+        <div><strong>${questions}</strong><small>preguntas del banco</small></div>
+        <div><strong>${maxAttempts > 0 ? `${attemptsUsed}/${maxAttempts}` : '∞'}</strong><small>${maxAttempts > 0 ? 'intentos usados' : 'intentos disponibles'}</small></div>
+      </div>
+      ${banners.map((banner) => `
+        <div class="exam-result-banner tone-${banner.tone}">
+          ${banner.tone === 'success' ? '🏅' : banner.tone === 'warning' ? '⏱' : '⚠️'} ${banner.html}
+        </div>
+      `).join('')}
       <div class="row exam-card-actions">
-        ${inProgress
-          ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
-          : enabled && !exhausted
-            ? '<button class="btn primary" data-open-final-exam>Contestar examen →</button>'
-            : ''}
-        <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Guía de examen (imprimir)</a>
+        <div class="exam-attempts-note">
+          ${remaining != null
+            ? `<strong>${remaining === 0 && !inProgress ? 'Sin intentos restantes' : `Te quedan ${remaining} ${remaining === 1 ? 'intento' : 'intentos'}`}</strong>`
+            : '<strong>Intentos ilimitados</strong>'}
+          <small>Se mide el tiempo por pregunta y por sección · Pantalla completa al contestar</small>
+        </div>
+        <div class="exam-card-buttons">
+          ${inProgress
+            ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
+            : `<button class="btn primary" data-open-final-exam ${buttonDisabled}>${buttonLabel}</button>`}
+          <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Guía de examen (imprimir)</a>
+        </div>
       </div>
     </article>
   `;
@@ -158,6 +198,7 @@ export function examDashboardCard(summary) {
 let exam = null;
 
 export function openFinalExam(root, { onClose, preview = false, resume = false } = {}) {
+  cleanupExam();
   exam = {
     root,
     onClose,
@@ -175,13 +216,79 @@ export function openFinalExam(root, { onClose, preview = false, resume = false }
     answers: new Map(),
     questionStart: 0,
     result: null,
-    startedAt: 0
+    startedAt: 0,
+    sessionStart: 0,
+    timerId: null,
+    away: false,
+    pendingFinish: false,
+    guardsWired: false
   };
   render();
   if (resume && !preview) {
     void resumeExam();
   } else {
     refreshStatus();
+  }
+}
+
+function cleanupExam() {
+  if (!exam) return;
+  stopTimer();
+  if (exam.guardsWired) {
+    document.removeEventListener('fullscreenchange', onFullscreenChange);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    window.removeEventListener('blur', onWindowBlur);
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  exam.timerId = setInterval(() => {
+    const chip = exam?.root?.querySelector('#exam-timer');
+    if (chip) chip.textContent = formatTime(performance.now() - exam.sessionStart);
+  }, 1000);
+}
+
+function stopTimer() {
+  if (exam?.timerId) {
+    clearInterval(exam.timerId);
+    exam.timerId = null;
+  }
+}
+
+function updateAway(isAway) {
+  if (!exam || exam.view !== 'question') return;
+  exam.away = isAway;
+  exam.root.querySelectorAll('.exam-away').forEach((overlay) => {
+    overlay.classList.toggle('hidden', !isAway);
+  });
+}
+
+function onFullscreenChange() {
+  updateAway(!document.fullscreenElement);
+}
+
+function onVisibilityChange() {
+  updateAway(document.hidden);
+}
+
+function onWindowBlur() {
+  updateAway(true);
+}
+
+function wireExamGuards() {
+  if (!exam || exam.guardsWired || exam.preview) return;
+  exam.guardsWired = true;
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('blur', onWindowBlur);
+}
+
+function requestExamFullscreen() {
+  try {
+    if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.();
+  } catch {
+    // Algunos navegadores exigen gesto directo; la vista sigue funcionando sin pantalla completa.
   }
 }
 
@@ -196,6 +303,13 @@ async function refreshStatus() {
 }
 
 function shell(content) {
+  const examChrome = exam.view === 'question' && !exam.preview
+    ? `
+      <span class="exam-timer mono" id="exam-timer" role="timer" aria-label="Tiempo de sesión">00:00</span>
+      <button class="btn ghost exam-fullscreen-btn" id="exam-fullscreen" type="button" aria-label="Entrar a pantalla completa" title="Pantalla completa">⛶</button>
+    `
+    : '';
+
   return `
     <div class="shell">
       <header class="top">
@@ -204,6 +318,7 @@ function shell(content) {
           <span>ECOEMS <small>Plataforma</small></span>
         </a>
         <div class="top-actions">
+          ${examChrome}
           <button class="btn ghost" id="exam-back">← Volver al panel</button>
         </div>
       </header>
@@ -217,6 +332,7 @@ function shell(content) {
 
 function render() {
   if (!exam) return;
+  if (exam.view !== 'question') stopTimer();
   const content = exam.view === 'question'
     ? questionMarkup()
     : exam.view === 'results'
@@ -225,12 +341,19 @@ function render() {
 
   exam.root.innerHTML = shell(content);
   exam.root.querySelector('#exam-back')?.addEventListener('click', () => {
-    if (!exam.preview && exam.view === 'question' && !window.confirm('¿Salir del examen? Tu sesión quedará abierta y podrías perder el tiempo medido.')) return;
+    if (!exam.preview && exam.view === 'question' && !exam.pendingFinish && !exam.pendingExit) {
+      exam.pendingExit = true;
+      render();
+      return;
+    }
+    cleanupExam();
     exam.onClose?.();
   });
+  exam.root.querySelector('#exam-fullscreen')?.addEventListener('click', requestExamFullscreen);
   exam.root.querySelectorAll('[data-exam-action]').forEach((button) => {
     button.addEventListener('click', () => handleAction(button.dataset.examAction, button.dataset));
   });
+  if (exam.view === 'question') wireExamGuards();
 }
 
 function introMarkup() {
@@ -307,10 +430,27 @@ function questionMarkup() {
   ).length;
   const sectionTotal = exam.questions.filter((q) => q.sectionKey === question.sectionKey).length;
   const selected = exam.answers.get(question.id)?.selected;
+  const totalAnswered = exam.questions.filter((q) => exam.answers.get(q.id)?.selected != null).length;
+  const unanswered = exam.questions.length - totalAnswered;
 
   return `
     <div class="exam-layout">
       <aside class="exam-aside">
+        <span class="card-label">Navegador</span>
+        <div class="exam-navigator" role="navigation" aria-label="Ir a pregunta">
+          ${exam.questions.map((item, i) => {
+            const answered = exam.answers.get(item.id)?.selected != null;
+            return `
+              <button
+                type="button"
+                data-exam-action="jump"
+                data-index="${i}"
+                class="${i === exam.index ? 'current' : ''} ${answered ? 'answered' : ''}"
+                aria-label="Pregunta ${i + 1}${answered ? ' respondida' : ''}"
+              >${i + 1}</button>
+            `;
+          }).join('')}
+        </div>
         <span class="card-label">Secciones</span>
         <ol class="exam-section-list">
           ${exam.sections.map((item) => {
@@ -333,8 +473,9 @@ function questionMarkup() {
         <div class="exam-progress-top">
           <span>Pregunta ${exam.index + 1} de ${exam.questions.length}</span>
           <span>Sección ${section?.order ?? '—'} · ${esc(section?.title || 'Tema')} (${answeredInSection}/${sectionTotal})</span>
+          <span class="pill ${selected != null ? 'success' : ''}">${selected != null ? 'Respondida' : 'Sin responder'}</span>
         </div>
-        <progress class="exam-progress" max="${exam.questions.length}" value="${exam.index + 1}"></progress>
+        <progress class="exam-progress" max="${exam.questions.length}" value="${totalAnswered}"></progress>
         <h2>${esc(question.prompt)}</h2>
         <div class="exam-options">
           ${(question.options || []).map((option, i) => `
@@ -346,13 +487,51 @@ function questionMarkup() {
         </div>
         <div class="answer-foot exam-nav">
           <button class="btn ghost" data-exam-action="prev" ${exam.index === 0 ? 'disabled' : ''}>← Anterior</button>
-          <span class="muted"><small>${exam.questions.filter((q) => exam.answers.get(q.id)?.selected != null).length} contestadas</small></span>
+          <span class="muted"><small>${totalAnswered} contestadas${unanswered ? ` · ${unanswered} por contestar` : ''}</small></span>
           ${exam.index === exam.questions.length - 1
             ? '<button class="btn primary" data-exam-action="finish">Terminar examen ✓</button>'
             : '<button class="btn primary" data-exam-action="next">Siguiente →</button>'}
         </div>
       </section>
     </div>
+
+    ${exam.preview ? '' : `
+      <div class="exam-away ${exam.away ? '' : 'hidden'}" aria-hidden="${exam.away ? 'false' : 'true'}">
+        <div class="exam-away-card">
+          <span class="exam-away-icon" aria-hidden="true">👀</span>
+          <strong>Regresa al modo examen</strong>
+          <p>Saliste de la ventana o de pantalla completa. El examen sigue activo: vuelve y continúa donde estabas.</p>
+        </div>
+      </div>
+
+      ${exam.pendingExit ? `
+        <div class="exam-confirm-overlay">
+          <div class="exam-confirm" role="alertdialog" aria-modal="true" aria-labelledby="exam-confirm-title">
+            <span class="exam-confirm-icon" aria-hidden="true">🚪</span>
+            <strong id="exam-confirm-title">¿Salir del examen?</strong>
+            <p>Tu sesión quedará abierta y podrás continuarla después desde el panel. El tiempo medido de la pregunta actual se conserva.</p>
+            <div class="exam-confirm-actions">
+              <button class="btn ghost" data-exam-action="cancel-exit">Seguir contestando</button>
+              <button class="btn danger" data-exam-action="confirm-exit">Salir del examen</button>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
+      ${exam.pendingFinish ? `
+        <div class="exam-confirm-overlay">
+          <div class="exam-confirm" role="alertdialog" aria-modal="true" aria-labelledby="exam-finish-title">
+            <span class="exam-confirm-icon" aria-hidden="true">📝</span>
+            <strong id="exam-finish-title">${unanswered ? `Todavía hay ${unanswered} ${unanswered === 1 ? 'pregunta sin contestar' : 'preguntas sin contestar'}` : 'Terminar examen'}</strong>
+            <p>${unanswered ? '¿Terminar de todos modos? Las preguntas sin respuesta contarán como incorrectas.' : 'Tu puntaje se calculará en el servidor con todo lo contestado.'}</p>
+            <div class="exam-confirm-actions">
+              <button class="btn ghost" data-exam-action="cancel-finish">Seguir contestando</button>
+              <button class="btn primary" data-exam-action="confirm-finish">${unanswered ? 'Terminar de todos modos' : 'Terminar examen ✓'}</button>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+    `}
   `;
 }
 
@@ -375,12 +554,33 @@ async function handleAction(action, dataset) {
   if (action === 'next') return goTo(exam.index + 1);
   if (action === 'prev') return goTo(exam.index - 1);
   if (action === 'jump') return goTo(Number(dataset.index));
-  if (action === 'finish') return finishExam();
+  if (action === 'finish') {
+    if (exam.pendingFinish) return;
+    exam.pendingFinish = true;
+    return render();
+  }
+  if (action === 'cancel-finish') {
+    exam.pendingFinish = false;
+    return render();
+  }
+  if (action === 'confirm-finish') {
+    exam.pendingFinish = false;
+    return doFinishExam();
+  }
+  if (action === 'cancel-exit') {
+    exam.pendingExit = false;
+    return render();
+  }
+  if (action === 'confirm-exit') {
+    cleanupExam();
+    return exam.onClose?.();
+  }
   if (action === 'retry') return openFinalExam(exam.root, { onClose: exam.onClose, preview: exam.preview });
 }
 
 async function startExam() {
   exam.error = '';
+  if (!exam.preview) requestExamFullscreen();
   if (!supabase) {
     exam.error = 'La plataforma no está conectada a la base de datos.';
     return render();
@@ -402,7 +602,9 @@ async function startExam() {
   exam.view = 'question';
   exam.error = '';
   exam.questionStart = performance.now();
+  exam.sessionStart = performance.now();
   render();
+  startTimer();
 }
 
 async function resumeExam() {
@@ -410,6 +612,7 @@ async function resumeExam() {
   exam.loading = true;
   exam.error = '';
   render();
+  requestExamFullscreen();
 
   try {
     if (!supabase) throw new Error('La plataforma no está conectada a la base de datos.');
@@ -438,6 +641,7 @@ async function resumeExam() {
     exam.result = null;
     exam.view = 'question';
     exam.questionStart = performance.now();
+    exam.sessionStart = performance.now();
     exam.error = '';
   } catch (error) {
     const message = error?.message || 'No se pudo continuar el examen.';
@@ -447,6 +651,7 @@ async function resumeExam() {
   } finally {
     exam.loading = false;
     render();
+    if (exam.view === 'question') startTimer();
   }
 }
 
@@ -501,11 +706,8 @@ function goTo(index) {
   exam.root.querySelector('.exam-question h2')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
-async function finishExam() {
+async function doFinishExam() {
   accumulateTime();
-  const unanswered = exam.questions.filter((q) => exam.answers.get(q.id)?.selected == null).length;
-  if (unanswered && !window.confirm(`Todavía hay ${unanswered} preguntas sin contestar. ¿Terminar de todos modos?`)) return;
-
   if (exam.preview) {
     exam.result = previewResult();
     exam.view = 'results';

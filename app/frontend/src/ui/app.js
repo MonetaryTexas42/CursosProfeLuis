@@ -388,6 +388,7 @@ const state = {
   payDialog: null,
   subjectsGroupId: null,
   activeTest: null,
+  subjectFilter: 'all',
   loading: true,
   pendingLoginUsername: '',
   studentInvitation: null,
@@ -3428,7 +3429,7 @@ function staffDashboardTabMarkup(data) {
             <span class="card-label">Score del grupo</span>
             <h2 class="score-value">${groupScore} <span class="score-den">/ 100</span></h2>
           </div>
-          <span class="score-ring ${scoreRingClass(groupScore)}" aria-label="Score del grupo: ${groupScore} de 100">${groupScore}</span>
+          ${scoreRingMarkup(groupScore, { mini: true })}
         </div>
         <p class="dash-hint">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
         ${students.length ? `
@@ -3441,7 +3442,7 @@ function staffDashboardTabMarkup(data) {
                     <strong>${escapeHtml(student.name)}</strong>
                     <small>${escapeHtml(student.code)} · ⚡ ${student.xp} XP · 📚 ${student.units_done}/${student.units_total} unidades · ${student.accuracy != null ? `🎯 ${Math.round(student.accuracy)}%` : 'sin precisión'} · faltas: ${student.absences}</small>
                   </span>
-                  <span class="score-ring ${scoreRingClass(score)}" aria-hidden="true">${score}</span>
+                  ${scoreRingMarkup(score, { mini: true, hidden: true })}
                 </button>
               `;
             }).join('')}
@@ -3703,7 +3704,7 @@ function staffStudentsTabMarkup(data) {
             <div class="student-card-body">
               <div class="student-card-head">
                 <div class="avatar-big">${escapeHtml((student.full_name || 'A').slice(0, 1).toUpperCase())}</div>
-                <span class="score-ring ${scoreRingClass(score)}" title="Score general">${score}</span>
+                ${scoreRingMarkup(score, { mini: true })}
               </div>
               <div class="student-card-copy">
                 <strong>${escapeHtml(student.full_name)}</strong>
@@ -3766,6 +3767,7 @@ function staffExamTabMarkup(data) {
       </div>
       <div class="section-title-actions">
         <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
+        <a class="btn ghost" href="./lectura-examen.html" target="_blank" rel="noopener">📖 Examen de lectura (borrador)</a>
         <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
     </div>
@@ -5350,14 +5352,69 @@ function staffTutoresTabMarkup(data) {
   `;
 }
 
-const subjectPalette = [
-  'var(--brand)', 'var(--brand-2)', '#0ea5e9', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#14b8a6'
-];
+// Colores fijos por materia (paridad visual con campus-compass):
+// Español → violeta, Habilidad Verbal → teal, Matemáticas → azul, Habilidad Matemática → ámbar.
+const subjectColorMap = {
+  'español': 'var(--subject-espanol)',
+  'espanol': 'var(--subject-espanol)',
+  'lengua y comunicación': 'var(--subject-espanol)',
+  'habilidad verbal': 'var(--subject-verbal)',
+  'habilidad verbal y escrita': 'var(--subject-verbal)',
+  'matemáticas': 'var(--subject-matematicas)',
+  'matematicas': 'var(--subject-matematicas)',
+  'habilidad matemática': 'var(--subject-habmat)',
+  'habilidad matematica': 'var(--subject-habmat)',
+};
 
 function subjectColor(name) {
-  let hash = 0;
-  for (const char of String(name || '')) hash = (hash * 31 + char.charCodeAt(0)) | 0;
-  return subjectPalette[Math.abs(hash) % subjectPalette.length];
+  const normalized = String(name || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return subjectColorMap[normalized] || 'var(--brand)';
+}
+
+const subjectKeyLabels = {
+  espanol: 'Español',
+  'habilidad-verbal': 'Habilidad Verbal',
+  matematicas: 'Matemáticas',
+  'habilidad-matematica': 'Habilidad Matemática'
+};
+
+function subjectKey(name) {
+  const normalized = String(name || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (['español', 'espanol', 'lengua y comunicación'].includes(normalized)) return 'espanol';
+  if (normalized.includes('habilidad verbal')) return 'habilidad-verbal';
+  if (['matemáticas', 'matematicas'].includes(normalized)) return 'matematicas';
+  if (normalized.includes('habilidad matemática') || normalized.includes('habilidad matematica')) return 'habilidad-matematica';
+  return normalized.replace(/\s+/g, '-');
+}
+
+function subjectFilterButtons(units) {
+  const counts = new Map([['all', units.length]]);
+  for (const item of units) {
+    const key = subjectKey(item.unit?.subject_name);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+
+  return ['all', ...Array.from(counts.keys()).filter((key) => key !== 'all')].map((key) => {
+    const active = state.subjectFilter === key;
+    const label = key === 'all' ? 'Todas' : (subjectKeyLabels[key] || key);
+    return `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${active}"
+        class="subject-filter-btn ${active ? 'active' : ''}"
+        data-subject-filter="${escapeHtml(key)}"
+      >${escapeHtml(label)} · ${counts.get(key) || 0}</button>
+    `;
+  }).join('');
 }
 
 function studentDashboardMarkup(data) {
@@ -5380,69 +5437,111 @@ function studentDashboardMarkup(data) {
   const xpTotal = Number(stats.xp_total) || 0;
   const currentStreak = Number(stats.current_streak) || 0;
   const unitsCompleted = Number(stats.units_completed) || 0;
+  const groupLine = data.group
+    ? [data.group.name, data.group.level, data.group.schedule].filter(Boolean).join(' · ') || 'Grupo sin horario'
+    : 'Tu grupo aún no está asignado.';
+
+  const heroStat = (icon, label, value) => `
+    <div class="student-hero-stat">
+      <div class="student-hero-stat-label">${icon} <span>${escapeHtml(label)}</span></div>
+      <div class="student-hero-stat-value">${escapeHtml(value)}</div>
+    </div>
+  `;
 
   return `
     <section class="student-hero">
-      <div class="student-hero-copy">
-        <span class="kicker">Hola, ${escapeHtml(firstName)} 👋</span>
-        <h1>Tu camino al bachillerato</h1>
-        <p class="muted">${escapeHtml(data.group ? [data.group.level, data.group.schedule].filter(Boolean).join(' · ') || 'Grupo sin horario' : 'Tu grupo aún no está asignado.')}</p>
-        <div class="student-hero-chips">
-          <span class="hero-chip hero-chip-xp">⚡ ${xpTotal} XP</span>
-          <span class="hero-chip">🔥 ${currentStreak} ${currentStreak === 1 ? 'día de racha' : 'días de racha'}</span>
-          <span class="hero-chip">📚 ${unitsCompleted} ${unitsCompleted === 1 ? 'unidad terminada' : 'unidades terminadas'}</span>
-          <span class="hero-chip">📖 ${countLabel(data.activeAssignments, 'unidad activa', 'unidades activas')}</span>
-          <span class="hero-chip">🧭 ${testsDone} de 2 tests completados</span>
-          <span class="hero-chip">🎓 ${escapeHtml(data.student.student_code)}</span>
+      <div class="student-hero-row">
+        <div class="student-hero-copy">
+          <span class="kicker">✨ Hola, ${escapeHtml(firstName)}</span>
+          <h1>Tu camino al bachillerato</h1>
+          <p class="muted">${escapeHtml(groupLine)}</p>
+        </div>
+        <div class="student-hero-side">
+          <div class="student-identity">
+            <span class="student-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
+            <div class="student-identity-copy">
+              <strong>${escapeHtml(fullName)}</strong>
+              <small>${escapeHtml(data.student.student_code || '—')}</small>
+            </div>
+          </div>
+          <div class="student-hero-actions">
+            <a class="btn primary" href="#mis-unidades">📚 Continuar curso</a>
+            <a class="btn ghost" href="#examenes-finales">🎓 Ver exámenes</a>
+            <a class="btn ghost" href="./curso/">📖 Abrir curso completo</a>
+          </div>
         </div>
       </div>
-      <div class="student-hero-actions">
-        <span class="student-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
-        <a class="btn primary" href="./curso/">📚 Abrir curso completo</a>
-        <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Guía de examen</a>
+      <div class="student-hero-stats">
+        ${heroStat('⚡', 'Experiencia', `${xpTotal.toLocaleString('es-MX')} XP`)}
+        ${heroStat('🔥', 'Racha', `${currentStreak} ${currentStreak === 1 ? 'día' : 'días'}`)}
+        ${heroStat('✅', 'Terminadas', `${unitsCompleted} de ${data.units.length}`)}
+        ${heroStat('📚', 'Activas', `${countLabel(data.activeAssignments, 'unidad activa', 'unidades activas')}`)}
+        ${heroStat('🧭', 'Orientación', `${testsDone} de 2 tests`)}
       </div>
     </section>
 
-    <div class="section-title">
-      <div>
-        <span class="card-label">Tus unidades</span>
-        <h2>${data.units.length ? 'Sigue tu ruta de estudio' : 'Aún no hay unidades'}</h2>
+    <section id="mis-unidades" class="scroll-mt">
+      <div class="section-title">
+        <div>
+          <span class="card-label">Tu ruta de aprendizaje</span>
+          <h2>Unidades completas, paso a paso</h2>
+          <p class="muted" style="margin:4px 0 0">Teoría, ilustraciones, ejemplos, esquemas y práctica dentro de esta misma plataforma.</p>
+        </div>
+        ${data.units.length ? `<span class="pill info">${countLabel(data.units.length, 'unidad asignada', 'unidades asignadas')}</span>` : ''}
       </div>
-      ${data.units.length ? `<span class="pill">${data.units.length}</span>` : ''}
-    </div>
 
-    ${data.units.length ? `
-      <div class="student-unit-grid">
-        ${data.units.map((item) => {
-          const status = item.progress?.status || 'not_started';
-          const statusLabel = progressLabels[status] || 'Sin empezar';
-          const accuracy = item.progress?.best_accuracy != null ? `${Math.round(item.progress.best_accuracy)}%` : null;
-          const attempts = item.progress?.attempts_count || 0;
-          const accent = subjectColor(item.unit?.subject_name);
-          return `
-            <article class="student-unit-card" style="--accent:${accent}">
-              <div class="student-unit-top">
-                <span class="student-unit-subject">${escapeHtml(item.unit?.subject_name || 'Materia')}</span>
-                <span class="pill ${status === 'completed' || status === 'mastered' ? 'success' : status === 'in_progress' ? 'pill-blue' : ''}">${escapeHtml(statusLabel)}</span>
-              </div>
-              <h3>${escapeHtml(item.unit?.title || 'Unidad')}</h3>
-              <div class="student-unit-stats">
-                ${accuracy ? `<span class="hero-chip">🎯 ${escapeHtml(accuracy)}</span>` : ''}
-                ${attempts > 0 ? `<span class="hero-chip">🔄 ${attempts} ${attempts === 1 ? 'intento' : 'intentos'}</span>` : ''}
-              </div>
-              <button class="btn ghost" data-open-unit="${escapeHtml(item.id)}">${status === 'completed' || status === 'mastered' ? 'Repasar →' : 'Estudiar →'}</button>
-            </article>
-          `;
-        }).join('')}
-      </div>
-    ` : `<article class="card wide">
-        <p class="empty-state empty-state-students">
-          <strong>Tu ruta está por comenzar</strong>
-          <small>Tus unidades aparecerán aquí en cuanto tu profesor las active. Mientras tanto, puedes explorar la guía de examen y el taller vocacional.</small>
-        </p>
-      </article>`}
+      ${data.units.length ? `
+        <div class="subject-filter" role="tablist" aria-label="Filtrar unidades por materia">
+          ${subjectFilterButtons(data.units)}
+        </div>
+        <div class="student-unit-grid">
+          ${data.units
+            .filter((item) => state.subjectFilter === 'all' || subjectKey(item.unit?.subject_name) === state.subjectFilter)
+            .map((item) => {
+              const status = item.progress?.status || 'not_started';
+              const statusLabel = progressLabels[status] || 'Sin empezar';
+              const accuracy = item.progress?.best_accuracy != null ? Math.round(item.progress.best_accuracy) : null;
+              const attempts = item.progress?.attempts_count || 0;
+              const minutes = item.unit?.estimated_minutes;
+              const accent = subjectColor(item.unit?.subject_name);
+              const done = status === 'completed' || status === 'mastered';
+              return `
+                <article class="student-unit-card" style="--accent:${accent}">
+                  <div class="student-unit-top">
+                    <span class="student-unit-subject">${escapeHtml(item.unit?.subject_name || 'Materia')}</span>
+                    <span class="pill ${done ? 'success' : status === 'in_progress' ? 'pill-blue' : ''}">${escapeHtml(statusLabel)}</span>
+                  </div>
+                  <h3>${escapeHtml(item.unit?.title || 'Unidad')}</h3>
+                  <div class="student-unit-meta">
+                    ${minutes ? `<span class="meta-item">⏱ ${minutes} min</span>` : ''}
+                    <span class="meta-item">📘 Lección completa</span>
+                    ${accuracy != null ? `<span class="meta-item" style="color:var(--success)">🎯 ${accuracy}% precisión</span>` : ''}
+                    ${attempts > 0 ? `<span class="meta-item">🔄 ${attempts} ${attempts === 1 ? 'intento' : 'intentos'}</span>` : ''}
+                  </div>
+                  ${accuracy != null ? `
+                    <div class="student-unit-progress" aria-hidden="true">
+                      <div style="width:${Math.max(0, Math.min(100, accuracy))}%"></div>
+                    </div>
+                  ` : ''}
+                  <button class="btn ${done ? 'ghost' : 'primary'}" data-open-unit="${escapeHtml(item.id)}">
+                    <span>${done ? 'Repasar lección completa' : 'Abrir lección completa'}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </article>
+              `;
+            }).join('')}
+        </div>
+      ` : `<article class="card wide">
+          <p class="empty-state empty-state-students">
+            <strong>Tu ruta está por comenzar</strong>
+            <small>Tus unidades aparecerán aquí en cuanto tu profesor las active. Mientras tanto, puedes explorar la guía de examen y el taller vocacional.</small>
+          </p>
+        </article>`}
+    </section>
 
-    ${examDashboardCard(data.exam)}
+    <section id="examenes-finales" class="scroll-mt">
+      ${examDashboardCard(data.exam)}
+    </section>
     ${vocationalDashboardCard()}
     ${studentTestsMarkup(data)}
   `;
@@ -6764,11 +6863,16 @@ function flashcardMarkup(exercise, result) {
   `;
 }
 
-function lessonCard(label, title, body) {
+function lessonCard(label, title, body, { number = null } = {}) {
   return `
     <article class="card wide unit-section">
-      <span class="card-label">${escapeHtml(label)}</span>
-      <h2>${escapeHtml(title)}</h2>
+      <div class="unit-section-head">
+        <div>
+          <span class="card-label">${escapeHtml(label)}</span>
+          <h2>${escapeHtml(title)}</h2>
+        </div>
+        ${number != null ? `<span class="unit-step-chip mono" aria-hidden="true">PASO ${String(number).padStart(2, '0')}</span>` : ''}
+      </div>
       <p class="unit-body">${textBlock(body)}</p>
     </article>
   `;
@@ -6838,9 +6942,19 @@ function realContentMarkup(content) {
 
   return [
     hook ? lessonCard('Para empezar', '¿De qué trata?', hook) : '',
-    theory.map((item, index) => lessonCard('Concepto', `Idea ${index + 1}`, item)).join(''),
+    theory.map((item, index) => {
+      const theoryItem = typeof item === 'string'
+        ? { title: `Idea ${index + 1}`, body: item }
+        : { title: item.title || `Idea ${index + 1}`, body: item.body || item.text || '' };
+      return lessonCard('Teoría esencial', theoryItem.title, theoryItem.body, { number: index + 1 });
+    }).join(''),
     truco ? lessonCard('Truco', 'Recuerda', truco) : '',
-    guides.map((item, index) => lessonCard('Guía práctica', `Actividad ${index + 1}`, item)).join(''),
+    guides.map((item, index) => {
+      const guideItem = typeof item === 'string'
+        ? { title: `Actividad ${index + 1}`, body: item }
+        : { title: item.title || `Actividad ${index + 1}`, body: item.body || item.text || '' };
+      return lessonCard('Guía práctica', guideItem.title, guideItem.body);
+    }).join(''),
     examples.map(exampleMarkup).join(''),
     mistakes.map((mistake) => `
       <article class="card wide unit-section mistake-card">
@@ -7761,19 +7875,23 @@ function fichaStatMarkup(icon, value, label, tone, key) {
   `;
 }
 
-function scoreRingMarkup(score) {
+function scoreRingMarkup(score, { mini = false, hidden = false } = {}) {
   const value = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
   const radius = 42;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - value / 100);
+  const ringClass = mini ? 'score-ring' : 'ficha-ring';
+  const center = mini
+    ? `<strong>${value}</strong>`
+    : `<div class="ficha-ring-center"><strong>${value}</strong><small>/100</small></div>`;
 
   return `
-    <div class="ficha-ring ${scoreRingClass(value)}" role="img" aria-label="Score general ${value} de 100">
+    <div class="${ringClass} ${scoreRingClass(value)}" ${hidden ? 'aria-hidden="true"' : `role="img" aria-label="Score general ${value} de 100"`}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle class="ring-track" cx="50" cy="50" r="${radius}" />
         <circle class="ring-fill" cx="50" cy="50" r="${radius}" style="--dash:${circumference.toFixed(2)};--offset:${offset.toFixed(2)}" />
       </svg>
-      <div class="ficha-ring-center"><strong>${value}</strong><small>/100</small></div>
+      ${center}
     </div>
   `;
 }
@@ -8826,6 +8944,13 @@ function renderDashboard() {
 
   appRoot.querySelectorAll('[data-open-unit]').forEach((button) => {
     button.addEventListener('click', () => openUnit(button.dataset.openUnit));
+  });
+
+  appRoot.querySelectorAll('[data-subject-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.subjectFilter = button.dataset.subjectFilter || 'all';
+      renderDashboard();
+    });
   });
 
   appRoot.querySelectorAll('[data-consent-ack]').forEach((checkbox) => {

@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: resolve(process.cwd(), "index.html"),
           vocacional: resolve(process.cwd(), "vocacional.html"),
+          "lectura-examen": resolve(process.cwd(), "lectura-examen.html"),
         },
       },
     },
