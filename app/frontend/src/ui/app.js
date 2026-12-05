@@ -6556,6 +6556,26 @@ function dashboardMarkup(profile) {
     return staffShellMarkup(state.dashboard);
   }
 
+  // El panel del alumno ya tiene su propio hero y encabezado. Evitamos
+  // duplicar el saludo genérico y las tarjetas de conexión/rol.
+  if (profile.role === 'student') {
+    return `
+      <div class="shell">
+        ${headerMarkup()}
+        <main id="main-content" tabindex="-1" class="dashboard">
+          ${alertMarkup()}
+          <div class="dashboard-data dashboard-data-solo">
+            ${dashboardDataMarkup(profile)}
+          </div>
+          <div class="row end">
+            <button class="btn ghost" id="logout-btn">Cerrar sesión</button>
+          </div>
+        </main>
+        ${privacyFooterMarkup()}
+      </div>
+    `;
+  }
+
   const role = roleLabels[profile.role] || 'Usuario';
   const name = profile.full_name || profile.username || profile.email || 'Sin nombre';
   const identifier = profile.username

@@ -585,6 +585,10 @@ pre code {
   display: block;
 }
 
+.dashboard-data-solo {
+  margin-top: 0;
+}
+
 .welcome {
   display: flex;
   flex-wrap: wrap;
