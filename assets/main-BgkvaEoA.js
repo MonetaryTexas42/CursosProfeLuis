@@ -1,4 +1,4 @@
-import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-C289uCbg.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,o as r,r as i,s as a}from"./vocational-Dq0QuUI2.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -1669,21 +1669,47 @@ npm run dev</code></pre>
         </form>
       </section>
     </div>
-  `}function $t(e,t){L.payDialog={studentId:e,mode:t,escHandler:null},en()}function en(){document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),L.payDialog?.escHandler&&(L.payDialog.escHandler(),L.payDialog.escHandler=null);let e=Qt();if(!e){document.body.classList.remove(`unit-assign-open`);return}document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`);let t=document.querySelector(`[data-pay-overlay]`),n=()=>tn();t.querySelectorAll(`[data-pay-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),L.payDialog.escHandler=je(t,n);let r=t.querySelector(`[data-pay-form]`);r&&r.addEventListener(`submit`,e=>an(e,r)),t.querySelectorAll(`[data-pay-method]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-method]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="method"]`);n&&(n.value=e.dataset.payMethod)})}),t.querySelectorAll(`[data-pay-plan]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-plan]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="plan"]`);n&&(n.value=e.dataset.payPlan)})}),requestAnimationFrame(()=>{t.querySelector(`[data-pay-close]`)?.focus()})}function tn(){L.payDialog?.escHandler&&L.payDialog.escHandler(),L.payDialog=null,document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function nn(e){let t=e.dataset.voidPayment;if(!t||e.disabled)return;let n=window.prompt(`Motivo de la anulación (mínimo 3 caracteres):`,``);if(n===null)return;let i=n.trim();if(i.length<3){V(`Escribe un motivo de al menos 3 caracteres para anular el pago.`);return}e.disabled=!0,e.textContent=`Anulando…`;let{error:a}=await r.rpc(`app_void_payment`,{p_payment_id:t,p_reason:i});a?(V(a.message||`No se pudo anular el pago.`),e.disabled=!1,e.textContent=`Anular`):(H(`Pago anulado. El historial conserva el registro y el motivo.`),await G(L.profile))}function rn(e){let t=(L.dashboard?.payments||[]).find(t=>t.id===e);if(!t){V(`No se encontró el pago para generar el recibo.`);return}let n=(L.dashboard?.students||[]).find(e=>e.id===t.student_id),r=(L.dashboard?.billingByStudent||new Map).get(t.student_id)||{};v({id:t.id,receipt_no:t.receipt_no,paid_at:q(String(t.paid_at||``).slice(0,10)),amount:Y(t.amount),method:Wt[t.method]||t.method||`—`,period_start:t.period_start?q(t.period_start):``,period_end:t.period_end?q(t.period_end):``,period:t.period,status:t.status,student_name:n?.full_name||`Alumno`,student_code:n?.student_code||``,group_name:n?.group_name||``,plan:Ut[r.plan]||r.plan||``,void_reason:t.void_reason||``}),H(t.status===`voided`?`Recibo descargado. El documento marca el pago como anulado.`:`Recibo descargado.`)}async function an(e,t){e.preventDefault();let n=L.payDialog;if(!n)return;let i=new FormData(t),a=t.querySelector(`button[type="submit"]`),o=t.querySelector(`[data-pay-error]`);a&&(a.disabled=!0);try{if(n.mode===`plan`){let e=String(i.get(`fee`)||``).trim(),{error:t}=await r.from(`student_billing`).upsert({student_id:n.studentId,plan:String(i.get(`plan`)||`mensual`),fee:e?Number(e):null,notes:String(i.get(`notes`)||``).trim()||null,updated_by:L.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`student_id`});if(t)throw t;tn(),H(`Plan de pago guardado.`)}else{let e=Number(i.get(`amount`));if(!e||e<=0)throw Error(`Escribe un monto válido.`);let t=String(i.get(`paid_at`)||X(new Date)),a=Jt(((L.dashboard?.billingByStudent||new Map).get(n.studentId)||{}).plan||`mensual`,t),{error:o}=await r.from(`payments`).insert({student_id:n.studentId,amount:e,paid_at:t,method:String(i.get(`method`)||`efectivo`),period:String(i.get(`period`)||``).trim()||null,notes:String(i.get(`notes`)||``).trim()||null,period_start:a?.start||null,period_end:a?.end||null,idempotency_key:crypto.randomUUID(),recorded_by:L.profile?.id??null});if(o)throw o.code===`23505`||/duplicad|idéntico/i.test(o.message||``)?Error(`Ya existe un pago idéntico para ese periodo. Revisa el historial antes de registrarlo otra vez.`):o;tn(),H(`Pago registrado con folio.`)}await G(L.profile)}catch(e){a&&(a.disabled=!1),o&&(o.hidden=!1,o.textContent=e?.message||`No se pudo guardar.`)}}function on(e){let t=e.tasks||[],n=e.groups||[],r=e.board||[],i=e.publishedUnits||e.units||[],a={pending:`Pendiente`,submitted:`Entregada`,late:`Tarde`},o=e=>{if(!e.due_at)return`Sin fecha`;let t=new Date(e.due_at),n=t.getTime()<Date.now()&&(e.submissions||[]).some(e=>e.status===`pending`),r=t.toLocaleDateString(`es-MX`,{day:`2-digit`,month:`short`});return n?`Venció ${r}`:`Entrega ${r}`};return`
+  `}function $t(e,t){L.payDialog={studentId:e,mode:t,escHandler:null},en()}function en(){document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),L.payDialog?.escHandler&&(L.payDialog.escHandler(),L.payDialog.escHandler=null);let e=Qt();if(!e){document.body.classList.remove(`unit-assign-open`);return}document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`);let t=document.querySelector(`[data-pay-overlay]`),n=()=>tn();t.querySelectorAll(`[data-pay-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),L.payDialog.escHandler=je(t,n);let r=t.querySelector(`[data-pay-form]`);r&&r.addEventListener(`submit`,e=>an(e,r)),t.querySelectorAll(`[data-pay-method]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-method]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="method"]`);n&&(n.value=e.dataset.payMethod)})}),t.querySelectorAll(`[data-pay-plan]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-plan]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="plan"]`);n&&(n.value=e.dataset.payPlan)})}),requestAnimationFrame(()=>{t.querySelector(`[data-pay-close]`)?.focus()})}function tn(){L.payDialog?.escHandler&&L.payDialog.escHandler(),L.payDialog=null,document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function nn(e){let t=e.dataset.voidPayment;if(!t||e.disabled)return;let n=window.prompt(`Motivo de la anulación (mínimo 3 caracteres):`,``);if(n===null)return;let i=n.trim();if(i.length<3){V(`Escribe un motivo de al menos 3 caracteres para anular el pago.`);return}e.disabled=!0,e.textContent=`Anulando…`;let{error:a}=await r.rpc(`app_void_payment`,{p_payment_id:t,p_reason:i});a?(V(a.message||`No se pudo anular el pago.`),e.disabled=!1,e.textContent=`Anular`):(H(`Pago anulado. El historial conserva el registro y el motivo.`),await G(L.profile))}function rn(e){let t=(L.dashboard?.payments||[]).find(t=>t.id===e);if(!t){V(`No se encontró el pago para generar el recibo.`);return}let n=(L.dashboard?.students||[]).find(e=>e.id===t.student_id),r=(L.dashboard?.billingByStudent||new Map).get(t.student_id)||{};v({id:t.id,receipt_no:t.receipt_no,paid_at:q(String(t.paid_at||``).slice(0,10)),amount:Y(t.amount),method:Wt[t.method]||t.method||`—`,period_start:t.period_start?q(t.period_start):``,period_end:t.period_end?q(t.period_end):``,period:t.period,status:t.status,student_name:n?.full_name||`Alumno`,student_code:n?.student_code||``,group_name:n?.group_name||``,plan:Ut[r.plan]||r.plan||``,void_reason:t.void_reason||``}),H(t.status===`voided`?`Recibo descargado. El documento marca el pago como anulado.`:`Recibo descargado.`)}async function an(e,t){e.preventDefault();let n=L.payDialog;if(!n)return;let i=new FormData(t),a=t.querySelector(`button[type="submit"]`),o=t.querySelector(`[data-pay-error]`);a&&(a.disabled=!0);try{if(n.mode===`plan`){let e=String(i.get(`fee`)||``).trim(),{error:t}=await r.from(`student_billing`).upsert({student_id:n.studentId,plan:String(i.get(`plan`)||`mensual`),fee:e?Number(e):null,notes:String(i.get(`notes`)||``).trim()||null,updated_by:L.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`student_id`});if(t)throw t;tn(),H(`Plan de pago guardado.`)}else{let e=Number(i.get(`amount`));if(!e||e<=0)throw Error(`Escribe un monto válido.`);let t=String(i.get(`paid_at`)||X(new Date)),a=Jt(((L.dashboard?.billingByStudent||new Map).get(n.studentId)||{}).plan||`mensual`,t),{error:o}=await r.from(`payments`).insert({student_id:n.studentId,amount:e,paid_at:t,method:String(i.get(`method`)||`efectivo`),period:String(i.get(`period`)||``).trim()||null,notes:String(i.get(`notes`)||``).trim()||null,period_start:a?.start||null,period_end:a?.end||null,idempotency_key:crypto.randomUUID(),recorded_by:L.profile?.id??null});if(o)throw o.code===`23505`||/duplicad|idéntico/i.test(o.message||``)?Error(`Ya existe un pago idéntico para ese periodo. Revisa el historial antes de registrarlo otra vez.`):o;tn(),H(`Pago registrado con folio.`)}await G(L.profile)}catch(e){a&&(a.disabled=!1),o&&(o.hidden=!1,o.textContent=e?.message||`No se pudo guardar.`)}}function on(e){let t=e.tasks||[],n=e.groups||[],r=e.board||[],i=e.publishedUnits||e.units||[],a={pending:`Pendiente`,submitted:`Entregada`,late:`Tarde`},o=e=>{if(!e.due_at)return`Sin fecha`;let t=new Date(e.due_at),n=t.getTime()<Date.now()&&(e.submissions||[]).some(e=>e.status===`pending`),r=t.toLocaleDateString(`es-MX`,{day:`2-digit`,month:`short`});return n?`Venció ${r}`:`Entrega ${r}`},s={submissions:0,delivered:0,pending:0};for(let e of t){let t=e.submissions||[];s.submissions+=t.length,s.delivered+=t.filter(e=>e.status===`submitted`||e.status===`late`).length}s.pending=Math.max(0,s.submissions-s.delivered);let c=s.submissions?Math.round(s.delivered*100/s.submissions):null;return`
     <div class="section-title">
       <div>
         <span class="card-label">Tareas</span>
         <h2>Asignar, revisar y calificar</h2>
       </div>
-      <span class="pill">${t.length} ${t.length===1?`tarea activa`:`tareas activas`}</span>
+      <div class="section-title-actions">
+        <span class="pill ${t.length?`info`:``}">${t.length} ${t.length===1?`tarea activa`:`tareas activas`}</span>
+      </div>
     </div>
 
-    <article class="card wide">
+    <div class="dash-stats task-stats">
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span class="stat-label">Tareas activas</span><span class="stat-icon" aria-hidden="true">📝</span></div>
+        <div class="stat-num">${t.length}</div>
+        <p class="stat-note">Asignadas a tus grupos.</p>
+      </article>
+      <article class="stat-card stat-green">
+        <div class="stat-top"><span class="stat-label">Entregadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
+        <div class="stat-num">${s.delivered}</div>
+        <p class="stat-note">A tiempo o con retraso.</p>
+      </article>
+      <article class="stat-card stat-amber">
+        <div class="stat-top"><span class="stat-label">Pendientes</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
+        <div class="stat-num">${s.pending}</div>
+        <p class="stat-note">Sin marcar como entregadas.</p>
+      </article>
+      <article class="stat-card stat-violet">
+        <div class="stat-top"><span class="stat-label">Tasa de entrega</span><span class="stat-icon" aria-hidden="true">📈</span></div>
+        <div class="stat-num">${c===null?`—`:`${c}%`}</div>
+        <p class="stat-note">Sobre ${s.submissions} ${s.submissions===1?`entrega esperada`:`entregas esperadas`}.</p>
+      </article>
+    </div>
+
+    <article class="card wide task-create-card">
       <div class="card-heading">
         <div><span class="card-label">Nueva tarea</span><h2>Asignar al grupo</h2></div>
+        <span class="pill">Se guarda al instante</span>
       </div>
       <form class="form task-form" id="create-task-form">
-        <label class="field"><span>Título</span><input name="title" required placeholder="Investigación sobre figuras literarias"></label>
+        <label class="field field-wide"><span>Título</span><input name="title" required placeholder="Investigación sobre figuras literarias"></label>
         <div class="task-form-grid">
           <label class="field"><span>Grupo</span>
             <select name="group_id" required>
@@ -1710,48 +1736,62 @@ npm run dev</code></pre>
           <label class="field"><span>Puntaje máximo</span><input name="max_score" type="number" min="0.1" step="0.1" value="10" required></label>
         </div>
         <label class="field"><span>Instrucciones</span><textarea name="instructions" rows="3" placeholder="Qué debe entregar el alumno, formato y criterios."></textarea></label>
-        <button class="btn primary" type="submit">Crear tarea</button>
+        <div class="task-form-actions">
+          <button class="btn primary" type="submit">Crear tarea</button>
+        </div>
       </form>
     </article>
 
-    ${t.length?t.map(e=>{let t=e.submissions||[],n=t.filter(e=>e.status===`submitted`||e.status===`late`).length;return`
-        <article class="task-card" data-task-card="${B(e.id)}">
-          <div class="task-head">
-            <div>
-              <span class="card-label" style="color:${B(e.subject_color||`var(--brand)`)}">${B(e.subject_name||`Materia`)}</span>
-              <h3>${B(e.title)}</h3>
-              <div class="task-meta">
-                <span class="pill pill-blue">${B(e.group_name||`Grupo`)}</span>
-                <span class="pill ${e.due_at&&new Date(e.due_at)<new Date?`pill-red`:`pill-green`}">${B(o(e))}</span>
-                <span class="pill">${B(e.max_score)} pts</span>
-                <span class="pill" data-task-count="${B(e.id)}">${n}/${t.length} entregadas</span>
-                ${e.unit_title?`<span class="pill">${B(e.unit_title)}</span>`:``}
+    <div class="task-list">
+      ${t.length?t.map(e=>{let t=e.submissions||[],n=t.filter(e=>e.status===`submitted`||e.status===`late`).length,r=t.length,i=r?Math.round(n*100/r):0,s=Math.max(0,r-n);return`
+          <article class="task-card" data-task-card="${B(e.id)}">
+            <div class="task-card-head">
+              <div class="task-title-block">
+                <span class="task-subject" style="color:${B(e.subject_color||`var(--brand)`)}">${B(e.subject_name||`Materia`)}</span>
+                <h3>${B(e.title)}</h3>
+                <div class="task-meta">
+                  <span class="pill pill-blue">${B(e.group_name||`Grupo`)}</span>
+                  <span class="pill ${e.due_at&&new Date(e.due_at)<new Date?`pill-red`:`pill-green`}">${B(o(e))}</span>
+                  <span class="pill">${B(e.max_score)} pts</span>
+                  ${e.unit_title?`<span class="pill">${B(e.unit_title)}</span>`:``}
+                </div>
+              </div>
+              <div class="task-progress">
+                <div class="task-progress-copy">
+                  <strong data-task-count="${B(e.id)}">${n}/${r}</strong>
+                  <small>${n===1?`entregada`:`entregadas`} · ${s} ${s===1?`pendiente`:`pendientes`}</small>
+                </div>
+                <div class="task-progress-bar" role="img" aria-label="${i}% de entregas">
+                  <span style="width:${i}%"></span>
+                </div>
               </div>
             </div>
-          </div>
-          ${e.instructions?`<p class="muted task-instructions">${B(e.instructions)}</p>`:``}
-          <div class="task-students">
-            ${t.length?t.map(t=>`
-              <div class="task-student" data-task-row data-task-id="${B(e.id)}" data-student-id="${B(t.student_id)}" data-status="${B(t.status||`pending`)}">
-                <div class="attendance-who">
-                  <span class="avatar small">${B((t.name||`?`).slice(0,1).toUpperCase())}</span>
-                  <div>
-                    <strong>${B(t.name)}</strong>
-                    <small>${B(t.code)}</small>
+
+            ${e.instructions?`<p class="muted task-instructions">${B(e.instructions)}</p>`:``}
+
+            <div class="task-students">
+              ${t.length?t.map(t=>{let n=t.status||`pending`;return`
+                  <div class="task-student" data-task-row data-task-id="${B(e.id)}" data-student-id="${B(t.student_id)}" data-status="${B(n)}">
+                    <div class="attendance-who">
+                      <span class="avatar small">${B((t.name||`?`).slice(0,1).toUpperCase())}</span>
+                      <div>
+                        <strong>${B(t.name)}</strong>
+                        <small>${B(t.code)}</small>
+                      </div>
+                    </div>
+                    <div class="status-seg" role="group" aria-label="Entrega de ${B(t.name)}">
+                      ${Object.entries(a).map(([e,t])=>`
+                        <button class="status-btn ${n===e?`active`:``}" type="button" data-task-status="${e}">${B(t)}</button>
+                      `).join(``)}
+                    </div>
+                    <input class="task-score" type="number" min="0" max="${B(e.max_score)}" step="0.1" value="${t.score??``}" placeholder="Pts" data-task-score aria-label="Puntaje de ${B(t.name)}">
+                    <button class="btn-mini primary" type="button" data-save-task-submission>Guardar</button>
                   </div>
-                </div>
-                <div class="status-seg" role="group" aria-label="Entrega de ${B(t.name)}">
-                  ${Object.entries(a).map(([e,n])=>`
-                    <button class="status-btn ${(t.status||`pending`)===e?`active`:``}" type="button" data-task-status="${e}">${B(n)}</button>
-                  `).join(``)}
-                </div>
-                <input class="task-score" type="number" min="0" max="${B(e.max_score)}" step="0.1" value="${t.score??``}" placeholder="Pts" data-task-score aria-label="Puntaje de ${B(t.name)}">
-                <button class="btn-mini primary" type="button" data-save-task-submission>Guardar</button>
-              </div>
-            `).join(``):`<p class="empty-state">Este grupo no tiene alumnos activos.</p>`}
-          </div>
-        </article>
-      `}).join(``):`<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>`}
+                `}).join(``):`<p class="empty-state">Este grupo no tiene alumnos activos.</p>`}
+            </div>
+          </article>
+        `}).join(``):`<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>`}
+    </div>
   `}function sn(e){let t=e.activity||[];return`
     <div class="section-title">
       <div>
