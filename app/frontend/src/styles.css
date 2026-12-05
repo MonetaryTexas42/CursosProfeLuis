@@ -2270,6 +2270,14 @@ pre code {
   box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px -6px rgba(110,160,255,.5);
 }
 .staff-tab-btn .nav-emoji { width: 20px; text-align: center; font-size: 15px; line-height: 1; flex: none; }
+.staff-tab-btn .nav-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.staff-tab-btn .nav-icon svg { width: 18px; height: 18px; }
 .staff-tab-btn .nav-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .section-title {

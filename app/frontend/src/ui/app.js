@@ -64,6 +64,34 @@ const staffTabLabels = {
   configuracion: '⚙️ Configuración'
 };
 
+// Iconos de línea (estilo lucide, los mismos del diseño de referencia).
+const SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+
+const staffNavIcons = {
+  dashboard: `<svg ${SVG}><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`,
+  grupos: `<svg ${SVG}><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m12 3 10 5-10 5L2 8Z"/></svg>`,
+  alumnos: `<svg ${SVG}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  examen: `<svg ${SVG}><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>`,
+  materias: `<svg ${SVG}><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`,
+  asistencia: `<svg ${SVG}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>`,
+  pagos: `<svg ${SVG}><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,
+  tareas: `<svg ${SVG}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`,
+  actividad: `<svg ${SVG}><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>`,
+  tutores: `<svg ${SVG}><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>`,
+  usuarios: `<svg ${SVG}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  contenido: `<svg ${SVG}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>`,
+  auditoria: `<svg ${SVG}><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>`,
+  configuracion: `<svg ${SVG}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  vocacional: `<svg ${SVG}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+  collapse: `<svg ${SVG}><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>`,
+  expand: `<svg ${SVG}><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>`,
+  logout: `<svg ${SVG}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`
+};
+
+function navIconFor(key) {
+  return staffNavIcons[key] || staffNavIcons.dashboard;
+}
+
 const attendanceLabels = {
   present: 'Presente',
   late: 'Tarde',
@@ -3300,7 +3328,7 @@ function staffShellMarkup(data) {
             const parts = tabParts(staffTabLabels[key]);
             return `
               <button class="staff-tab-btn ${tab === key ? 'active' : ''}" data-staff-tab="${key}" title="${escapeHtml(parts.text)}">
-                <span class="nav-emoji" aria-hidden="true">${escapeHtml(parts.emoji)}</span>
+                <span class="nav-icon" aria-hidden="true">${navIconFor(key)}</span>
                 <span class="nav-text">${escapeHtml(parts.text)}</span>
               </button>
             `;
@@ -3308,19 +3336,19 @@ function staffShellMarkup(data) {
 
           <span class="side-label">Orientación</span>
           <a class="staff-tab-btn" href="#" data-staff-tab="vocacional" title="Abrir taller vocacional">
-            <span class="nav-emoji" aria-hidden="true">🧭</span>
+            <span class="nav-icon" aria-hidden="true">${navIconFor('vocacional')}</span>
             <span class="nav-text">Taller vocacional</span>
           </a>
         </nav>
 
         <div class="staff-sidebar-footer">
           <button class="staff-tab-btn sidebar-toggle" id="sidebar-toggle" title="${collapsed ? 'Mostrar menú' : 'Ocultar menú'}" aria-label="${collapsed ? 'Mostrar menú' : 'Ocultar menú'}" aria-expanded="${collapsed ? 'false' : 'true'}">
-            <span class="nav-emoji" aria-hidden="true">${collapsed ? '»' : '«'}</span>
+            <span class="nav-icon" aria-hidden="true">${navIconFor(collapsed ? 'expand' : 'collapse')}</span>
             <span class="nav-text">${collapsed ? 'Mostrar menú' : 'Ocultar menú'}</span>
           </button>
           <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo oscuro y claro">🌓</button>
           <button class="staff-tab-btn" id="logout-btn" title="Cerrar sesión">
-            <span class="nav-emoji" aria-hidden="true">🚪</span>
+            <span class="nav-icon" aria-hidden="true">${navIconFor('logout')}</span>
             <span class="nav-text">Cerrar sesión</span>
           </button>
         </div>
@@ -3922,6 +3950,45 @@ function staffExamTabMarkup(data) {
       ` : '<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>'}
     </article>
 
+    <div class="section-title">
+      <div>
+        <span class="card-label">Vista del alumno</span>
+        <h2>Así ven los exámenes tus alumnos</h2>
+      </div>
+      <span class="pill">Solo lectura</span>
+    </div>
+
+    <div class="cards exam-student-preview">
+      <article class="card wide exam-card">
+        <div class="exam-card-head">
+          <span class="exam-card-icon" aria-hidden="true">🎓</span>
+          <div class="exam-card-copy">
+            <span class="card-label">Examen final · Español</span>
+            <h2>Tu evaluación final de Español</h2>
+            <div class="exam-card-pills">
+              <span class="pill violet">13 secciones</span>
+              <span class="pill info">136 preguntas</span>
+              <span class="pill ${globalExamEnabled ? 'success' : 'pill-amber'}">${globalExamEnabled ? 'Activo (global)' : 'Bloqueado (global)'}</span>
+            </div>
+          </div>
+        </div>
+        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${maxAttempts > 0 ? `Tienes ${maxAttempts} ${maxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
+        <div class="exam-facts">
+          <div><strong>13</strong><small>secciones</small></div>
+          <div><strong>136</strong><small>preguntas</small></div>
+          <div><strong>${attemptsText(globalMaxAttempts)}</strong><small>${globalMaxAttempts === 1 ? 'intento' : 'intentos'} (global)</small></div>
+        </div>
+        <p class="exam-tip"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
+        <div class="exam-card-actions">
+          <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
+          <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Ver guía</a>
+        </div>
+        <p class="muted"><small>Vista previa: así se ve la tarjeta para el alumno (el estado real depende de sus intentos y de la activación de su grupo).</small></p>
+      </article>
+
+      ${lecturaExamStudentCard()}
+    </div>
+
     <article class="card wide exam-vocational">
       <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
       <div>
@@ -4136,6 +4203,7 @@ function staffSubjectsTabMarkup(data) {
                           <small>${unit.estimated ? `⏱ ${unit.estimated} min` : 'Sin duración estimada'}</small>
                         </div>
                         <div class="unit-actions">
+                          <button class="btn-mini" data-preview-unit="${escapeHtml(unit.id)}:${escapeHtml(versionId)}" title="Ver el contenido como lo ve el alumno">👁 Ver contenido</button>
                           ${assignment && assignment.status === 'active'
                             ? `<span class="pill success">Activa</span>
                                <span class="pill">${activeCount}/${groupStudents.length} alumnos</span>
@@ -6806,6 +6874,7 @@ function questionMarkup(question, result, attributes) {
   const resultKey = attributes.exerciseKey
     ? `exercise:${attributes.exerciseKey}`
     : `quiz:${attributes.part}:${attributes.questionKey}`;
+  const readOnly = attributes.disabled || Boolean(state.unitView?.preview);
 
   return `
     <article class="card wide question-card">
@@ -6815,7 +6884,8 @@ function questionMarkup(question, result, attributes) {
         ${options.map((option, index) => `
           <button class="option-btn ${optionClass(index, result)}"
             ${answerAttributes}
-            data-answer-index="${index}">
+            data-answer-index="${index}"
+            ${readOnly ? 'disabled' : ''}>
             ${escapeHtml(option)}
           </button>
         `).join('')}
@@ -6858,6 +6928,7 @@ function sectionMarkup(section, results) {
 function flashcardMarkup(exercise, result) {
   const key = String(exercise.key || '');
   const answered = Boolean(result);
+  const preview = Boolean(state.unitView?.preview);
 
   return `
     <article class="card wide question-card">
@@ -6875,14 +6946,16 @@ function flashcardMarkup(exercise, result) {
         ${(exercise.acceptedAnswers || []).length ? `
           <p class="muted"><small>También vale: ${exercise.acceptedAnswers.map(escapeHtml).join(' · ')}</small></p>
         ` : ''}
-        <div class="row">
-          <button class="btn primary" data-answer-kind="flashcard"
-            data-answer-key="${escapeHtml(key)}" data-answer-text="${escapeHtml(exercise.answer)}"
-            ${answered ? 'disabled' : ''}>Lo acerté</button>
-          <button class="btn ghost" data-answer-kind="flashcard"
-            data-answer-key="${escapeHtml(key)}" data-answer-text="x"
-            ${answered ? 'disabled' : ''}>Todavía no</button>
-        </div>
+        ${preview ? '' : `
+          <div class="row">
+            <button class="btn primary" data-answer-kind="flashcard"
+              data-answer-key="${escapeHtml(key)}" data-answer-text="${escapeHtml(exercise.answer)}"
+              ${answered ? 'disabled' : ''}>Lo acerté</button>
+            <button class="btn ghost" data-answer-kind="flashcard"
+              data-answer-key="${escapeHtml(key)}" data-answer-text="x"
+              ${answered ? 'disabled' : ''}>Todavía no</button>
+          </div>
+        `}
       </div>
       ${result ? `
         <div class="answer-box ${result.is_correct ? 'correct' : 'incorrect'}">
@@ -7057,6 +7130,7 @@ function unitMarkup(unitView) {
   const assignment = unitView.assignment || {};
   const unit = unitView.unit || {};
   const content = unitView.version?.content || {};
+  const preview = Boolean(unitView.preview);
   const hasSections = Array.isArray(content.sections) && content.sections.length > 0;
   const progress = unitView.progress;
   const isDone = progress?.status === 'completed' || progress?.status === 'mastered';
@@ -7109,7 +7183,7 @@ function unitMarkup(unitView) {
       ${headerMarkup()}
       <main id="main-content" tabindex="-1" class="dashboard unit-page">
         <div class="unit-topbar">
-          <button class="btn ghost" id="back-btn" type="button">← Volver a mis unidades</button>
+          <button class="btn ghost" id="back-btn" type="button">${preview ? '← Volver a materias' : '← Volver a mis unidades'}</button>
           <span class="unit-topbar-note">${escapeHtml(subject)}${estimated ? ` · ${escapeHtml(String(estimated))} min` : ''}</span>
         </div>
 
@@ -7117,11 +7191,13 @@ function unitMarkup(unitView) {
           <div class="unit-hero-grid">
             <div class="unit-hero-copy">
               <div class="unit-hero-badges">
-                <span class="pill ${isDone ? 'success' : progress?.status === 'in_progress' ? 'pill-blue' : ''}">${escapeHtml(statusLabel)}</span>
+                ${preview
+                  ? '<span class="pill violet">👁 Vista previa · solo lectura</span>'
+                  : `<span class="pill ${isDone ? 'success' : progress?.status === 'in_progress' ? 'pill-blue' : ''}">${escapeHtml(statusLabel)}</span>`}
                 ${estimated ? `<span class="pill">⏱ ${escapeHtml(String(estimated))} min</span>` : ''}
                 ${unitView.version?.version ? `<span class="pill">Versión ${escapeHtml(String(unitView.version.version))}</span>` : ''}
               </div>
-              <span class="kicker">${escapeHtml(subject)} · Unidad activa</span>
+              <span class="kicker">${escapeHtml(subject)} · ${preview ? 'Vista previa del profesor' : 'Unidad activa'}</span>
               <h1>${escapeHtml(unit?.title || 'Unidad')}</h1>
               <p class="unit-hero-objective">${escapeHtml(objective || 'Contenido de la unidad.')}</p>
               <div class="unit-hero-chips">
@@ -7133,9 +7209,9 @@ function unitMarkup(unitView) {
             <div class="unit-hero-aside">
               <span class="unit-hero-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
               <div class="unit-hero-progress">
-                <span class="card-label">Tu avance</span>
-                <strong>${escapeHtml(statusLabel)}</strong>
-                <small>${isDone ? 'Unidad completada. Puedes repasar cuando quieras.' : 'Avanza a tu ritmo y completa los requisitos al final.'}</small>
+                <span class="card-label">${preview ? 'Modo de vista previa' : 'Tu avance'}</span>
+                <strong>${preview ? 'Así lo ve el alumno' : escapeHtml(statusLabel)}</strong>
+                <small>${preview ? 'El contenido, los ejemplos y las preguntas se muestran tal cual los recibe el alumno. Nada de lo que hagas aquí se guarda.' : (isDone ? 'Unidad completada. Puedes repasar cuando quieras.' : 'Avanza a tu ritmo y completa los requisitos al final.')}</small>
               </div>
             </div>
           </div>
@@ -7223,7 +7299,7 @@ function unitMarkup(unitView) {
               `).join('')}
             </nav>
             <div class="unit-index-status">
-              <div class="unit-index-row"><span>Estado</span><strong>${escapeHtml(statusLabel)}</strong></div>
+              <div class="unit-index-row"><span>Estado</span><strong>${preview ? 'Vista previa' : escapeHtml(statusLabel)}</strong></div>
               ${practiceCount ? `<div class="unit-index-row"><span>Práctica</span><strong>${practiceCount}</strong></div>` : ''}
               ${quizCount ? `<div class="unit-index-row"><span>Preguntas</span><strong>${quizCount}</strong></div>` : ''}
               ${estimated ? `<div class="unit-index-row"><span>Duración</span><strong>${escapeHtml(String(estimated))} min</strong></div>` : ''}
@@ -7234,9 +7310,11 @@ function unitMarkup(unitView) {
 
         <div class="unit-actions">
           <button class="btn ghost" type="button" data-unit-back>Volver al panel</button>
-          <button class="btn primary" id="complete-unit-btn" type="button" ${isDone || !canComplete ? 'disabled' : ''}>
-            ${isDone ? 'Unidad completada' : (canComplete ? 'Marcar como completada' : 'Faltan requisitos')}
-          </button>
+          ${preview
+            ? '<span class="pill violet">👁 Vista previa del profesor · las respuestas no se guardan</span>'
+            : `<button class="btn primary" id="complete-unit-btn" type="button" ${isDone || !canComplete ? 'disabled' : ''}>
+                ${isDone ? 'Unidad completada' : (canComplete ? 'Marcar como completada' : 'Faltan requisitos')}
+              </button>`}
         </div>
       </main>
     </div>
@@ -7358,6 +7436,66 @@ async function openUnit(assignmentId) {
   renderUnit();
 }
 
+async function openUnitPreview(unitId, versionId) {
+  if (!unitId || !versionId) return;
+
+  state.view = 'unit';
+  state.unitResults = {};
+  state.error = '';
+  state.notice = '';
+  state.unitView = {
+    preview: true,
+    assignment: { id: `preview:${unitId}`, instructions: '' },
+    unit: { id: unitId, title: 'Unidad' },
+    version: null,
+    progress: null,
+    requirements: null,
+    quizPolicy: null,
+    loading: true
+  };
+  renderUnit();
+
+  try {
+    const [versionRes, unitRes] = await Promise.all([
+      supabase
+        .from('unit_versions')
+        .select('content,version')
+        .eq('id', versionId)
+        .maybeSingle(),
+      supabase
+        .from('units')
+        .select('id,title,subject_id,estimated_minutes')
+        .eq('id', unitId)
+        .maybeSingle()
+    ]);
+
+    assertNoError(versionRes.error);
+    assertNoError(unitRes.error);
+    if (state.view !== 'unit' || !state.unitView?.preview) return;
+
+    const unitData = unitRes.data || { id: unitId, title: 'Unidad' };
+    const subject = (state.dashboard?.subjects || []).find((item) => item.id === unitData.subject_id);
+
+    state.unitView = {
+      preview: true,
+      assignment: state.unitView.assignment,
+      unit: { ...unitData, subject_name: subject?.name || 'Materia' },
+      version: versionRes.data,
+      progress: null,
+      requirements: null,
+      quizPolicy: null,
+      loading: false
+    };
+  } catch (error) {
+    if (state.view !== 'unit' || !state.unitView?.preview) return;
+    console.error('unit_preview_error', error?.message || error);
+    setError(`No se pudo abrir la vista previa. ${error?.message || ''}`.trim());
+    state.unitView = { ...state.unitView, loading: false };
+  }
+
+  renderUnit();
+}
+
 async function refreshUnitRequirements() {
   const unitView = state.unitView;
   if (!unitView || unitView.loading) return;
@@ -7376,7 +7514,7 @@ async function refreshUnitRequirements() {
 async function answerQuestion(event) {
   const button = event.currentTarget;
   const unitView = state.unitView;
-  if (!unitView || unitView.loading || button.disabled) return;
+  if (!unitView || unitView.loading || button.disabled || unitView.preview) return;
 
   const kind = button.dataset.answerKind;
   const key = button.dataset.answerKey;
@@ -7452,7 +7590,7 @@ async function answerQuestion(event) {
 
 async function completeUnit() {
   const unitView = state.unitView;
-  if (!unitView || unitView.loading) return;
+  if (!unitView || unitView.loading || unitView.preview) return;
 
   const button = appRoot.querySelector('#complete-unit-btn');
   if (button) {
@@ -7982,6 +8120,35 @@ function fichaSubjectNameMap(data) {
   return new Map((data.board || []).map((subject) => [subject.id, subject.name]));
 }
 
+function subjectProgressFromDetail(data, detail) {
+  const units = Array.isArray(detail?.units) ? detail.units : [];
+  if (!units.length) return null;
+  const subjectNames = fichaSubjectNameMap(data);
+  const subjectColors = new Map((data.board || []).map((subject) => [subject.id, subject.color || '#5b8cff']));
+  const bySubject = new Map();
+  for (const unit of units) {
+    const id = unit.subject || 'unknown';
+    const name = subjectNames.get(id) || String(id);
+    if (!bySubject.has(id)) {
+      bySubject.set(id, { subject: name, color: subjectColors.get(id) || '#5b8cff', done: 0, total: 0, accuracySum: 0, accuracyCount: 0 });
+    }
+    const row = bySubject.get(id);
+    row.total += 1;
+    if (unit.status === 'completed' || unit.status === 'mastered') row.done += 1;
+    if (unit.accuracy != null) {
+      row.accuracySum += Number(unit.accuracy);
+      row.accuracyCount += 1;
+    }
+  }
+  return [...bySubject.values()].map((row) => ({
+    subject: row.subject,
+    color: row.color,
+    done: row.done,
+    total: row.total,
+    accuracy: row.accuracyCount ? Math.round(row.accuracySum / row.accuracyCount) : null
+  }));
+}
+
 function fichaUnitsMarkup(data, detail) {
   const units = Array.isArray(detail?.units) ? detail.units : [];
   const subjectNames = fichaSubjectNameMap(data);
@@ -8286,7 +8453,7 @@ function studentFichaMarkup(data, student, detail = null) {
                 <div class="ficha-card-head">
                   <div><h3>📚 Cómo va por materia</h3><p class="card-sub">Avance sobre las unidades publicadas de cada materia.</p></div>
                 </div>
-                ${fichaSubjectProgressMarkup(perSubject)}
+                <div data-ficha-subjects>${fichaSubjectProgressMarkup(perSubject)}</div>
               </article>
 
               ${fichaNextStepMarkup(missing)}
@@ -8451,6 +8618,12 @@ function applyStudentDetail(data, student, detail) {
   const last = dialog.querySelector('[data-ficha-last]');
   if (last) {
     last.textContent = stats.last ? `Última actividad ${formatRelative(stats.last)}` : 'Sin actividad registrada';
+  }
+
+  const subjectBox = dialog.querySelector('[data-ficha-subjects]');
+  if (subjectBox) {
+    const perSubject = subjectProgressFromDetail(data, detail);
+    if (perSubject) subjectBox.innerHTML = fichaSubjectProgressMarkup(perSubject);
   }
 
   const unitsBox = dialog.querySelector('[data-ficha-units]');
@@ -8976,6 +9149,13 @@ function renderDashboard() {
 
   appRoot.querySelectorAll('[data-open-unit]').forEach((button) => {
     button.addEventListener('click', () => openUnit(button.dataset.openUnit));
+  });
+
+  appRoot.querySelectorAll('[data-preview-unit]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const [unitId, versionId] = String(button.dataset.previewUnit).split(':');
+      openUnitPreview(unitId, versionId);
+    });
   });
 
   appRoot.querySelectorAll('[data-subject-filter]').forEach((button) => {
