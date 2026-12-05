@@ -636,6 +636,27 @@ npm run dev</code></pre>
   `;
 }
 
+function authAsideMarkup({ kicker = 'Plataforma ECOEMS', title, copy, points = [], foot = '' }) {
+  return `
+    <aside class="auth-aside">
+      <span class="kicker">${escapeHtml(kicker)}</span>
+      <div class="auth-aside-copy">
+        <p class="auth-aside-title">${escapeHtml(title)}</p>
+        <p>${escapeHtml(copy)}</p>
+      </div>
+      <ul class="auth-points">
+        ${points.map(([icon, label, detail]) => `
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">${icon}</span>
+            <div><strong>${escapeHtml(label)}</strong><small>${escapeHtml(detail)}</small></div>
+          </li>
+        `).join('')}
+      </ul>
+      ${foot ? `<p class="auth-aside-foot">${escapeHtml(foot)}</p>` : ''}
+    </aside>
+  `;
+}
+
 function renderLogin() {
   const isStudent = state.mode === 'student';
   const isGuardian = state.mode === 'guardian';
@@ -645,7 +666,19 @@ function renderLogin() {
   appRoot.innerHTML = `
     <div class="shell">
       ${headerMarkup()}
-      <main id="main-content" tabindex="-1" class="center">
+      <main id="main-content" tabindex="-1" class="center auth-center">
+        <div class="auth-shell">
+          ${authAsideMarkup({
+            title: 'Todo tu avance, en un solo lugar.',
+            copy: 'Entra para consultar tus unidades, calificaciones, asistencia y resultados del examen final.',
+            points: [
+              ['📚', 'Ruta de estudio', 'Unidades, ejercicios y quizzes con tu avance al día.'],
+              ['🎓', 'Examen final', 'Resultados, intentos y guía de estudio en un mismo panel.'],
+              ['👪', 'Seguimiento familiar', 'Los tutores consultan el avance con consentimiento.']
+            ],
+            foot: 'Sin autorregistro · Las cuentas las crea la institución.'
+          })}
+          <div class="auth-panel">
         <section class="panel login-panel">
           <span class="kicker">Acceso al piloto</span>
           <h1>Entra a tu cuenta</h1>
@@ -698,6 +731,8 @@ function renderLogin() {
           <p class="fine-print">Recupera tu contraseña con tu correo registrado. Los tutores entran con el enlace que reciben por correo.</p>
           ${privacyFooterMarkup()}
         </section>
+          </div>
+        </div>
       </main>
     </div>
   `;
@@ -924,7 +959,20 @@ function renderChangePassword() {
   appRoot.innerHTML = `
     <div class="shell">
       ${headerMarkup()}
-      <main id="main-content" tabindex="-1" class="center">
+      <main id="main-content" tabindex="-1" class="center auth-center">
+        <div class="auth-shell">
+          ${authAsideMarkup({
+            kicker: 'Seguridad',
+            title: recovery ? 'Protege tu cuenta.' : 'Un último paso para entrar.',
+            copy: 'Crea una contraseña nueva que solo tú conozcas. La usarás en cada inicio de sesión.',
+            points: [
+              ['🔐', 'Mínimo 12 caracteres', 'Incluye mayúscula, minúscula y número.'],
+              ['🙈', 'No la compartas', 'Ni con compañeros ni por mensaje.'],
+              ['♻️', 'Puedes cambiarla', 'Si algo no cuadra, pide apoyo a la institución.']
+            ],
+            foot: 'Tu contraseña se guarda cifrada en Supabase.'
+          })}
+          <div class="auth-panel">
         <section class="panel login-panel">
           <span class="kicker">${recovery ? 'Recuperación de acceso' : 'Primer ingreso'}</span>
           <h1>${recovery ? 'Elige una nueva contraseña' : `Hola, ${escapeHtml(name.split(' ')[0] || 'alumno')} 👋`}</h1>
@@ -949,6 +997,8 @@ function renderChangePassword() {
           <p class="fine-print">Elige una contraseña que recuerdes: con ella entrarás a partir de ahora.</p>
           ${privacyFooterMarkup()}
         </section>
+          </div>
+        </div>
       </main>
     </div>
   `;
@@ -1024,7 +1074,20 @@ function renderLinkRedemption(token) {
   appRoot.innerHTML = `
     <div class="shell">
       ${headerMarkup()}
-      <main id="main-content" tabindex="-1" class="center">
+      <main id="main-content" tabindex="-1" class="center auth-center">
+        <div class="auth-shell">
+          ${authAsideMarkup({
+            kicker: 'Invitación de alumno',
+            title: 'Activa tu cuenta.',
+            copy: 'Este enlace es de un solo uso. Al crear tu contraseña podrás entrar a la plataforma.',
+            points: [
+              ['🎓', 'Tu cuenta de alumno', 'Con acceso a unidades, tareas y examen.'],
+              ['🔐', 'Contraseña personal', 'Mínimo 12 caracteres, con mayúscula, minúscula y número.'],
+              ['⏳', 'Enlace temporal', 'Si venció, tu profesor puede generar otro.']
+            ],
+            foot: 'No compartas este enlace: cualquiera podría activar la cuenta.'
+          })}
+          <div class="auth-panel">
         <section class="panel login-panel">
           <span class="kicker">Invitación de alumno</span>
           <h1>Crea tu contraseña</h1>
@@ -1050,6 +1113,8 @@ function renderLinkRedemption(token) {
           </div>
           ${privacyFooterMarkup()}
         </section>
+          </div>
+        </div>
       </main>
     </div>
   `;
