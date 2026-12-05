@@ -3758,6 +3758,9 @@ function staffStudentsTabMarkup(data) {
 function staffExamTabMarkup(data) {
   const sessions = Array.isArray(data.examSessions) ? data.examSessions : [];
   const groups = Array.isArray(data.groups) ? data.groups : [];
+  const globalExamEnabled = Boolean(
+    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_enabled')?.value
+  );
   const globalMaxAttempts = Math.max(0, Number(
     (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
       ?? data.globalMaxAttempts
@@ -3972,7 +3975,7 @@ function staffExamTabMarkup(data) {
             </div>
           </div>
         </div>
-        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${maxAttempts > 0 ? `Tienes ${maxAttempts} ${maxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
+        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
         <div class="exam-facts">
           <div><strong>13</strong><small>secciones</small></div>
           <div><strong>136</strong><small>preguntas</small></div>
