@@ -16,6 +16,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const state = {
   answers: new Map(),      // questionKey -> optionIndex
   revealed: new Map(),
+  graded: false,           // modo práctica: calificado
   // oficial
   mode: 'local',           // 'local' | 'official'
   sessionId: null,
@@ -175,12 +176,11 @@ function readingMarkup(lectura) {
 function questionMarkup(question) {
   const lectura = LECTURA_MAP[question.lecturaId] || {};
   const selected = state.answers.get(question.id);
-  const revealed = state.revealed.get(question.id) || false;
   const answered = selected != null;
   const number = EXAMEN_LECTURAS.indexOf(question) + 1;
   const official = state.mode === 'official';
   const finished = Boolean(state.official.result);
-  const canReveal = !official || finished;
+  const showResult = official ? finished : state.graded;
   const correctIndex = (question._correctIndex != null) ? question._correctIndex : question.correctIndex;
   const explanation = question._explanation || question.explanation;
 
@@ -197,36 +197,25 @@ function questionMarkup(question) {
       <div class="lec-options">
         ${question.options.map((option, index) => {
           const isSelected = selected === index;
-          const show = revealed && canReveal;
-          const correctClass = show ? (index === correctIndex ? 'correct' : (isSelected && index !== correctIndex ? 'incorrect' : '')) : '';
+          const correctClass = showResult ? (index === correctIndex ? 'correct' : (isSelected && index !== correctIndex ? 'incorrect' : '')) : '';
           return `
             <button type="button"
               class="lec-option ${isSelected ? 'selected' : ''} ${correctClass}"
               data-answer="${question.id}" data-option="${index}"
-              ${(show) ? 'disabled' : ''}>
+              ${showResult ? 'disabled' : ''}>
               <span class="exam-letter">${LETTERS[index]}</span>
               <span>${esc(option)}</span>
-              ${show && index === correctIndex ? '<span class="lec-check" aria-label="Correcta">✓</span>' : ''}
+              ${showResult && index === correctIndex ? '<span class="lec-check" aria-label="Correcta">✓</span>' : ''}
             </button>
           `;
         }).join('')}
       </div>
-      ${canReveal ? `
-      <div class="lec-answer-foot">
-        <button type="button" class="btn ghost lec-reveal" data-reveal="${question.id}" ${revealed || !answered ? 'disabled' : ''}>
-          ${revealed ? 'Clave mostrada' : 'Mostrar clave'}
-        </button>
-        <button type="button" class="btn ghost lec-reset" data-reset="${question.id}" ${answered || revealed ? '' : 'disabled'}>
-          ↺ Reiniciar
-        </button>
-      </div>
-      ${revealed ? `
+      ${showResult ? `
         <div class="lec-explanation">
           <span class="card-label">Explicación</span>
           <p><strong>Correcta: ${LETTERS[correctIndex]}</strong> — ${esc(explanation)}</p>
         </div>
-      ` : ''}
-      ` : `<p class="muted" style="margin-top:10px"><small>Tu respuesta se guarda automáticamente. Al entregar verás la calificación y la explicación.</small></p>`}
+      ` : (official ? `<p class="muted" style="margin-top:10px"><small>Tu respuesta se guarda automáticamente. Al entregar verás la calificación y la explicación.</small></p>` : '')}
     </article>
   `;
 }
@@ -297,6 +286,18 @@ function render() {
           ` : '')}
         `}
 
+        ${state.mode !== 'official' && state.graded ? (() => {
+          const total = EXAMEN_LECTURAS.length;
+          const correct = EXAMEN_LECTURAS.filter((q) => state.answers.get(q.id) === q.correctIndex).length;
+          const pct = ((correct / total) * 100).toFixed(2);
+          return `
+            <article class="card wide lec-note" style="margin-top:14px">
+              <span class="card-label">Resultado</span>
+              <p><strong>Tu calificación:</strong> ${pct}% (${correct}/${total} aciertos).</p>
+            </article>
+          `;
+        })() : ''}
+
         <div class="section-title">
           <div>
             <span class="card-label">Lecturas</span>
@@ -325,9 +326,27 @@ function render() {
         </article>
         ` : ''}
 
+        ${state.mode !== 'official' ? `
+        <article class="card wide lec-note">
+          <span class="card-label">${state.graded ? 'Resultado' : 'Calificar'}</span>
+          ${state.graded ? (() => {
+            const total = EXAMEN_LECTURAS.length;
+            const correct = EXAMEN_LECTURAS.filter((q) => state.answers.get(q.id) === q.correctIndex).length;
+            const pct = ((correct / total) * 100).toFixed(2);
+            return `<p><strong>Calificación:</strong> ${pct}% (${correct}/${total} aciertos). Revisa abajo la explicación de cada pregunta.</p>
+              <div class="row" style="margin-top:10px"><button class="btn ghost" id="lec-reset-all">Reiniciar examen</button></div>`;
+          })() : `
+            <p>Cuando termines, presiona <strong>Calificar</strong> para ver tu puntaje y la explicación de cada respuesta.</p>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary" id="lec-grade">Calificar examen</button>
+            </div>
+          `}
+        </article>
+        ` : ''}
+
         <article class="card wide lec-note">
           <span class="card-label">Nota</span>
-          <p>${state.mode === 'official' ? 'Tus respuestas quedaron registradas en tu cuenta. Tu profesor puede ver tu resultado en el panel.' : 'Puedes practicar aquí las veces que quieras. Si inicias sesión como alumno y el examen está activo, también podrás contestarlo en modo oficial para que tu profesor vea tu resultado.'}</p>
+          <p>${state.mode === 'official' ? 'Tus respuestas quedaron registradas en tu cuenta. Tu profesor puede ver tu resultado en el panel.' : 'Modo práctica: puedes intentarlo las veces que quieras. Si inicias sesión como alumno, también podrás contestarlo en modo oficial para que tu profesor vea tu resultado.'}</p>
         </article>
       </main>
     </div>
@@ -343,28 +362,10 @@ function wireEvents() {
       const option = Number(button.dataset.option);
       const official = state.mode === 'official';
       const finished = Boolean(state.official.result);
-      if (!official && state.revealed.get(id)) return;
       if (official && finished) return;
+      if (!official && state.graded) return;
       state.answers.set(id, option);
       if (official) recordOfficialAnswer(id, option);
-      render();
-    });
-  });
-
-  app.querySelectorAll('[data-reveal]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (state.mode === 'official' && !state.official.result) return;
-      state.revealed.set(button.dataset.reveal, true);
-      render();
-    });
-  });
-
-  app.querySelectorAll('[data-reset]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (state.mode === 'official') return;
-      const id = button.dataset.reset;
-      state.answers.delete(id);
-      state.revealed.delete(id);
       render();
     });
   });
@@ -379,6 +380,20 @@ function wireEvents() {
       ? `Te faltan ${missing} pregunta(s) por responder. ¿Quieres entregar de todas formas?`
       : '¿Entregar examen? Podrás ver tu calificación y la explicación de cada respuesta.';
     if (window.confirm(msg)) finishOfficial();
+  });
+  app.querySelector('#lec-grade')?.addEventListener('click', () => {
+    const answered = EXAMEN_LECTURAS.filter((q) => state.answers.has(q.id)).length;
+    const missing = EXAMEN_LECTURAS.length - answered;
+    if (missing > 0 && !window.confirm(`Te faltan ${missing} pregunta(s). ¿Calificar de todas formas?`)) return;
+    state.graded = true;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  app.querySelector('#lec-reset-all')?.addEventListener('click', () => {
+    state.answers = new Map();
+    state.graded = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
