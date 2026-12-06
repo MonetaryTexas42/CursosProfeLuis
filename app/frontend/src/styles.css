@@ -9234,3 +9234,53 @@ body.unit-assign-open {
 .exam-ref-footer{margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .exam-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
 @media (max-width: 900px){.exam-cards-grid{grid-template-columns:1fr}}
+
+/* ===== Analítica de exámenes (panel del profesor) ===== */
+.exam-kpis .stat-red .stat-num { color: var(--danger, #e5484d); }
+.exam-kpis .stat-red .stat-icon { background: rgba(229, 72, 77, .12); }
+.exam-kpis .stat-info .stat-num { color: var(--info); }
+.exam-kpis .stat-info .stat-icon { background: var(--info-soft); }
+
+.exam-passing-control { display: inline-flex; gap: 2px; background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.exam-passing-btn { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+.exam-passing-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.12)); }
+
+.exam-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 900px) { .exam-topic-grid { grid-template-columns: 1fr; } }
+.exam-topic-card { border: 1px solid var(--line); background: var(--surface2); border-radius: 14px; padding: 14px; }
+.exam-topic-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.exam-topic-head strong { font-size: 13px; line-height: 1.3; }
+.exam-topic-bar { margin-top: 12px; height: 8px; border-radius: 999px; background: var(--surface3, #eee); overflow: hidden; }
+.exam-topic-bar div { height: 100%; border-radius: 999px; transition: width .3s ease; }
+.exam-topic-bar div.danger { background: var(--danger, #e5484d); }
+.exam-topic-bar div.warning { background: var(--amber); }
+.exam-topic-bar div.success { background: var(--good); }
+.exam-topic-meta { margin-top: 8px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+
+.exam-student-list { margin-top: 14px; display: grid; gap: 8px; }
+.exam-student-row { border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); overflow: hidden; }
+.exam-student-row summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+.exam-student-row summary::-webkit-details-marker { display: none; }
+.exam-student-status { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; flex: none; background: var(--surface3, #eee); }
+.exam-student-status.success { background: var(--success-soft); color: var(--good); }
+.exam-student-status.danger { background: rgba(229,72,77,.12); color: var(--danger, #e5484d); }
+.exam-student-status.pill-blue { background: var(--info-soft); color: var(--info); }
+.exam-student-status.pill-amber { background: var(--warning-soft); color: var(--amber); }
+.exam-student-main { display: grid; gap: 2px; min-width: 0; flex: 1; text-align: left; }
+.exam-student-main strong { font-size: 13.5px; }
+.exam-student-main small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exam-student-topics { padding: 0 14px 14px 60px; }
+.exam-topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.exam-topic-chip { font-size: 11px; font-weight: 600; border-radius: 8px; padding: 4px 9px; border: 1px solid var(--line); }
+.exam-topic-chip.danger { background: rgba(229,72,77,.1); color: var(--danger, #e5484d); border-color: rgba(229,72,77,.3); }
+.exam-topic-chip.warning { background: var(--warning-soft); color: var(--amber); border-color: rgba(245,158,11,.3); }
+
+/* ===== Excepciones individuales (exámenes, panel profesor) ===== */
+.exam-per-student-list { margin-top: 14px; display: grid; gap: 8px; }
+.exam-per-student-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); padding: 12px 14px; }
+.exam-per-student-main { display: grid; gap: 2px; min-width: 180px; flex: 1; }
+.exam-per-student-main strong { font-size: 13.5px; }
+.exam-per-student-main small { color: var(--muted); font-size: 11.5px; }
+.exam-per-student-fields { display: flex; gap: 10px; flex-wrap: wrap; }
+.exam-per-student-fields .field { min-width: 110px; }
+.exam-per-student-fields input:disabled { opacity: .75; }
