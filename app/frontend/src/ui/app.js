@@ -4016,32 +4016,38 @@ function staffExamTabMarkup(data) {
       <span class="pill">Solo lectura</span>
     </div>
 
-    <div class="cards exam-student-preview">
-      <article class="card wide exam-card">
-        <div class="exam-card-head">
-          <span class="exam-card-icon" aria-hidden="true">🎓</span>
-          <div class="exam-card-copy">
-            <span class="card-label">Examen final · Español</span>
-            <h2>Tu evaluación final de Español</h2>
-            <div class="exam-card-pills">
-              <span class="pill violet">13 secciones</span>
-              <span class="pill info">136 preguntas</span>
-              <span class="pill ${globalExamEnabled ? 'success' : 'pill-amber'}">${globalExamEnabled ? 'Activo (global)' : 'Bloqueado (global)'}</span>
+    <div class="exam-cards-grid exam-student-preview">
+      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+        <div style="height:6px;background:var(--subject-espanol)"></div>
+        <div style="padding:22px 22px 20px">
+          <div class="exam-ref-head">
+            <div class="exam-ref-identity">
+              <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
+              <div>
+                <span class="card-label">Examen</span>
+                <h3 class="exam-ref-title">Español</h3>
+              </div>
+            </div>
+            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Aún no activado'}</span>
+          </div>
+          <p class="muted" style="margin-top:14px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
+          <div class="exam-ref-stats">
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">${attemptsText(globalMaxAttempts)}</div><div class="exam-ref-stat-label">${globalMaxAttempts === 1 ? 'intento' : 'intentos'}</div></div>
+          </div>
+          <p class="exam-tip" style="margin-top:12px"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
+          <div class="exam-ref-footer">
+            <div class="exam-attempts-note">
+              <strong>Vista previa (como alumno)</strong>
+              <small>El estado real depende de intentos y activación por grupo</small>
+            </div>
+            <div class="exam-card-buttons">
+              <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
+              <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
             </div>
           </div>
         </div>
-        <p class="muted">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
-        <div class="exam-facts">
-          <div><strong>13</strong><small>secciones</small></div>
-          <div><strong>136</strong><small>preguntas</small></div>
-          <div><strong>${attemptsText(globalMaxAttempts)}</strong><small>${globalMaxAttempts === 1 ? 'intento' : 'intentos'} (global)</small></div>
-        </div>
-        <p class="exam-tip"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
-        <div class="exam-card-actions">
-          <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
-          <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Ver guía</a>
-        </div>
-        <p class="muted"><small>Vista previa: así se ve la tarjeta para el alumno (el estado real depende de sus intentos y de la activación de su grupo).</small></p>
       </article>
 
       ${lecturaExamStudentCard()}
@@ -5705,8 +5711,10 @@ function studentDashboardMarkup(data) {
         </div>
         <span class="pill violet">Modo supervisado</span>
       </div>
-      ${examDashboardCard(data.exam)}
-      ${lecturaExamStudentCard()}
+      <div class="exam-cards-grid">
+        ${examDashboardCard(data.exam)}
+        ${lecturaExamStudentCard()}
+      </div>
     </section>
     ${vocationalDashboardCard()}
     ${studentTestsMarkup(data)}

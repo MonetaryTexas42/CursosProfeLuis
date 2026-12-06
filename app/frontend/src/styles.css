@@ -9221,3 +9221,16 @@ body.unit-assign-open {
     width: 100%;
   }
 }
+
+/* ===== Exam cards (reference: campus-compass) ===== */
+.exam-ref-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.exam-ref-identity{display:flex;align-items:center;gap:14px}
+.exam-ref-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Sora",sans-serif;font-size:18px;font-weight:700;flex:none}
+.exam-ref-title{margin:2px 0 0;font-family:"Sora",sans-serif;font-size:1.35rem;font-weight:700;color:var(--text);line-height:1.2}
+.exam-ref-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.exam-ref-stat{background:color-mix(in srgb,var(--surface2) 70%, transparent);border-radius:14px;padding:14px 10px;text-align:center}
+.exam-ref-stat-value{font-family:"Sora",sans-serif;font-size:1.35rem;font-weight:700;color:var(--text);line-height:1}
+.exam-ref-stat-label{margin-top:6px;font-size:11px;color:var(--muted)}
+.exam-ref-footer{margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.exam-cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+@media (max-width: 900px){.exam-cards-grid{grid-template-columns:1fr}}

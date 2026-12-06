@@ -150,45 +150,45 @@ export function examDashboardCard(summary) {
   const buttonDisabled = !enabled || (exhausted && !inProgress) ? 'disabled' : '';
 
   return `
-    <article class="card wide exam-card">
-      <div class="exam-card-head">
-        <div class="exam-card-identity">
-          <span class="exam-card-icon" aria-hidden="true">E</span>
-          <div>
-            <span class="card-label">Examen final</span>
-            <h2>Español</h2>
+    <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+      <div style="height:6px;background:var(--subject-espanol)"></div>
+      <div style="padding:22px 22px 20px">
+        <div class="exam-ref-head">
+          <div class="exam-ref-identity">
+            <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
+            <div>
+              <span class="card-label">Examen</span>
+              <h3 class="exam-ref-title">Español</h3>
+            </div>
           </div>
+          <span class="pill ${enabled ? 'success' : ''}">${enabled ? 'Disponible' : 'Aún no activado'}</span>
         </div>
-        <div class="exam-card-pills">
-          <span class="pill violet">🛡 Modo examen supervisado</span>
-          <span class="pill ${enabled ? 'success' : 'pill-amber'}">${enabled ? 'Disponible' : 'Aún no activado'}</span>
+        <p class="muted" style="margin-top:14px">${enabled
+          ? '13 secciones con temas vistos en desorden. Tus respuestas, aciertos y tiempos quedan registrados en el servidor.'
+          : 'El examen se abrirá cuando se active oficialmente. Mientras tanto, ya puedes estudiar con la guía.'}</p>
+        <div class="exam-ref-stats">
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">${sections}</div><div class="exam-ref-stat-label">secciones</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">${questions}</div><div class="exam-ref-stat-label">preguntas</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">${maxAttempts > 0 ? maxAttempts : '∞'}</div><div class="exam-ref-stat-label">${maxAttempts > 0 ? (maxAttempts === 1 ? 'intento' : 'intentos') : 'intentos'}</div></div>
         </div>
-      </div>
-      <p class="muted">${enabled
-        ? '13 secciones con temas vistos en desorden. Tus respuestas, aciertos y tiempos quedan registrados en el servidor.'
-        : 'El examen se abrirá cuando se active oficialmente. Mientras tanto, ya puedes estudiar con la guía.'}</p>
-      <div class="exam-facts">
-        <div><strong>${sections}</strong><small>secciones (temas vistos)</small></div>
-        <div><strong>${questions}</strong><small>preguntas del banco</small></div>
-        <div><strong>${maxAttempts > 0 ? `${attemptsUsed}/${maxAttempts}` : '∞'}</strong><small>${maxAttempts > 0 ? 'intentos usados' : 'intentos disponibles'}</small></div>
-      </div>
-      ${banners.map((banner) => `
-        <div class="exam-result-banner tone-${banner.tone}">
-          ${banner.tone === 'success' ? '🏅' : banner.tone === 'warning' ? '⏱' : '⚠️'} ${banner.html}
-        </div>
-      `).join('')}
-      <div class="row exam-card-actions">
-        <div class="exam-attempts-note">
-          ${remaining != null
-            ? `<strong>${remaining === 0 && !inProgress ? 'Sin intentos restantes' : `Te quedan ${remaining} ${remaining === 1 ? 'intento' : 'intentos'}`}</strong>`
-            : '<strong>Intentos ilimitados</strong>'}
-          <small>Se mide el tiempo por pregunta y por sección · Pantalla completa al contestar</small>
-        </div>
-        <div class="exam-card-buttons">
-          ${inProgress
-            ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
-            : `<button class="btn primary" data-open-final-exam ${buttonDisabled}>${buttonLabel}</button>`}
-          <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">📖 Guía de examen (imprimir)</a>
+        ${banners.map((banner) => `
+          <div class="exam-result-banner tone-${banner.tone}" style="margin-top:12px">
+            ${banner.tone === 'success' ? '🏅' : banner.tone === 'warning' ? '⏱' : '⚠️'} ${banner.html}
+          </div>
+        `).join('')}
+        <div class="exam-ref-footer">
+          <div class="exam-attempts-note">
+            ${remaining != null
+              ? `<strong>${remaining === 0 && !inProgress ? 'Sin intentos restantes' : `Te quedan ${remaining} ${remaining === 1 ? 'intento' : 'intentos'}`}</strong>`
+              : '<strong>Intentos ilimitados</strong>'}
+            <small>Se mide el tiempo por pregunta y por sección</small>
+          </div>
+          <div class="exam-card-buttons">
+            ${inProgress
+              ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
+              : `<button class="btn primary" data-open-final-exam ${buttonDisabled}>${buttonLabel.replace(/^🔒\s*/,'')}</button>`}
+            <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
+          </div>
         </div>
       </div>
     </article>
@@ -197,34 +197,33 @@ export function examDashboardCard(summary) {
 
 export function lecturaExamStudentCard() {
   return `
-    <article class="card wide exam-card lec-draft-card" style="margin-top:14px">
-      <div class="exam-card-head">
-        <div class="exam-card-identity">
-          <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
-          <div>
-            <span class="card-label">Segundo examen · Español</span>
-            <h2>Lectura y comprensión</h2>
+    <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+      <div style="height:6px;background:#7c6cff"></div>
+      <div style="padding:22px 22px 20px">
+        <div class="exam-ref-head">
+          <div class="exam-ref-identity">
+            <span class="exam-ref-icon" style="background:#7c6cff">L</span>
+            <div>
+              <span class="card-label">Examen</span>
+              <h3 class="exam-ref-title">Lectura y comprensión</h3>
+            </div>
           </div>
-        </div>
-        <div class="exam-card-pills">
-          <span class="pill violet">5 lecturas largas</span>
-          <span class="pill info">30 preguntas</span>
           <span class="pill success">Disponible</span>
         </div>
-      </div>
-      <p class="muted">Lee con calma cinco textos completos (cuento, divulgación, opinión, crónica y texto cultural) y responde 30 preguntas de comprensión. Al final verás tu puntaje y la explicación de cada respuesta.</p>
-      <div class="exam-facts">
-        <div><strong>5</strong><small>lecturas</small></div>
-        <div><strong>30</strong><small>preguntas</small></div>
-        <div><strong>60</strong><small>minutos sugeridos</small></div>
-      </div>
-      <div class="row exam-card-actions">
-        <div class="exam-attempts-note">
-          <strong>Listo para contestar</strong>
-          <small>Practica de comprensión lectora. Puedes hacerlo las veces que necesites.</small>
+        <p class="muted" style="margin-top:14px">Lee con calma cinco textos completos (cuento, divulgación, opinión, crónica y texto cultural) y responde 30 preguntas de comprensión. Al final verás tu puntaje y la explicación de cada respuesta.</p>
+        <div class="exam-ref-stats">
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">lecturas</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">60</div><div class="exam-ref-stat-label">minutos</div></div>
         </div>
-        <div class="exam-card-buttons">
-          <a class="btn primary" href="./lectura-examen.html">Abrir examen de lectura →</a>
+        <div class="exam-ref-footer">
+          <div class="exam-attempts-note">
+            <strong>Listo para contestar</strong>
+            <small>Comprensión lectora · Puedes practicar las veces que necesites</small>
+          </div>
+          <div class="exam-card-buttons">
+            <a class="btn primary" href="./lectura-examen.html">Abrir examen →</a>
+          </div>
         </div>
       </div>
     </article>
