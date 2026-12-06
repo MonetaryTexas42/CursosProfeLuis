@@ -1360,21 +1360,45 @@ async function loadDashboard(profile) {
   renderDashboard();
 }
 
-// Accesos directos desde el reproductor legacy (/curso/): ../#examen y
-// ../#vocacional abren las mismas vistas del panel sin recargar el material.
-function openDeepLink() {
-  const key = String(window.location.hash || '')
+// Rutas del panel: cada sección tiene su propia URL con hash (#/pagos,
+// #/examenes, #/materias…). Al recargar, se restaura la última sección.
+const STAFF_TAB_ROUTES = {
+  dashboard: 'dashboard',
+  grupos: 'grupos',
+  alumnos: 'alumnos',
+  examen: 'examenes',
+  materias: 'materias',
+  asistencia: 'asistencia',
+  pagos: 'pagos',
+  tareas: 'tareas',
+  actividad: 'actividad',
+  tutores: 'tutores',
+  usuarios: 'usuarios',
+  contenido: 'contenido',
+  auditoria: 'auditoria',
+  configuracion: 'configuracion',
+  vocacional: 'vocacional'
+};
+
+const STUDENT_SECTION_ROUTES = ['mis-unidades', 'examenes', 'vocacional'];
+
+function routeKey() {
+  return String(window.location.hash || '')
     .replace(/^#\/?/, '')
     .split('?')[0]
     .toLowerCase();
+}
 
-  if (!['examen', 'final-exam', 'vocacional', 'vocational'].includes(key)) return;
+// Accesos directos desde el reproductor legacy (/curso/): ../#examen y
+// ../#vocacional abren las mismas vistas del panel sin recargar el material.
+function openDeepLink() {
+  const key = routeKey();
+
   if (!state.session || !state.profile || state.view === 'change-password') return;
-
-  window.history.replaceState({}, '', window.location.pathname + window.location.search);
 
   if (key === 'examen' || key === 'final-exam') {
     if (state.profile.role !== 'student') return;
+    window.history.replaceState({}, '', window.location.pathname + window.location.search);
     openFinalExam(appRoot, {
       onClose: () => {
         renderDashboard();
@@ -1384,7 +1408,53 @@ function openDeepLink() {
     return;
   }
 
-  window.location.assign(new URL('vocacional.html', window.location.href).href);
+  if (key === 'vocacional' || key === 'vocational') {
+    if (state.profile.role !== 'teacher' && state.profile.role !== 'admin') {
+      window.history.replaceState({}, '', window.location.pathname + window.location.search);
+      window.location.assign(new URL('vocacional.html', window.location.href).href);
+      return;
+    }
+    // Profesor/admin: la pestaña vocacional vive dentro del panel.
+    state.staffTab = 'vocacional';
+    state.error = '';
+    state.notice = '';
+    renderDashboard();
+    return;
+  }
+
+  // Profesor/admin: restaurar la pestaña desde la ruta.
+  if (state.profile.role === 'teacher' || state.profile.role === 'admin') {
+    const tab = Object.keys(STAFF_TAB_ROUTES).find((item) => STAFF_TAB_ROUTES[item] === key);
+    if (tab) {
+      state.staffTab = tab;
+      state.error = '';
+      state.notice = '';
+      renderDashboard();
+      if (tab === 'examen') {
+        fetchExamAnalytics().then(() => {
+          if (state.staffTab === 'examen') renderDashboard();
+        });
+      }
+    }
+    return;
+  }
+
+  // Alumno: scroll a la sección (las secciones viven en una sola página).
+  if (state.profile.role === 'student') {
+    const section = STUDENT_SECTION_ROUTES.find((item) => item === key);
+    if (section) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(section);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+}
+
+function setRoute(key) {
+  const target = `#/${key}`;
+  if (window.location.hash === target) return;
+  window.history.replaceState({}, '', window.location.pathname + window.location.search + target);
 }
 
 function assertNoError(error) {
@@ -5820,8 +5890,8 @@ function studentDashboardMarkup(data) {
             </div>
           </div>
           <div class="student-hero-actions">
-            <a class="btn primary" href="#mis-unidades">📚 Continuar curso</a>
-            <a class="btn ghost" href="#examenes">🎓 Ver exámenes</a>
+            <a class="btn primary" href="#/mis-unidades">📚 Continuar curso</a>
+            <a class="btn ghost" href="#/examenes">🎓 Ver exámenes</a>
             <a class="btn ghost" href="./curso/">📖 Abrir curso completo</a>
           </div>
         </div>
@@ -9504,6 +9574,7 @@ function renderDashboard() {
       state.staffTab = button.dataset.staffTab;
       state.error = '';
       state.notice = '';
+      setRoute(STAFF_TAB_ROUTES[state.staffTab] || state.staffTab);
       renderDashboard();
       if (state.staffTab === 'examen') {
         fetchExamAnalytics().then(() => {
