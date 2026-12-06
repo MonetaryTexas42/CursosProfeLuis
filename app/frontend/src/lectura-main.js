@@ -1,6 +1,8 @@
-// Previsualización del segundo examen de Español (lectura y comprensión).
-// Vista de revisión docente: muestra lecturas + preguntas interactivas con clave.
+// Examen de lectura y comprensión (Español).
+// Modo oficial (con sesión en BD, guarda respuestas) cuando el alumno inicia sesión;
+// modo práctica local como respaldo.
 
+import { supabase } from './lib/supabase.js';
 import {
   EXAMEN_LECTURAS,
   EXAMEN_LECTURA_META,
@@ -12,8 +14,14 @@ const app = document.querySelector('#app');
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 const state = {
-  answers: new Map(),
-  revealed: new Map()
+  answers: new Map(),      // questionKey -> optionIndex
+  revealed: new Map(),
+  // oficial
+  mode: 'local',           // 'local' | 'official'
+  sessionId: null,
+  questionIds: new Map(),  // questionKey -> server question id (bigint)
+  startedAt: null,
+  official: { loading: true, available: false, enabled: false, inProgress: null, error: '', status: null }
 };
 
 function esc(value) {
@@ -23,6 +31,114 @@ function esc(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;');
+}
+
+async function loadOfficialStatus() {
+  if (!supabase) { state.official.loading = false; return; }
+  try {
+    const { data: authData } = await supabase.auth.getSession();
+    if (!authData?.session) { state.official.loading = false; return; }
+    const [statusRes, resumeRes] = await Promise.all([
+      supabase.rpc('app_effective_reading_exam_status'),
+      supabase.rpc('app_resume_reading_exam')
+    ]);
+    if (statusRes.error) { state.official.loading = false; return; }
+    state.official.status = statusRes.data;
+    state.official.available = true;
+    state.official.enabled = Boolean(statusRes.data?.enabled);
+    state.official.inProgress = resumeRes.error ? null : resumeRes.data;
+  } catch (_e) {
+    state.official.loading = false;
+  } finally {
+    state.official.loading = false;
+  }
+}
+
+function hydrateFromSession(payload) {
+  state.mode = 'official';
+  state.sessionId = payload.sessionId;
+  state.startedAt = payload.startedAt ? new Date(payload.startedAt).getTime() : Date.now();
+  state.answers = new Map();
+  state.questionIds = new Map();
+  for (const sec of payload.sections || []) {
+    for (const q of sec.questions || []) {
+      state.questionIds.set(q.key, q.id);
+      if (q.selectedIndex != null) state.answers.set(q.key, Number(q.selectedIndex));
+    }
+  }
+}
+
+async function startOfficial() {
+  if (!supabase) return;
+  state.official.error = '';
+  try {
+    const { data, error } = await supabase.rpc('app_start_reading_exam');
+    if (error) throw error;
+    hydrateFromSession(data);
+    (async function boot() {
+  render();
+  await loadOfficialStatus();
+  if (state.official.inProgress) {
+    // hay sesión en curso: reanudar automáticamente para no perder avance
+    hydrateFromSession(state.official.inProgress);
+  }
+  render();
+})();
+  } catch (e) {
+    state.official.error = e?.message || 'No se pudo iniciar el examen.';
+    render();
+  }
+}
+
+async function resumeOfficial() {
+  const p = state.official.inProgress;
+  if (!p) return;
+  hydrateFromSession(p);
+  render();
+}
+
+async function finishOfficial() {
+  if (!supabase || !state.sessionId) return;
+  state.official.error = '';
+  render();
+  try {
+    const { data, error } = await supabase.rpc('app_finish_reading_exam', { p_session_id: state.sessionId });
+    if (error) throw error;
+    // marcar correctas/reveladas desde resultado
+    for (const sec of data.sections || []) {
+      for (const q of sec.questions || []) {
+        state.revealed.set(q.key, true);
+        // guardamos correctIndex para el render
+        const local = EXAMEN_LECTURAS.find((x) => x.id === q.key);
+        if (local) local._correctIndex = q.correctIndex;
+        if (local) local._explanation = q.explanation || local.explanation;
+        if (q.selectedIndex != null) state.answers.set(q.key, Number(q.selectedIndex));
+      }
+    }
+    state.official.result = data;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    state.official.error = e?.message || 'No se pudo entregar el examen.';
+    render();
+  }
+}
+
+async function recordOfficialAnswer(questionKey, optionIndex) {
+  if (!supabase || !state.sessionId) return;
+  const qid = state.questionIds.get(questionKey);
+  if (!qid) return;
+  const durationMs = Math.max(0, Date.now() - (state.startedAt || Date.now()));
+  try {
+    await supabase.rpc('app_answer_reading_exam', {
+      p_session_id: state.sessionId,
+      p_question_id: qid,
+      p_selected_index: optionIndex,
+      p_duration_ms: Math.min(durationMs, 2147483647)
+    });
+  } catch (_e) {
+    // no romper la experiencia local
+  }
 }
 
 function headerMarkup() {
@@ -62,6 +178,11 @@ function questionMarkup(question) {
   const revealed = state.revealed.get(question.id) || false;
   const answered = selected != null;
   const number = EXAMEN_LECTURAS.indexOf(question) + 1;
+  const official = state.mode === 'official';
+  const finished = Boolean(state.official.result);
+  const canReveal = !official || finished;
+  const correctIndex = (question._correctIndex != null) ? question._correctIndex : question.correctIndex;
+  const explanation = question._explanation || question.explanation;
 
   return `
     <article class="card wide lec-question" id="q-${esc(question.id)}">
@@ -76,19 +197,21 @@ function questionMarkup(question) {
       <div class="lec-options">
         ${question.options.map((option, index) => {
           const isSelected = selected === index;
-          const correctClass = revealed ? (index === question.correctIndex ? 'correct' : (isSelected && index !== question.correctIndex ? 'incorrect' : '')) : '';
+          const show = revealed && canReveal;
+          const correctClass = show ? (index === correctIndex ? 'correct' : (isSelected && index !== correctIndex ? 'incorrect' : '')) : '';
           return `
             <button type="button"
               class="lec-option ${isSelected ? 'selected' : ''} ${correctClass}"
               data-answer="${question.id}" data-option="${index}"
-              ${revealed ? 'disabled' : ''}>
+              ${(show) ? 'disabled' : ''}>
               <span class="exam-letter">${LETTERS[index]}</span>
               <span>${esc(option)}</span>
-              ${revealed && index === question.correctIndex ? '<span class="lec-check" aria-label="Correcta">✓</span>' : ''}
+              ${show && index === correctIndex ? '<span class="lec-check" aria-label="Correcta">✓</span>' : ''}
             </button>
           `;
         }).join('')}
       </div>
+      ${canReveal ? `
       <div class="lec-answer-foot">
         <button type="button" class="btn ghost lec-reveal" data-reveal="${question.id}" ${revealed || !answered ? 'disabled' : ''}>
           ${revealed ? 'Clave mostrada' : 'Mostrar clave'}
@@ -100,9 +223,10 @@ function questionMarkup(question) {
       ${revealed ? `
         <div class="lec-explanation">
           <span class="card-label">Explicación</span>
-          <p>${esc(question.explanation)}</p>
+          <p><strong>Correcta: ${LETTERS[correctIndex]}</strong> — ${esc(explanation)}</p>
         </div>
       ` : ''}
+      ` : `<p class="muted" style="margin-top:10px"><small>Tu respuesta se guarda automáticamente. Al entregar verás la calificación y la explicación.</small></p>`}
     </article>
   `;
 }
@@ -117,7 +241,7 @@ function render() {
         <section class="student-hero lec-hero">
           <div class="student-hero-row">
             <div class="student-hero-copy">
-              <span class="kicker">Disponible para alumnos · Práctica de comprensión lectora</span>
+              <span class="kicker">${state.mode === 'official' ? 'Examen oficial · Se guarda tu avance' : 'Disponible para alumnos · Práctica de comprensión lectora'}</span>
               <h1>${esc(EXAMEN_LECTURA_META.titulo)}</h1>
               <p class="muted">${esc(EXAMEN_LECTURA_META.descripcion)}</p>
             </div>
@@ -151,6 +275,28 @@ function render() {
           </div>
         </section>
 
+        ${state.official.loading ? '' : `
+          ${state.mode === 'official' ? `
+            <article class="card wide lec-note" style="margin-top:14px">
+              <span class="card-label">Modo oficial</span>
+              <p><strong>Tus respuestas se están guardando.</strong> ${state.official.result ? `Examen entregado. Puntaje: <strong>${Number(state.official.result.score).toFixed(2)}%</strong> (${state.official.result.correctAnswers}/${state.official.result.totalQuestions} aciertos).` : 'Cuando termines, presiona “Entregar examen” para ver tu calificación.'}</p>
+              ${state.official.error ? `<p class="notice" style="margin-top:8px">${esc(state.official.error)}</p>` : ''}
+            </article>
+          ` : (state.official.available && state.official.enabled ? `
+            <article class="card wide lec-note" style="margin-top:14px">
+              <span class="card-label">Examen oficial</span>
+              <p>Este examen ya está aprobado. Si lo inicias con tu cuenta, tus respuestas y tu resultado quedarán registrados para tu profesor.</p>
+              <div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap">
+                ${state.official.inProgress
+                  ? `<button class="btn primary" id="lec-resume-official">Continuar examen →</button>`
+                  : `<button class="btn primary" id="lec-start-official">Iniciar examen oficial →</button>`}
+                <span class="muted"><small>También puedes practicar abajo sin guardar (modo práctica).</small></span>
+              </div>
+              ${state.official.error ? `<p class="notice" style="margin-top:8px">${esc(state.official.error)}</p>` : ''}
+            </article>
+          ` : '')}
+        `}
+
         <div class="section-title">
           <div>
             <span class="card-label">Lecturas</span>
@@ -169,9 +315,19 @@ function render() {
         </div>
         ${EXAMEN_LECTURAS.map(questionMarkup).join('')}
 
+        ${state.mode === 'official' && !state.official.result ? `
+        <article class="card wide lec-note">
+          <span class="card-label">Entregar</span>
+          <p>Cuando hayas respondido todas las preguntas, entrega tu examen para ver tu calificación y la explicación de cada respuesta.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" id="lec-finish-official">Entregar examen</button>
+          </div>
+        </article>
+        ` : ''}
+
         <article class="card wide lec-note">
           <span class="card-label">Nota</span>
-          <p>Este examen ya está disponible para que los alumnos lo practiquen aquí. Si más adelante quieres que cuente como calificación oficial (con intentos, tiempo y registro en el panel), se puede integrar al banco del examen final con la misma política de intentos y modo supervisado.</p>
+          <p>${state.mode === 'official' ? 'Tus respuestas quedaron registradas en tu cuenta. Tu profesor puede ver tu resultado en el panel.' : 'Puedes practicar aquí las veces que quieras. Si inicias sesión como alumno y el examen está activo, también podrás contestarlo en modo oficial para que tu profesor vea tu resultado.'}</p>
         </article>
       </main>
     </div>
@@ -185,14 +341,19 @@ function wireEvents() {
     button.addEventListener('click', () => {
       const id = button.dataset.answer;
       const option = Number(button.dataset.option);
-      if (state.revealed.get(id)) return;
+      const official = state.mode === 'official';
+      const finished = Boolean(state.official.result);
+      if (!official && state.revealed.get(id)) return;
+      if (official && finished) return;
       state.answers.set(id, option);
+      if (official) recordOfficialAnswer(id, option);
       render();
     });
   });
 
   app.querySelectorAll('[data-reveal]').forEach((button) => {
     button.addEventListener('click', () => {
+      if (state.mode === 'official' && !state.official.result) return;
       state.revealed.set(button.dataset.reveal, true);
       render();
     });
@@ -200,6 +361,7 @@ function wireEvents() {
 
   app.querySelectorAll('[data-reset]').forEach((button) => {
     button.addEventListener('click', () => {
+      if (state.mode === 'official') return;
       const id = button.dataset.reset;
       state.answers.delete(id);
       state.revealed.delete(id);
@@ -208,6 +370,16 @@ function wireEvents() {
   });
 
   app.querySelector('#lec-print')?.addEventListener('click', () => window.print());
+  app.querySelector('#lec-start-official')?.addEventListener('click', startOfficial);
+  app.querySelector('#lec-resume-official')?.addEventListener('click', resumeOfficial);
+  app.querySelector('#lec-finish-official')?.addEventListener('click', () => {
+    const answered = EXAMEN_LECTURAS.filter((q) => state.answers.has(q.id)).length;
+    const missing = EXAMEN_LECTURAS.length - answered;
+    const msg = missing > 0
+      ? `Te faltan ${missing} pregunta(s) por responder. ¿Quieres entregar de todas formas?`
+      : '¿Entregar examen? Podrás ver tu calificación y la explicación de cada respuesta.';
+    if (window.confirm(msg)) finishOfficial();
+  });
 }
 
 render();

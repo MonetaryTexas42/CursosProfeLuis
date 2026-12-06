@@ -1486,6 +1486,18 @@ async function fetchAdminDashboard() {
   assertNoError(groupExamConfigRes.error);
   assertNoError(activeYearRes.error);
 
+  let readingExamSessions = [];
+  if (students.length) {
+    const studentIds = students.map((s) => s.id);
+    const readingRes = await supabase
+      .from('reading_exam_sessions')
+      .select('id,student_id,subject_id,status,score,correct_answers,answered_questions,total_questions,duration_ms,started_at,finished_at')
+      .in('student_id', studentIds)
+      .order('started_at', { ascending: false })
+      .limit(300);
+    if (!readingRes.error) readingExamSessions = readingRes.data || [];
+  }
+
   const profiles = profilesRes.data || [];
   const students = studentsRes.data || [];
   const guardians = guardiansRes.data || [];
@@ -1581,15 +1593,30 @@ async function fetchAdminDashboard() {
     ),
     auditLog: auditRes.data || [],
     dataRequests: dataRequestsRes.data || [],
-    examSessions: (examSessionsRes.data || []).map((session) => {
-      const student = studentById.get(session.student_id) || {};
-      return {
-        ...session,
-        student_name: profileNames.get(student.profile_id) || 'Alumno sin nombre',
-        student_code: studentCodes.get(session.student_id) || '—',
-        group_name: groupNames.get(student.group_id) || 'Sin grupo'
-      };
-    }),
+    examSessions: [
+      ...(examSessionsRes.data || []).map((session) => {
+        const student = studentById.get(session.student_id) || {};
+        return {
+          ...session,
+          kind: 'final',
+          exam_label: 'Examen final',
+          student_name: profileNames.get(student.profile_id) || 'Alumno sin nombre',
+          student_code: studentCodes.get(session.student_id) || '—',
+          group_name: groupNames.get(student.group_id) || 'Sin grupo'
+        };
+      }),
+      ...readingExamSessions.map((session) => {
+        const student = studentById.get(session.student_id) || {};
+        return {
+          ...session,
+          kind: 'reading',
+          exam_label: 'Lectura y comprensión',
+          student_name: profileNames.get(student.profile_id) || 'Alumno sin nombre',
+          student_code: studentCodes.get(session.student_id) || '—',
+          group_name: groupNames.get(student.group_id) || 'Sin grupo'
+        };
+      })
+    ].sort((a, b) => new Date(b.started_at || 0) - new Date(a.started_at || 0)),
     studentProfiles: new Map(
       (studentProfilesRes.data || []).map((profile) => [profile.student_id, profile])
     ),
@@ -1739,6 +1766,18 @@ async function fetchTeacherDashboard(teacherId) {
   assertNoError(groupExamConfigRes.error);
   assertNoError(activeYearRes.error);
 
+  // Examen de lectura (tabla paralela; tolerante si la migración no se ha aplicado).
+  let readingExamSessions = [];
+  if (studentIds.length) {
+    const readingRes = await supabase
+      .from('reading_exam_sessions')
+      .select('id,student_id,subject_id,status,score,correct_answers,answered_questions,total_questions,duration_ms,started_at,finished_at')
+      .in('student_id', studentIds)
+      .order('started_at', { ascending: false })
+      .limit(300);
+    if (!readingRes.error) readingExamSessions = readingRes.data || [];
+  }
+
   const names = new Map(profiles.map((profile) => [profile.id, profile.full_name]));
   const studentById = new Map(students.map((student) => [student.id, student]));
   const groupNames = new Map(groups.map((group) => [group.id, group.name]));
@@ -1798,15 +1837,30 @@ async function fetchTeacherDashboard(teacherId) {
     billingStatusByStudent: new Map(
       (billingStatusRes.data || []).map((row) => [row.student_id, row])
     ),
-    examSessions: (examSessionsRes.data || []).map((session) => {
-      const student = studentById.get(session.student_id) || {};
-      return {
-        ...session,
-        student_name: names.get(student.profile_id) || 'Alumno sin nombre',
-        student_code: student.student_code || '—',
-        group_name: groupNames.get(student.group_id) || 'Sin grupo'
-      };
-    }),
+    examSessions: [
+      ...(examSessionsRes.data || []).map((session) => {
+        const student = studentById.get(session.student_id) || {};
+        return {
+          ...session,
+          kind: 'final',
+          exam_label: 'Examen final',
+          student_name: names.get(student.profile_id) || 'Alumno sin nombre',
+          student_code: student.student_code || '—',
+          group_name: groupNames.get(student.group_id) || 'Sin grupo'
+        };
+      }),
+      ...readingExamSessions.map((session) => {
+        const student = studentById.get(session.student_id) || {};
+        return {
+          ...session,
+          kind: 'reading',
+          exam_label: 'Lectura y comprensión',
+          student_name: names.get(student.profile_id) || 'Alumno sin nombre',
+          student_code: student.student_code || '—',
+          group_name: groupNames.get(student.group_id) || 'Sin grupo'
+        };
+      })
+    ].sort((a, b) => new Date(b.started_at || 0) - new Date(a.started_at || 0)),
     studentProfiles: new Map(
       (studentProfilesRes.data || []).map((profile) => [profile.student_id, profile])
     ),
@@ -3911,7 +3965,7 @@ function staffExamTabMarkup(data) {
       <div class="row exam-card-actions">
         <div class="exam-attempts-note">
           <strong>Aprobado y visible para alumnos</strong>
-          <small>Los alumnos ya pueden abrirlo desde su panel. (Esta versión es de práctica en la página; si quieres guardarlo en el banco con intentos/calificación oficial, lo integro al backend cuando me lo indiques.)</small>
+          <small>Los alumnos ya pueden abrirlo desde su panel. La integración a backend (intentos, respuestas y resultados) está lista en código; falta aplicar la migración <code>0053_reading_exam.sql</code> en la BD para que quede registrada oficialmente.</small>
         </div>
         <div class="exam-card-buttons">
           <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
@@ -3938,7 +3992,8 @@ function staffExamTabMarkup(data) {
                 <div class="exam-result-copy">
                   <strong>${escapeHtml(session.student_name || 'Alumno')}</strong>
                   <small>
-                    <span class="student-code">${escapeHtml(session.student_code || '—')}</span>
+                    <span class="pill ${session.kind === 'reading' ? 'violet' : 'info'}" style="padding:2px 8px;font-size:10px">${escapeHtml(session.exam_label || 'Examen')}</span>
+                    · <span class="student-code">${escapeHtml(session.student_code || '—')}</span>
                     · ${escapeHtml(session.group_name || 'Sin grupo')}
                     · ${done ? `${Number(session.correct_answers)}/${Number(session.total_questions)} aciertos` : `${Number(session.answered_questions || 0)} respondidas`}
                     · ⏱ ${fmtDuration(session.duration_ms)}
