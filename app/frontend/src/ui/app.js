@@ -422,7 +422,10 @@ const state = {
   studentInvitation: null,
   passwordRecovery: false,
   examAnalytics: null,
-  examPassingScore: 70
+  examPassingScore: 70,
+  examSubjectOpen: 'espanol',
+  examOpen: 'espanol:final',
+  examRulesOpen: ''
 };
 
 let appRoot = null;
@@ -3822,76 +3825,189 @@ function staffStudentsTabMarkup(data) {
   `;
 }
 
-function examAnalyticsSectionMarkup(data) {
-  const rows = Array.isArray(state.examAnalytics) ? state.examAnalytics : [];
-  const passing = Number(state.examPassingScore) || 70;
-  const loaded = Boolean(state.examAnalytics);
+function staffExamTabMarkup(data) {
+  const sessions = Array.isArray(data.examSessions) ? data.examSessions : [];
+  const groups = Array.isArray(data.groups) ? data.groups : [];
+  const globalExamEnabled = Boolean(
+    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_enabled')?.value
+  );
+  const globalMaxAttempts = Math.max(0, Number(
+    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
+      ?? data.globalMaxAttempts
+  ) || 0);
+  const completed = sessions.filter((session) => session.status === 'completed');
+  const inProgress = sessions.filter((session) => session.status === 'in_progress');
+
+  const effectiveLimit = (groupMax) => {
+    const limits = [globalMaxAttempts, Math.max(0, Number(groupMax) || 0)].filter((value) => value > 0);
+    return limits.length ? Math.min(...limits) : 0;
+  };
+  const attemptsText = (value) => (Number(value) > 0 ? Number(value) : '∞');
+
+  const fmtDate = (value) => value
+    ? new Date(value).toLocaleString('es-MX', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      })
+    : '—';
   const fmtDuration = (value) => {
     const seconds = Math.max(0, Math.round(Number(value || 0) / 1000));
     return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
   };
-  const outcomeOf = (row) => {
-    if (!row?.sessionId) return 'not_started';
-    if (row.status === 'in_progress') return 'in_progress';
-    if (row.score == null) return 'cancelled';
-    return Number(row.score) >= passing ? 'passed' : 'failed';
-  };
-  const count = (outcome) => rows.filter((row) => outcomeOf(row) === outcome).length;
-  const graded = rows.filter((row) => ['passed', 'failed'].includes(outcomeOf(row)) && row.score != null);
-  const average = graded.length
-    ? (graded.reduce((sum, row) => sum + Number(row.score), 0) / graded.length).toFixed(1)
-    : '—';
-  const passRate = graded.length ? Math.round((count('passed') / graded.length) * 100) : null;
 
-  // temas por reforzar: agregado por sección sobre alumnos calificados
-  const topicBuckets = new Map();
-  for (const row of rows) {
-    if (!['passed', 'failed'].includes(outcomeOf(row))) continue;
-    for (const topic of row.topics || []) {
-      const entry = topicBuckets.get(topic.sectionKey) || {
-        sectionKey: topic.sectionKey,
-        sectionTitle: topic.sectionTitle,
-        correct: 0,
-        total: 0,
-        students: 0,
-        need: 0
-      };
-      entry.correct += Number(topic.correct) || 0;
-      entry.total += Number(topic.total) || 0;
-      entry.students += 1;
-      const accuracy = entry.total ? Math.round((entry.correct / entry.total) * 100) : 0;
-      if (accuracy < passing) entry.need += 1;
-      topicBuckets.set(topic.sectionKey, entry);
+  // Catálogo de exámenes por materia (hoy solo Español; aquí se agregan las demás).
+  const examCatalog = [
+    {
+      subjectId: 'espanol',
+      subjectName: 'Español',
+      exams: [
+        {
+          id: 'final',
+          label: 'Examen final',
+          title: 'Español',
+          color: 'var(--subject-espanol)',
+          icon: 'E',
+          enabled: globalExamEnabled,
+          enabledLabel: globalExamEnabled ? 'Disponible' : 'Desactivado',
+          description: 'Preguntas de opción múltiple sobre todo lo visto en el curso.',
+          stats: [
+            { value: '13', label: 'secciones' },
+            { value: '136', label: 'preguntas' },
+            { value: '—', label: 'minutos' }
+          ],
+          preview: true,
+          guide: true
+        },
+        {
+          id: 'lectura',
+          label: 'Examen',
+          title: 'Lectura y comprensión',
+          color: '#7c6cff',
+          icon: 'L',
+          enabled: true,
+          enabledLabel: 'Disponible',
+          description: '5 lecturas completas y 30 preguntas de comprensión.',
+          stats: [
+            { value: '5', label: 'secciones' },
+            { value: '30', label: 'preguntas' },
+            { value: '60', label: 'minutos' }
+          ],
+          link: './lectura-examen.html',
+          cta: 'Contestar examen'
+        }
+      ]
     }
-  }
-  const topics = [...topicBuckets.values()]
-    .map((entry) => ({ ...entry, accuracy: entry.total ? Math.round((entry.correct / entry.total) * 100) : 0 }))
-    .sort((a, b) => a.accuracy - b.accuracy);
+  ];
 
-  const outcomeMeta = {
-    passed: { label: 'Aprobado', tone: 'success', icon: '✓' },
-    failed: { label: 'Reprobado', tone: 'danger', icon: '✗' },
-    in_progress: { label: 'En curso', tone: 'pill-blue', icon: '⏳' },
-    cancelled: { label: 'Cancelado', tone: 'pill-amber', icon: '⚠️' },
-    not_started: { label: 'Sin presentar', tone: '', icon: '—' }
-  };
+  const analytics = Array.isArray(state.examAnalytics) ? state.examAnalytics : [];
+  const analyticsByKind = (kind) => analytics.filter((row) => row.kind === kind);
 
-  return `
-    <section class="exam-analytics" id="exam-analytics">
-      <div class="section-title tight">
-        <div>
-          <span class="card-label">Analítica</span>
-          <h2>Estado y temas por reforzar · Español</h2>
-          <p class="muted">Abre cualquier examen calificado para ver qué temas falló cada alumno y cómo subir su calificación.</p>
+  const examConfigMarkup = (exam) => `
+    <div class="exam-config-grid">
+      <div class="exam-global-box">
+        <div class="exam-policy-head">
+          <span class="exam-policy-icon" aria-hidden="true">🌐</span>
+          <div><strong>Límite global</strong><small>Se aplica a todos los grupos</small></div>
         </div>
+        <div class="exam-policy-control">
+          <label class="field">
+            <span>Intentos permitidos</span>
+            <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}" inputmode="numeric">
+          </label>
+          <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
+        </div>
+        <p class="group-exam-note">Ahora: <strong>${attemptsText(globalMaxAttempts)}</strong> ${globalMaxAttempts === 1 ? 'intento global' : 'intentos globales'}.</p>
+      </div>
+      <div class="exam-groups-box">
+        <div class="exam-policy-head">
+          <span class="exam-policy-icon" aria-hidden="true">👥</span>
+          <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
+        </div>
+        ${groups.length ? `
+          <div class="exam-group-list">
+            ${groups.map((group) => {
+              const studentCount = (group.students || []).length;
+              const effective = effectiveLimit(group.max_attempts);
+              return `
+                <div class="exam-group-row">
+                  <div class="exam-group-info">
+                    <strong>${escapeHtml(group.name)}</strong>
+                    <small>${studentCount} ${studentCount === 1 ? 'alumno' : 'alumnos'} · Efectivo: <strong>${attemptsText(effective)}</strong></small>
+                  </div>
+                  <div class="exam-group-actions">
+                    <label class="field">
+                      <span>Intentos</span>
+                      <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Math.max(0, Number(group.max_attempts) || 0)}" inputmode="numeric">
+                    </label>
+                    <button class="btn ghost" type="button" data-save-group-attempts="${escapeHtml(group.id)}">Guardar</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
+      </div>
+    </div>
+  `;
+
+  const examAnalyticsMarkup = (exam) => {
+    const rows = analyticsByKind(exam.id);
+    const passing = Number(state.examPassingScore) || 70;
+    const outcomeOf = (row) => {
+      if (!row?.sessionId) return 'not_started';
+      if (row.status === 'in_progress') return 'in_progress';
+      if (row.score == null) return 'cancelled';
+      return Number(row.score) >= passing ? 'passed' : 'failed';
+    };
+    const count = (outcome) => rows.filter((row) => outcomeOf(row) === outcome).length;
+    const graded = rows.filter((row) => ['passed', 'failed'].includes(outcomeOf(row)) && row.score != null);
+    const average = graded.length
+      ? (graded.reduce((sum, row) => sum + Number(row.score), 0) / graded.length).toFixed(1)
+      : '—';
+    const passRate = graded.length ? Math.round((count('passed') / graded.length) * 100) : null;
+    const outcomeMeta = {
+      passed: { label: 'Aprobado', tone: 'success', icon: '✓' },
+      failed: { label: 'Reprobado', tone: 'danger', icon: '✗' },
+      in_progress: { label: 'En curso', tone: 'pill-blue', icon: '⏳' },
+      cancelled: { label: 'Cancelado', tone: 'pill-amber', icon: '⚠️' },
+      not_started: { label: 'Sin presentar', tone: '', icon: '—' }
+    };
+
+    // temas por reforzar agregados
+    const topicBuckets = new Map();
+    for (const row of rows) {
+      if (!['passed', 'failed'].includes(outcomeOf(row))) continue;
+      for (const topic of row.topics || []) {
+        const entry = topicBuckets.get(topic.sectionKey) || {
+          sectionKey: topic.sectionKey,
+          sectionTitle: topic.sectionTitle,
+          correct: 0,
+          total: 0,
+          students: 0,
+          need: 0
+        };
+        entry.correct += Number(topic.correct) || 0;
+        entry.total += Number(topic.total) || 0;
+        entry.students += 1;
+        const accuracy = entry.total ? Math.round((entry.correct / entry.total) * 100) : 0;
+        if (accuracy < passing) entry.need += 1;
+        topicBuckets.set(topic.sectionKey, entry);
+      }
+    }
+    const topics = [...topicBuckets.values()]
+      .map((entry) => ({ ...entry, accuracy: entry.total ? Math.round((entry.correct / entry.total) * 100) : 0 }))
+      .sort((a, b) => a.accuracy - b.accuracy);
+
+    return `
+      <div class="exam-detail-head">
         <div class="exam-passing-control" role="group" aria-label="Mínimo aprobatorio">
+          <span class="muted" style="margin-right:6px">Mínimo aprobatorio:</span>
           ${[60, 70, 80].map((threshold) => `
             <button type="button" class="exam-passing-btn ${passing === threshold ? 'active' : ''}" data-exam-passing="${threshold}">${threshold}%</button>
           `).join('')}
         </div>
       </div>
 
-      <div class="dash-stats exam-kpis">
+      <div class="dash-stats exam-kpis" style="margin-top:12px">
         <article class="stat-card stat-green">
           <div class="stat-top"><span class="stat-label">Aprobados</span><span class="stat-icon" aria-hidden="true">✓</span></div>
           <div class="stat-num">${count('passed')}</div>
@@ -3925,9 +4041,9 @@ function examAnalyticsSectionMarkup(data) {
       </div>
 
       ${topics.length ? `
-      <article class="card wide">
+      <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar en Español</h2></div>
+          <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar</h2></div>
           <span class="pill info">Ordenados del dominio más bajo al más alto</span>
         </div>
         <div class="exam-topic-grid">
@@ -3948,14 +4064,14 @@ function examAnalyticsSectionMarkup(data) {
             `;
           }).join('')}
         </div>
-      </article>
-      ` : '<article class="card wide"><p class="empty-state">Aún no hay exámenes calificados con desglose por tema.</p></article>'}
+      </div>
+      ` : '<div class="card wide" style="margin-top:14px"><p class="empty-state">Aún no hay exámenes calificados con desglose por tema.</p></div>'}
 
-      <article class="card wide">
+      <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Detalle por alumno</span><h2>Estado y temas a reforzar</h2></div>
+          <div><span class="card-label">Detalle por alumno</span><h2>Calificaciones, tiempos y reforzamiento</h2></div>
         </div>
-        ${loaded ? (rows.length ? `
+        ${rows.length ? `
           <div class="exam-student-list">
             ${rows.map((row) => {
               const outcome = outcomeOf(row);
@@ -3964,6 +4080,10 @@ function examAnalyticsSectionMarkup(data) {
                 .map((topic) => ({ ...topic, accuracy: topic.total ? Math.round((Number(topic.correct) / Number(topic.total)) * 100) : 0 }))
                 .filter((topic) => topic.accuracy < passing)
                 .sort((a, b) => a.accuracy - b.accuracy);
+              const slowest = [...(row.sectionTimes || [])]
+                .filter((section) => Number(section.durationMs) > 0)
+                .sort((a, b) => Number(b.durationMs) - Number(a.durationMs))
+                .slice(0, 2);
               const scoreText = row.score != null ? `${Number(row.score).toFixed(1)}%` : '';
               return `
                 <details class="exam-student-row">
@@ -3971,347 +4091,169 @@ function examAnalyticsSectionMarkup(data) {
                     <span class="exam-student-status ${meta.tone}" aria-hidden="true">${meta.icon}</span>
                     <span class="exam-student-main">
                       <strong>${escapeHtml(row.studentName || 'Alumno')}</strong>
-                      <small>${escapeHtml(row.studentCode || '—')} · ${escapeHtml(row.groupName || 'Sin grupo')}${row.status === 'completed' && row.score != null ? ` · ${row.correctAnswers}/${row.totalQuestions} aciertos · ${fmtDuration(row.durationMs)}` : row.status === 'in_progress' ? ` · ${row.answeredQuestions ?? 0}/${row.totalQuestions ?? '—'} respondidas` : ''}</small>
+                      <small>${escapeHtml(row.studentCode || '—')} · ${escapeHtml(row.groupName || 'Sin grupo')}${row.status === 'completed' && row.score != null ? ` · ${row.correctAnswers}/${row.totalQuestions} aciertos · ⏱ ${fmtDuration(row.durationMs)}` : row.status === 'in_progress' ? ` · ${row.answeredQuestions ?? 0}/${row.totalQuestions ?? '—'} respondidas` : ''}</small>
                     </span>
                     <span class="pill ${meta.tone}">${meta.label}${scoreText ? ` · ${scoreText}` : ''}</span>
                   </summary>
-                  ${topicsToReinforce.length ? `
-                    <div class="exam-student-topics">
-                      <span class="card-label">Reforzar</span>
-                      <div class="exam-topic-chips">
-                        ${topicsToReinforce.map((topic) => `
-                          <span class="exam-topic-chip ${topic.accuracy < 70 ? 'danger' : 'warning'}">
-                            ${escapeHtml(topic.sectionTitle)} (${topic.accuracy}%)
-                          </span>
-                        `).join('')}
+                  <div class="exam-student-detail">
+                    ${topicsToReinforce.length ? `
+                      <div class="exam-student-topics">
+                        <span class="card-label">Temas a reforzar</span>
+                        <div class="exam-topic-chips">
+                          ${topicsToReinforce.map((topic) => `
+                            <span class="exam-topic-chip ${topic.accuracy < 70 ? 'danger' : 'warning'}">
+                              ${escapeHtml(topic.sectionTitle)} (${topic.accuracy}%)
+                            </span>
+                          `).join('')}
+                        </div>
                       </div>
-                    </div>
-                  ` : '<div class="exam-student-topics"><span class="card-label">Sin temas por reforzar</span></div>'}
+                    ` : '<div class="exam-student-topics"><span class="card-label">Sin temas por reforzar</span></div>'}
+                    ${slowest.length ? `
+                      <div class="exam-student-topics">
+                        <span class="card-label">⏱ Dónde se tardó más</span>
+                        <div class="exam-topic-chips">
+                          ${slowest.map((section) => `
+                            <span class="exam-topic-chip info">
+                              ${escapeHtml(section.sectionTitle)} (${fmtDuration(section.durationMs)})
+                            </span>
+                          `).join('')}
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
                 </details>
               `;
             }).join('')}
           </div>
-        ` : '<p class="empty-state">No hay alumnos en tus grupos todavía.</p>')
-          : '<p class="empty-state">Cargando analítica…</p>'}
+        ` : '<p class="empty-state">No hay alumnos en tus grupos todavía.</p>'}
+      </div>
+    `;
+  };
+
+  const perStudentRulesMarkup = (exam) => {
+    const rows = analyticsByKind(exam.id);
+    return `
+      <div class="exam-per-student-list">
+        ${groups.flatMap((group) => (group.students || []).map((student) => ({
+          student,
+          groupName: group.name,
+          groupAttempts: Math.max(0, Number(group.max_attempts) || 0)
+        }))).map(({ student, groupName, groupAttempts }) => {
+          const row = rows.find((item) => item.studentId === student.id);
+          const completed = sessions.filter((session) => session.student_id === student.id && session.status === 'completed').length;
+          const effective = effectiveLimit(groupAttempts);
+          const canAnswer = effective === 0 || completed < effective;
+          return `
+            <div class="exam-per-student-row">
+              <div class="exam-per-student-main">
+                <strong>${escapeHtml(student.full_name || 'Alumno')}</strong>
+                <small>${escapeHtml(student.student_code || '—')} · ${escapeHtml(groupName)}</small>
+              </div>
+              <span class="pill ${canAnswer ? 'success' : ''}">${canAnswer ? 'Puede contestar' : 'Intentos agotados'}</span>
+              <div class="exam-per-student-fields">
+                <label class="field"><span>Intentos usados</span><input type="number" disabled value="${completed}"></label>
+                <label class="field"><span>Límite (grupo)</span><input type="number" disabled value="${attemptsText(effective)}"></label>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  };
+
+  const subjectAccordionMarkup = examCatalog.map((subject, subjectIndex) => {
+    const open = state.examSubjectOpen === subject.subjectId;
+    return `
+      <article class="card wide exam-subject">
+        <button class="exam-subject-head" type="button" data-exam-subject-toggle="${escapeHtml(subject.subjectId)}" aria-expanded="${open ? 'true' : 'false'}">
+          <span class="exam-subject-avatar" style="background:${escapeHtml(subject.exams[0]?.color || 'var(--brand)')}">${escapeHtml(String(subject.subjectName).trim().slice(0, 1).toUpperCase())}</span>
+          <span class="exam-subject-copy">
+            <span class="card-label">Materia ${subjectIndex + 1}</span>
+            <h3>${escapeHtml(subject.subjectName)}</h3>
+            <small>${subject.exams.length} ${subject.exams.length === 1 ? 'examen' : 'exámenes'} · ${subject.exams.filter((e) => e.enabled).length} activo(s)</small>
+          </span>
+          <span class="exam-subject-chev ${open ? 'open' : ''}" aria-hidden="true">▾</span>
+        </button>
+        ${open ? `
+        <div class="exam-subject-body">
+          ${subject.exams.map((exam) => {
+            const examOpen = state.examOpen === `${subject.subjectId}:${exam.id}`;
+            const rows = analyticsByKind(exam.id);
+            const doneCount = rows.filter((row) => row.status === 'completed').length;
+            const rulesOpen = state.examRulesOpen === `${subject.subjectId}:${exam.id}`;
+            return `
+              <div class="exam-unit-card">
+                <button class="exam-unit-head" type="button" data-exam-toggle="${escapeHtml(subject.subjectId)}:${escapeHtml(exam.id)}" aria-expanded="${examOpen ? 'true' : 'false'}">
+                  <span class="exam-ref-icon" style="background:${escapeHtml(exam.color)}">${escapeHtml(exam.icon)}</span>
+                  <span class="exam-unit-copy">
+                    <span class="card-label">${escapeHtml(exam.label)}</span>
+                    <h3>${escapeHtml(exam.title)}</h3>
+                    <small>${escapeHtml(exam.stats.map((stat) => `${stat.value} ${stat.label}`).join(' · '))}</small>
+                  </span>
+                  <span class="exam-unit-side">
+                    <span class="pill ${exam.enabled ? 'success' : ''}">${escapeHtml(exam.enabledLabel)}</span>
+                    ${doneCount ? `<span class="pill info">${doneCount} ${doneCount === 1 ? 'resultado' : 'resultados'}</span>` : ''}
+                  </span>
+                  <span class="exam-subject-chev ${examOpen ? 'open' : ''}" aria-hidden="true">▾</span>
+                </button>
+                ${examOpen ? `
+                <div class="exam-unit-body">
+                  <div class="exam-unit-actions">
+                    ${exam.preview ? '<button class="btn ghost" type="button" data-preview-final-exam>Vista previa del banco</button>' : ''}
+                    ${exam.link ? `<a class="btn ghost" href="${escapeHtml(exam.link)}" target="_blank" rel="noopener">Abrir examen →</a>` : ''}
+                    ${exam.guide ? `<a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía de estudio</a>` : ''}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <div class="exam-unit-section-head">
+                      <span class="card-label">Configuración</span>
+                      <h4>Intentos de este examen</h4>
+                    </div>
+                    ${examConfigMarkup(exam)}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <button class="exam-unit-section-head toggle" type="button" data-exam-rules-toggle="${escapeHtml(subject.subjectId)}:${escapeHtml(exam.id)}" aria-expanded="${rulesOpen ? 'true' : 'false'}">
+                      <span>
+                        <span class="card-label">Reglas por alumno</span>
+                        <h4>${rulesOpen ? 'Excepciones individuales' : 'Aplicar excepciones individuales'}</h4>
+                      </span>
+                      <span class="exam-rules-switch ${rulesOpen ? 'on' : ''}" aria-hidden="true"><span></span></span>
+                    </button>
+                    ${rulesOpen ? `<div style="margin-top:12px">${perStudentRulesMarkup(exam)}</div>` : '<p class="muted" style="margin-top:8px"><small>Desactivado: todos los alumnos heredan las reglas del grupo. Actívalo para ajustar alumnos en lo individual.</small></p>'}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <div class="exam-unit-section-head">
+                      <span class="card-label">Resultados</span>
+                      <h4>Calificaciones y reforzamiento de este examen</h4>
+                    </div>
+                    ${examAnalyticsMarkup(exam)}
+                  </div>
+                </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ` : ''}
       </article>
-    </section>
-  `;
-}
-
-function staffExamTabMarkup(data) {
-  const sessions = Array.isArray(data.examSessions) ? data.examSessions : [];
-  const groups = Array.isArray(data.groups) ? data.groups : [];
-  const globalExamEnabled = Boolean(
-    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_enabled')?.value
-  );
-  const globalMaxAttempts = Math.max(0, Number(
-    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_max_attempts')?.value
-      ?? data.globalMaxAttempts
-  ) || 0);
-  const completed = sessions.filter((session) => session.status === 'completed');
-  const inProgress = sessions.filter((session) => session.status === 'in_progress');
-  const scored = completed.filter((session) => Number.isFinite(Number(session.score)));
-  const average = scored.length
-    ? (scored.reduce((sum, session) => sum + Number(session.score), 0) / scored.length).toFixed(2)
-    : '—';
-
-  const effectiveLimit = (groupMax) => {
-    const limits = [globalMaxAttempts, Math.max(0, Number(groupMax) || 0)].filter((value) => value > 0);
-    return limits.length ? Math.min(...limits) : 0;
-  };
-  const attemptsText = (value) => (Number(value) > 0 ? Number(value) : '∞');
-
-  const fmtDate = (value) => value
-    ? new Date(value).toLocaleString('es-MX', {
-        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-      })
-    : '—';
-  const fmtDuration = (value) => {
-    const seconds = Math.max(0, Math.round(Number(value || 0) / 1000));
-    return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
-  };
+    `;
+  }).join('');
 
   return `
     ${staffGreetingMarkup()}
 
     <div class="section-title">
       <div>
-        <span class="card-label">Evaluación</span>
-        <h2>Exámenes finales por materia</h2>
-        <p class="muted" style="margin-top:4px">Cada materia tiene sus propios intentos, tiempo y reglas de permanencia. Así lo ven tus alumnos.</p>
+        <span class="card-label">Evaluación por materias</span>
+        <h2>Exámenes finales</h2>
+        <p class="muted" style="margin-top:4px">Despliega una materia para ver sus exámenes, configurar intentos y revisar calificaciones, reforzamiento y tiempos por alumno.</p>
       </div>
-      <div class="section-title-actions">
-        <span class="pill violet">🛡 Modo examen supervisado</span>
-        <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
-        <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
-      </div>
+      <span class="pill violet">🛡 Modo examen supervisado</span>
     </div>
 
-    <div class="exam-cards-grid" style="margin-top:0">
-      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
-        <div style="height:6px;background:var(--subject-espanol)"></div>
-        <div style="padding:22px 22px 20px">
-          <div class="exam-ref-head">
-            <div class="exam-ref-identity">
-              <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
-              <div>
-                <span class="card-label">Examen final</span>
-                <h3 class="exam-ref-title">Español</h3>
-              </div>
-            </div>
-            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Desactivado'}</span>
-          </div>
-          <p class="muted" style="margin-top:16px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'} permitidos.` : 'Sin límite de intentos.'} Los resultados y tiempos de cada alumno aparecen abajo.</p>
-          <div class="exam-ref-stats">
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
-          </div>
-          <div class="exam-ref-footer">
-            <div class="exam-attempts-note">
-              <strong>${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'} · ${inProgress.length} en curso</strong>
-              <small>Pantalla completa · Aviso si el alumno sale de la pantalla</small>
-            </div>
-            <div class="exam-card-buttons">
-              <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
-              <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
-        <div style="height:6px;background:#7c6cff"></div>
-        <div style="padding:22px 22px 20px">
-          <div class="exam-ref-head">
-            <div class="exam-ref-identity">
-              <span class="exam-ref-icon" style="background:#7c6cff">L</span>
-              <div>
-                <span class="card-label">Examen final</span>
-                <h3 class="exam-ref-title">Lectura y comprensión</h3>
-              </div>
-            </div>
-            <span class="pill success">Disponible</span>
-          </div>
-          <p class="muted" style="margin-top:16px">5 lecturas completas y 30 preguntas de comprensión. Las respuestas y el resultado de cada alumno quedan registrados y aparecen abajo en resultados.</p>
-          <div class="exam-ref-stats">
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">secciones</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">60</div><div class="exam-ref-stat-label">minutos</div></div>
-          </div>
-          <div class="exam-ref-footer">
-            <div class="exam-attempts-note">
-              <strong>Aprobado · Visible para alumnos</strong>
-              <small>Registro por sesión con puntaje en el panel</small>
-            </div>
-            <div class="exam-card-buttons">
-              <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    ${examAnalyticsSectionMarkup(data)}
-
-    <div class="dash-stats exam-stats">
-      <article class="stat-card stat-blue">
-        <div class="stat-top"><span class="stat-label">Sesiones</span><span class="stat-icon" aria-hidden="true">📋</span></div>
-        <div class="stat-num">${sessions.length}</div>
-        <p class="stat-note">Incluye sesiones terminadas y en curso.</p>
-      </article>      <article class="stat-card stat-green">
-        <div class="stat-top"><span class="stat-label">Terminadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
-        <div class="stat-num">${completed.length}</div>
-        <p class="stat-note">Con puntaje calculado en el servidor.</p>
-      </article>
-      <article class="stat-card stat-violet">
-        <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
-        <div class="stat-num">${average}${average === '—' ? '' : ' %'}</div>
-        <p class="stat-note">Solo alumnos que terminaron el examen.</p>
-      </article>
-      <article class="stat-card stat-amber">
-        <div class="stat-top"><span class="stat-label">En curso</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
-        <div class="stat-num">${inProgress.length}</div>
-        <p class="stat-note">${sessions[0] ? `Última sesión: ${escapeHtml(fmtDate(sessions[0].started_at))}` : 'Todavía sin actividad.'}</p>
-      </article>
-    </div>
-
-    <article class="card wide exam-policy-card">
-      <div class="card-heading card-heading-center">
-        <div>
-          <span class="card-label">Configuración</span>
-          <h2>Intentos permitidos</h2>
-        </div>
-        <span class="pill info">Se aplica el menor entre global y grupo</span>
-      </div>
-      <p class="dash-hint">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor.</p>
-      <div class="exam-config-grid">
-        <div class="exam-global-box">
-          <div class="exam-policy-head">
-            <span class="exam-policy-icon" aria-hidden="true">🌐</span>
-            <div><strong>Límite global</strong><small>Todos los grupos</small></div>
-          </div>
-          <div class="exam-policy-control">
-            <label class="field">
-              <span>Intentos permitidos</span>
-              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${globalMaxAttempts}" inputmode="numeric">
-            </label>
-            <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
-          </div>
-          <p class="group-exam-note">Ahora: <strong>${attemptsText(globalMaxAttempts)}</strong> ${globalMaxAttempts === 1 ? 'intento global' : 'intentos globales'}.</p>
-          <ul class="exam-policy-help">
-            <li><span aria-hidden="true">♾️</span> Usa <strong>0</strong> para no limitar.</li>
-            <li><span aria-hidden="true">⚖️</span> Se aplica el menor entre el tope global y el del grupo.</li>
-            <li><span aria-hidden="true">⏳</span> Las sesiones en curso no consumen intentos.</li>
-          </ul>
-        </div>
-
-        <div class="exam-groups-box">
-          <div class="exam-policy-head">
-            <span class="exam-policy-icon" aria-hidden="true">👥</span>
-            <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
-          </div>
-          ${groups.length ? `
-            <div class="exam-group-list">
-              ${groups.map((group) => {
-                const studentCount = (group.students || []).length;
-                const effective = effectiveLimit(group.max_attempts);
-                return `
-                  <div class="exam-group-row">
-                    <div class="exam-group-info">
-                      <strong>${escapeHtml(group.name)}</strong>
-                      <small>${studentCount} ${studentCount === 1 ? 'alumno' : 'alumnos'} · Efectivo: <strong>${attemptsText(effective)}</strong></small>
-                    </div>
-                    <div class="exam-group-actions">
-                      <label class="field">
-                        <span>Intentos</span>
-                        <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Math.max(0, Number(group.max_attempts) || 0)}" inputmode="numeric">
-                      </label>
-                      <button class="btn ghost" type="button" data-save-group-attempts="${escapeHtml(group.id)}">Guardar</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          ` : '<p class="empty-state">Todavía no hay grupos que configurar.</p>'}
-        </div>
-      </div>
-    </article>
-
-    <article class="card wide lec-draft-card">
-      <div class="exam-card-head">
-        <div class="exam-card-identity">
-          <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
-          <div>
-            <span class="card-label">Aprobado · Segundo examen de Español</span>
-            <h2>Lectura y comprensión</h2>
-          </div>
-        </div>
-        <div class="exam-card-pills">
-          <span class="pill violet">5 lecturas largas</span>
-          <span class="pill info">30 preguntas</span>
-          <span class="pill success">Disponible para alumnos</span>
-        </div>
-      </div>
-      <p class="muted">Un cuento, un texto de divulgación, un artículo de opinión, una crónica y un texto cultural, con 6 preguntas por lectura. Cada reactivo incluye su clave y explicación para revisión docente.</p>
-      <div class="exam-facts">
-        <div><strong>5</strong><small>lecturas completas</small></div>
-        <div><strong>30</strong><small>preguntas con clave</small></div>
-        <div><strong>60</strong><small>minutos sugeridos</small></div>
-      </div>
-      <div class="row exam-card-actions">
-        <div class="exam-attempts-note">
-          <strong>Aprobado y visible para alumnos</strong>
-          <small>Registro por sesión con puntaje en el panel. Cualquier cambio de intentos aquí sustituye únicamente ese valor para el alumno seleccionado.</small>
-        </div>
-        <div class="exam-card-buttons">
-          <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card wide exam-per-student-card">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Excepciones individuales</span>
-          <h2>Reglas por alumno</h2>
-          <p class="muted">Cualquier cambio aquí sustituye únicamente ese valor para el alumno seleccionado.</p>
-        </div>
-        <span class="pill violet">👤 Acceso individual</span>
-      </div>
-      ${groups.length ? `
-        <div class="exam-per-student-list">
-          ${groups.flatMap((group) => (group.students || []).map((student) => ({
-            student,
-            groupName: group.name,
-            groupAttempts: Math.max(0, Number(group.max_attempts) || 0)
-          }))).map(({ student, groupName, groupAttempts }) => {
-            const studentSessions = sessions.filter((session) => session.student_id === student.id);
-            const completed = studentSessions.filter((session) => session.status === 'completed').length;
-            const effective = effectiveLimit(groupAttempts);
-            const canAnswer = effective === 0 || completed < effective;
-            return `
-              <div class="exam-per-student-row">
-                <div class="exam-per-student-main">
-                  <strong>${escapeHtml(student.full_name || 'Alumno')}</strong>
-                  <small>${escapeHtml(student.student_code || '—')} · ${escapeHtml(groupName)}</small>
-                </div>
-                <span class="pill ${canAnswer ? 'success' : ''}">${canAnswer ? 'Puede contestar' : 'Intentos agotados'}</span>
-                <div class="exam-per-student-fields">
-                  <label class="field"><span>Intentos usados</span><input type="number" disabled value="${completed}"></label>
-                  <label class="field"><span>Límite (grupo)</span><input type="number" disabled value="${attemptsText(effective)}"></label>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : '<p class="empty-state">Todavía no hay alumnos en tus grupos.</p>'}
-    </article>
-
-    <article class="card wide exam-results-card">
-      <div class="card-heading card-heading-center">
-        <div>
-          <span class="card-label">Detalle</span>
-          <h2>Resultados por alumno</h2>
-        </div>
-        <span class="pill ${sessions.length ? '' : 'pill-amber'}">${sessions.length} ${sessions.length === 1 ? 'sesión' : 'sesiones'}</span>
-      </div>
-      ${sessions.length ? `
-        <div class="exam-result-list">
-          ${sessions.map((session) => {
-            const done = session.status === 'completed';
-            const score = Number(session.score);
-            return `
-              <div class="exam-result-row">
-                <span class="exam-result-icon ${done ? 'done' : 'pending'}" aria-hidden="true">${done ? '🎓' : '⏳'}</span>
-                <div class="exam-result-copy">
-                  <strong>${escapeHtml(session.student_name || 'Alumno')}</strong>
-                  <small>
-                    <span class="pill ${session.kind === 'reading' ? 'violet' : 'info'}" style="padding:2px 8px;font-size:10px">${escapeHtml(session.exam_label || 'Examen')}</span>
-                    · <span class="student-code">${escapeHtml(session.student_code || '—')}</span>
-                    · ${escapeHtml(session.group_name || 'Sin grupo')}
-                    · ${done ? `${Number(session.correct_answers)}/${Number(session.total_questions)} aciertos` : `${Number(session.answered_questions || 0)} respondidas`}
-                    · ⏱ ${fmtDuration(session.duration_ms)}
-                    · ${escapeHtml(fmtDate(session.started_at))}
-                  </small>
-                </div>
-                <span class="pill ${done ? 'success' : 'pill-amber'}">${done && Number.isFinite(score) ? `${score.toFixed(2)} %` : 'En curso'}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : '<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>'}
-    </article>
-
-    <article class="card wide exam-vocational">
-      <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
-      <div>
-        <span class="card-label">Orientación vocacional</span>
-        <h2>Test oficial y taller ampliado</h2>
-        <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
-        <a class="btn ghost" href="./vocacional.html">Abrir taller vocacional →</a>
-      </div>
-    </article>
+    ${subjectAccordionMarkup}
   `;
 }
 
@@ -9476,6 +9418,29 @@ function renderDashboard() {
       const value = Number(button.dataset.examPassing);
       if (!Number.isFinite(value)) return;
       state.examPassingScore = value;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-subject-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.examSubjectOpen = state.examSubjectOpen === button.dataset.examSubjectToggle ? '' : button.dataset.examSubjectToggle;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.examToggle;
+      state.examOpen = state.examOpen === key ? '' : key;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-rules-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.examRulesToggle;
+      state.examRulesOpen = state.examRulesOpen === key ? '' : key;
       renderDashboard();
     });
   });

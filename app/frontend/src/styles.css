@@ -9284,3 +9284,36 @@ body.unit-assign-open {
 .exam-per-student-fields { display: flex; gap: 10px; flex-wrap: wrap; }
 .exam-per-student-fields .field { min-width: 110px; }
 .exam-per-student-fields input:disabled { opacity: .75; }
+
+/* ===== Acordeón de exámenes por materia (panel profesor) ===== */
+.exam-subject { padding: 0; overflow: hidden; }
+.exam-subject-head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; background: transparent; border: 0; cursor: pointer; text-align: left; }
+.exam-subject-head:hover { background: var(--surface2); }
+.exam-subject-avatar { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-family: "Sora", sans-serif; font-size: 19px; font-weight: 700; flex: none; }
+.exam-subject-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.exam-subject-copy h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 1.15rem; }
+.exam-subject-copy small { color: var(--muted); font-size: 11.5px; }
+.exam-subject-chev { color: var(--muted); transition: transform .18s ease; font-size: 13px; }
+.exam-subject-chev.open { transform: rotate(180deg); }
+.exam-subject-body { border-top: 1px solid var(--line); padding: 16px 18px 18px; display: grid; gap: 12px; }
+
+.exam-unit-card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.exam-unit-head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; background: transparent; border: 0; cursor: pointer; text-align: left; }
+.exam-unit-head:hover { background: var(--surface2); }
+.exam-unit-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.exam-unit-copy h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 1.05rem; }
+.exam-unit-copy small { color: var(--muted); font-size: 11.5px; }
+.exam-unit-side { display: flex; align-items: center; gap: 8px; flex: none; flex-wrap: wrap; }
+.exam-unit-body { border-top: 1px solid var(--line); padding: 16px; display: grid; gap: 16px; }
+.exam-unit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.exam-unit-section { border: 1px dashed var(--line); border-radius: 14px; padding: 14px; background: var(--surface2); }
+.exam-unit-section-head { display: block; }
+.exam-unit-section-head.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: transparent; border: 0; cursor: pointer; padding: 0; text-align: left; }
+.exam-unit-section-head h4 { margin: 2px 0 0; font-family: "Sora", sans-serif; font-size: .98rem; }
+.exam-rules-switch { width: 44px; height: 24px; border-radius: 999px; background: var(--surface3, #ddd); position: relative; flex: none; transition: background .18s ease; }
+.exam-rules-switch span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .18s ease; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.exam-rules-switch.on { background: var(--brand); }
+.exam-rules-switch.on span { left: 23px; }
+
+.exam-student-detail { padding: 0 2px 4px 46px; display: grid; gap: 10px; }
+.exam-topic-chip.info { background: var(--info-soft); color: var(--info); border-color: rgba(59,130,246,.3); }
