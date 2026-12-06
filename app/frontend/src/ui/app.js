@@ -4024,17 +4024,17 @@ function staffExamTabMarkup(data) {
             <div class="exam-ref-identity">
               <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
               <div>
-                <span class="card-label">Examen</span>
+                <span class="card-label">Examen final</span>
                 <h3 class="exam-ref-title">Español</h3>
               </div>
             </div>
-            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Aún no activado'}</span>
+            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Desactivado'}</span>
           </div>
-          <p class="muted" style="margin-top:14px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
+          <p class="muted" style="margin-top:16px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
           <div class="exam-ref-stats">
             <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
             <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">${attemptsText(globalMaxAttempts)}</div><div class="exam-ref-stat-label">${globalMaxAttempts === 1 ? 'intento' : 'intentos'}</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
           </div>
           <p class="exam-tip" style="margin-top:12px"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
           <div class="exam-ref-footer">
@@ -5706,10 +5706,10 @@ function studentDashboardMarkup(data) {
       <div class="section-title">
         <div>
           <span class="card-label">Evaluación</span>
-          <h2>Exámenes</h2>
-          <p class="muted" style="margin-top:4px">Cada examen tiene sus propias instrucciones y reglas.</p>
+          <h2>Exámenes finales por materia</h2>
+          <p class="muted" style="margin-top:4px">Cada materia tiene sus propios intentos, tiempo y reglas de permanencia.</p>
         </div>
-        <span class="pill violet">Modo supervisado</span>
+        <span class="pill violet">🛡 Modo examen supervisado</span>
       </div>
       <div class="exam-cards-grid">
         ${examDashboardCard(data.exam)}

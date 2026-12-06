@@ -139,14 +139,14 @@ export function examDashboardCard(summary) {
   ].filter(Boolean);
 
   const buttonLabel = !enabled
-    ? '🔒 No disponible'
+    ? 'No disponible'
     : exhausted
-      ? '🔒 Intentos agotados'
+      ? 'Intentos agotados'
       : inProgress
-        ? 'Continuar examen →'
+        ? 'Continuar examen'
         : attemptsUsed
-          ? 'Nuevo intento →'
-          : 'Contestar examen →';
+          ? 'Nuevo intento'
+          : 'Contestar examen';
   const buttonDisabled = !enabled || (exhausted && !inProgress) ? 'disabled' : '';
 
   return `
@@ -157,19 +157,19 @@ export function examDashboardCard(summary) {
           <div class="exam-ref-identity">
             <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
             <div>
-              <span class="card-label">Examen</span>
+              <span class="card-label">Examen final</span>
               <h3 class="exam-ref-title">Español</h3>
             </div>
           </div>
-          <span class="pill ${enabled ? 'success' : ''}">${enabled ? 'Disponible' : 'Aún no activado'}</span>
+          <span class="pill ${enabled ? 'success' : ''}">${enabled ? 'Disponible' : 'Desactivado'}</span>
         </div>
-        <p class="muted" style="margin-top:14px">${enabled
+        <p class="muted" style="margin-top:16px">${enabled
           ? '13 secciones con temas vistos en desorden. Tus respuestas, aciertos y tiempos quedan registrados en el servidor.'
           : 'El examen se abrirá cuando se active oficialmente. Mientras tanto, ya puedes estudiar con la guía.'}</p>
         <div class="exam-ref-stats">
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">${sections}</div><div class="exam-ref-stat-label">secciones</div></div>
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">${questions}</div><div class="exam-ref-stat-label">preguntas</div></div>
-          <div class="exam-ref-stat"><div class="exam-ref-stat-value">${maxAttempts > 0 ? maxAttempts : '∞'}</div><div class="exam-ref-stat-label">${maxAttempts > 0 ? (maxAttempts === 1 ? 'intento' : 'intentos') : 'intentos'}</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
         </div>
         ${banners.map((banner) => `
           <div class="exam-result-banner tone-${banner.tone}" style="margin-top:12px">
@@ -178,15 +178,15 @@ export function examDashboardCard(summary) {
         `).join('')}
         <div class="exam-ref-footer">
           <div class="exam-attempts-note">
-            ${remaining != null
-              ? `<strong>${remaining === 0 && !inProgress ? 'Sin intentos restantes' : `Te quedan ${remaining} ${remaining === 1 ? 'intento' : 'intentos'}`}</strong>`
+            ${maxAttempts > 0
+              ? `<strong>${attemptsUsed} de ${maxAttempts} ${maxAttempts === 1 ? 'intento usado' : 'intentos usados'}</strong>`
               : '<strong>Intentos ilimitados</strong>'}
-            <small>Se mide el tiempo por pregunta y por sección</small>
+            <small>Pantalla completa al contestar · Aviso si sales de la pantalla</small>
           </div>
           <div class="exam-card-buttons">
             ${inProgress
               ? '<button class="btn primary" data-resume-final-exam>Continuar examen →</button>'
-              : `<button class="btn primary" data-open-final-exam ${buttonDisabled}>${buttonLabel.replace(/^🔒\s*/,'')}</button>`}
+              : `<button class="btn primary" data-open-final-exam ${buttonDisabled}>🔒 ${buttonLabel}</button>`}
             <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
           </div>
         </div>
@@ -204,25 +204,25 @@ export function lecturaExamStudentCard() {
           <div class="exam-ref-identity">
             <span class="exam-ref-icon" style="background:#7c6cff">L</span>
             <div>
-              <span class="card-label">Examen</span>
+              <span class="card-label">Examen final</span>
               <h3 class="exam-ref-title">Lectura y comprensión</h3>
             </div>
           </div>
           <span class="pill success">Disponible</span>
         </div>
-        <p class="muted" style="margin-top:14px">Lee con calma cinco textos completos (cuento, divulgación, opinión, crónica y texto cultural) y responde 30 preguntas de comprensión. Al final verás tu puntaje y la explicación de cada respuesta.</p>
+        <p class="muted" style="margin-top:16px">Lee con calma cinco textos completos (cuento, divulgación, opinión, crónica y texto cultural) y responde 30 preguntas de comprensión. Al final verás tu puntaje y la explicación de cada respuesta.</p>
         <div class="exam-ref-stats">
-          <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">lecturas</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">secciones</div></div>
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">60</div><div class="exam-ref-stat-label">minutos</div></div>
         </div>
         <div class="exam-ref-footer">
           <div class="exam-attempts-note">
-            <strong>Listo para contestar</strong>
-            <small>Comprensión lectora · Puedes practicar las veces que necesites</small>
+            <strong>Intentos ilimitados</strong>
+            <small>Práctica de comprensión lectora · Se guarda tu resultado</small>
           </div>
           <div class="exam-card-buttons">
-            <a class="btn primary" href="./lectura-examen.html">Abrir examen →</a>
+            <a class="btn primary" href="./lectura-examen.html">Contestar examen</a>
           </div>
         </div>
       </div>
