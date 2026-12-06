@@ -3848,12 +3848,79 @@ function staffExamTabMarkup(data) {
     <div class="section-title">
       <div>
         <span class="card-label">Evaluación</span>
-        <h2>Exámenes</h2>
+        <h2>Exámenes finales por materia</h2>
+        <p class="muted" style="margin-top:4px">Cada materia tiene sus propios intentos, tiempo y reglas de permanencia. Así lo ven tus alumnos.</p>
       </div>
       <div class="section-title-actions">
+        <span class="pill violet">🛡 Modo examen supervisado</span>
         <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
         <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
       </div>
+    </div>
+
+    <div class="exam-cards-grid" style="margin-top:0">
+      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+        <div style="height:6px;background:var(--subject-espanol)"></div>
+        <div style="padding:22px 22px 20px">
+          <div class="exam-ref-head">
+            <div class="exam-ref-identity">
+              <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
+              <div>
+                <span class="card-label">Examen final</span>
+                <h3 class="exam-ref-title">Español</h3>
+              </div>
+            </div>
+            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Desactivado'}</span>
+          </div>
+          <p class="muted" style="margin-top:16px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'} permitidos.` : 'Sin límite de intentos.'} Los resultados y tiempos de cada alumno aparecen abajo.</p>
+          <div class="exam-ref-stats">
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
+          </div>
+          <div class="exam-ref-footer">
+            <div class="exam-attempts-note">
+              <strong>${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'} · ${inProgress.length} en curso</strong>
+              <small>Pantalla completa · Aviso si el alumno sale de la pantalla</small>
+            </div>
+            <div class="exam-card-buttons">
+              <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
+              <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+        <div style="height:6px;background:#7c6cff"></div>
+        <div style="padding:22px 22px 20px">
+          <div class="exam-ref-head">
+            <div class="exam-ref-identity">
+              <span class="exam-ref-icon" style="background:#7c6cff">L</span>
+              <div>
+                <span class="card-label">Examen final</span>
+                <h3 class="exam-ref-title">Lectura y comprensión</h3>
+              </div>
+            </div>
+            <span class="pill success">Disponible</span>
+          </div>
+          <p class="muted" style="margin-top:16px">5 lecturas completas y 30 preguntas de comprensión. Las respuestas y el resultado de cada alumno quedan registrados y aparecen abajo en resultados.</p>
+          <div class="exam-ref-stats">
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">secciones</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
+            <div class="exam-ref-stat"><div class="exam-ref-stat-value">60</div><div class="exam-ref-stat-label">minutos</div></div>
+          </div>
+          <div class="exam-ref-footer">
+            <div class="exam-attempts-note">
+              <strong>Aprobado · Visible para alumnos</strong>
+              <small>Registro por sesión con puntaje en el panel</small>
+            </div>
+            <div class="exam-card-buttons">
+              <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="dash-stats exam-stats">
@@ -4007,51 +4074,6 @@ function staffExamTabMarkup(data) {
         </div>
       ` : '<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>'}
     </article>
-
-    <div class="section-title">
-      <div>
-        <span class="card-label">Vista del alumno</span>
-        <h2>Así ven los exámenes tus alumnos</h2>
-      </div>
-      <span class="pill">Solo lectura</span>
-    </div>
-
-    <div class="exam-cards-grid exam-student-preview">
-      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
-        <div style="height:6px;background:var(--subject-espanol)"></div>
-        <div style="padding:22px 22px 20px">
-          <div class="exam-ref-head">
-            <div class="exam-ref-identity">
-              <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
-              <div>
-                <span class="card-label">Examen final</span>
-                <h3 class="exam-ref-title">Español</h3>
-              </div>
-            </div>
-            <span class="pill ${globalExamEnabled ? 'success' : ''}">${globalExamEnabled ? 'Disponible' : 'Desactivado'}</span>
-          </div>
-          <p class="muted" style="margin-top:16px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${globalMaxAttempts > 0 ? `Tienes ${globalMaxAttempts} ${globalMaxAttempts === 1 ? 'intento' : 'intentos'}.` : 'Sin límite de intentos.'} Al terminar verás tu puntaje y podrás revisar cada respuesta.</p>
-          <div class="exam-ref-stats">
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
-          </div>
-          <p class="exam-tip" style="margin-top:12px"><span aria-hidden="true">💡</span> Antes de contestar, repasa la guía: <a href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">abrir guía de estudio</a>.</p>
-          <div class="exam-ref-footer">
-            <div class="exam-attempts-note">
-              <strong>Vista previa (como alumno)</strong>
-              <small>El estado real depende de intentos y activación por grupo</small>
-            </div>
-            <div class="exam-card-buttons">
-              <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
-              <a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      ${lecturaExamStudentCard()}
-    </div>
 
     <article class="card wide exam-vocational">
       <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
