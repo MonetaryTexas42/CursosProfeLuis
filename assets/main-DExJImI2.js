@@ -1,4 +1,4 @@
-import{a as e,i as t,n,r,t as i}from"./supabase-BApNMY7p.js";import{n as a}from"./vocational-CdVfQ2Ft.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
+import{a as e,i as t,n,r,t as i}from"./supabase-DA_YtgCM.js";import{n as a}from"./vocational-CdVfQ2Ft.js";var o=612,s=792,c=56;function l(e){return String(e??``).split(``).map(e=>e.codePointAt(0)<=255?e:`?`).join(``)}function u(e){return l(e).replace(/\\/g,`\\\\`).replace(/\(/g,`\\(`).replace(/\)/g,`\\)`).replace(/[\r\n]+/g,` `).trim()}function d(e){let t=0;for(let n=0;n<e.length;n++)t+=e.charCodeAt(n)<=255?1:2;return t}function f(e){let t=new Uint8Array(d(e)),n=0;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);i<=255?t[n++]=i:(t[n++]=63,i>65535&&(t[n++]=63))}return t}function p(e,t,n,{size:r=11,bold:i=!1,x:a=c}={}){e.push(`BT /${i?`F2`:`F1`} ${r} Tf 1 0 0 1 ${a} ${n} Tm (${u(t)}) Tj ET`)}function m(e,t){e.push(`0.6 w ${c} ${t} m 556 ${t} l S`)}function h(e,t,n,r){p(e,t,r,{size:9,bold:!0}),p(e,n,r-15,{size:11})}function g(e){let t=e||{},n=t.status===`voided`,r=[];p(r,`ECOEMS`,722,{size:22,bold:!0}),p(r,`Recibo de pago`,696,{size:13}),n&&p(r,`PAGO ANULADO`,670,{size:14,bold:!0}),m(r,656),h(r,`FOLIO`,t.receipt_no||t.id||`SIN FOLIO`,628),h(r,`ALUMNO`,t.student_name||`—`,582),h(r,`CODIGO Y GRUPO`,`${t.student_code||`—`}${t.group_name?` · ${t.group_name}`:``}`,536),h(r,`FECHA DE PAGO`,t.paid_at||`—`,490),h(r,`METODO`,t.method||`—`,444),h(r,`PERIODO CUBIERTO`,t.period_start||t.period?`${t.period_start||t.period}${t.period_end?` — ${t.period_end}`:``}`:`No especificado`,398),h(r,`PLAN`,t.plan||`No especificado`,352),h(r,`ESTADO`,n?`Anulado`:`Pagado`,306),n&&t.void_reason&&h(r,`MOTIVO DE ANULACION`,t.void_reason,260),m(r,250),p(r,`Importe pagado`,226,{size:12,bold:!0}),p(r,l(t.amount||`—`),226,{size:16,bold:!0,x:420}),m(r,208),p(r,`Documento generado por la plataforma ECOEMS. Conserve este recibo para sus registros.`,176,{size:9}),p(r,`Folio: ${t.receipt_no||t.id||`SIN FOLIO`}`,158,{size:9});let i=r.join(`
 `)+`
 `,a=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${o} ${s}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${d(i)} >>\nstream\n${i}endstream`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`,`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`],c=`%PDF-1.4
 %âãÏÓ
@@ -272,7 +272,7 @@ import{a as e,i as t,n,r,t as i}from"./supabase-BApNMY7p.js";import{n as a}from"
         <a class="btn ghost" href="${y}" target="_blank" rel="noopener">📖 Repasar con la guía</a>
       </div>
     </article>
-  `}var ve={admin:`Administrador`,teacher:`Profesor`,student:`Alumno`,guardian:`Tutor`},ye={admin:`Administra usuarios, contenido y configuración del piloto.`,teacher:`Activa unidades, registra asistencia y da seguimiento a tu grupo.`,student:`Tus unidades activas aparecerán aquí cuando el profesor las abra.`,guardian:`Aquí verás el avance de tus hijos cuando la cuenta esté vinculada.`},be={not_started:`Sin empezar`,in_progress:`En progreso`,completed:`Completada`,mastered:`Dominada`},xe={tipo:`Práctica`,reto:`Reto`,capitulo:`Capítulo`},Se=`v3-2026`,Ce=`v9-grupos`,we=20,Te={dashboard:`📊 Dashboard`,grupos:`🏫 Grupos`,alumnos:`👥 Alumnos`,examen:`🎓 Exámenes`,materias:`📚 Materias`,asistencia:`📅 Asistencia`,pagos:`💳 Pagos`,tareas:`📝 Tareas`,actividad:`📈 Actividad`,tutores:`💬 Tutores`,usuarios:`🛠️ Usuarios`,contenido:`🗂️ Contenido`,auditoria:`🧾 Auditoría`,configuracion:`⚙️ Configuración`},L=`xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`,Ee={dashboard:`<svg ${L}><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`,grupos:`<svg ${L}><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m12 3 10 5-10 5L2 8Z"/></svg>`,alumnos:`<svg ${L}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,examen:`<svg ${L}><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>`,materias:`<svg ${L}><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`,asistencia:`<svg ${L}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>`,pagos:`<svg ${L}><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,tareas:`<svg ${L}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`,actividad:`<svg ${L}><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>`,tutores:`<svg ${L}><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>`,usuarios:`<svg ${L}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,contenido:`<svg ${L}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>`,auditoria:`<svg ${L}><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>`,configuracion:`<svg ${L}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,vocacional:`<svg ${L}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,collapse:`<svg ${L}><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>`,expand:`<svg ${L}><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>`,logout:`<svg ${L}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`};function De(e){return Ee[e]||Ee.dashboard}var Oe={present:`Presente`,late:`Tarde`,excused:`Justificado`,absent:`Falta`},ke={diagnostic:`Diagnóstico`,quiz:`Examen corto`,exam:`Examen`,project:`Tarea / Proyecto`,participation:`Participación`,other:`Otra`},Ae={apertura:{label:`Apertura a la experiencia`,emoji:`💡`,copy:`Curiosidad, imaginación y ganas de aprender cosas nuevas.`},responsabilidad:{label:`Responsabilidad`,emoji:`🎯`,copy:`Constancia, orden y cumplimiento de tus metas.`},extraversion:{label:`Extraversión`,emoji:`🗣️`,copy:`Energía social y facilidad para conectar con otras personas.`},amabilidad:{label:`Amabilidad`,emoji:`🤝`,copy:`Empatía, respeto y ganas de colaborar.`},estabilidad:{label:`Estabilidad emocional`,emoji:`🌊`,copy:`Calma y manejo de la presión en momentos difíciles.`}},je=[{id:`p1`,dim:`apertura`,text:`Me gusta probar cosas nuevas y aprender temas distintos.`},{id:`p2`,dim:`apertura`,text:`Soy imaginativo/a y disfruto crear ideas, historias o proyectos.`},{id:`p3`,dim:`apertura`,reverse:!0,text:`Prefiero quedarme con las rutinas de siempre antes que probar novedades.`},{id:`p4`,dim:`responsabilidad`,text:`Cumplo mis tareas aunque no tenga muchas ganas.`},{id:`p5`,dim:`responsabilidad`,text:`Organizo mi tiempo y mis materiales con anticipación.`},{id:`p6`,dim:`responsabilidad`,reverse:!0,text:`Dejo las cosas para el último momento.`},{id:`p7`,dim:`extraversion`,text:`Disfruto hablar con gente nueva y hacer amigos.`},{id:`p8`,dim:`extraversion`,text:`Me siento con energía cuando estoy en grupo.`},{id:`p9`,dim:`extraversion`,reverse:!0,text:`Prefiero quedarme callado/a en reuniones grandes.`},{id:`p10`,dim:`amabilidad`,text:`Escucho y ayudo cuando alguien tiene un problema.`},{id:`p11`,dim:`amabilidad`,reverse:!0,text:`Me cuesta ponerme en el lugar de los demás.`},{id:`p12`,dim:`amabilidad`,text:`Trato con respeto a quienes piensan distinto a mí.`},{id:`p13`,dim:`estabilidad`,text:`Me recupero rápido cuando algo me sale mal.`},{id:`p14`,dim:`estabilidad`,reverse:!0,text:`Me preocupo mucho por cosas que todavía no pasan.`},{id:`p15`,dim:`estabilidad`,text:`Mantengo la calma en situaciones de presión.`}],Me=[{label:`Nada`,emoji:`😐`},{label:`Poco`,emoji:`🙂`},{label:`A veces`,emoji:`😌`},{label:`Bastante`,emoji:`😄`},{label:`Mucho`,emoji:`🤩`}],R=[{id:`series`,title:`Contenido que disfrutas`,prompt:`¿Qué series, películas o videos sueles ver?`,help:`Elige todo lo que de verdad ves. Tus gustos nos ayudan a detectar áreas de interés.`,options:[{label:`Novelas y K-dramas`,tags:[`personas`,`emociones`]},{label:`Series de policías, crimen o misterio`,tags:[`análisis`,`lógica`,`justicia`]},{label:`Anime`,tags:[`creatividad`,`arte`]},{label:`Ciencia ficción y fantasía`,tags:[`ciencia`,`tecnología`,`creatividad`]},{label:`Documentales de naturaleza`,tags:[`ciencia`,`naturaleza`]},{label:`Documentales de historia`,tags:[`historia`,`cultura`]},{label:`Deportes`,tags:[`deporte`,`equipo`,`salud`]},{label:`Comedia`,tags:[`creatividad`,`personas`]},{label:`Drama`,tags:[`personas`,`emociones`]},{label:`Terror o suspenso`,tags:[`análisis`,`creatividad`]},{label:`Caricaturas`,tags:[`arte`,`creatividad`]},{label:`Reality shows`,tags:[`personas`,`actualidad`]},{label:`Superhéroes`,tags:[`justicia`,`creatividad`]},{label:`Videos de YouTube`,tags:[`actualidad`,`tecnología`]},{label:`Podcasts`,tags:[`cultura`,`actualidad`]},{label:`Videojuegos`,tags:[`tecnología`,`lógica`]},{label:`Contenido de cocina`,tags:[`cocina`,`creatividad`]},{label:`Música y conciertos`,tags:[`música`,`arte`]},{label:`Moda y belleza`,tags:[`diseño`,`creatividad`]},{label:`Tecnología y gadgets`,tags:[`tecnología`,`ciencia`]}]},{id:`subjects`,title:`Materias favoritas`,prompt:`¿Qué materias de la escuela disfrutas o se te dan mejor?`,help:`Piensa en las clases que más te gustan, aunque no seas el mejor de tu grupo.`,options:[{label:`Español y Literatura`,tags:[`lectura`,`escritura`]},{label:`Matemáticas`,tags:[`cálculo`,`lógica`]},{label:`Física y Química`,tags:[`ciencia`,`experimentos`]},{label:`Biología`,tags:[`ciencia`,`naturaleza`]},{label:`Historia`,tags:[`historia`,`cultura`]},{label:`Geografía`,tags:[`naturaleza`,`cultura`]},{label:`Inglés u otros idiomas`,tags:[`idiomas`,`cultura`]},{label:`Computación`,tags:[`tecnología`,`lógica`]},{label:`Artes`,tags:[`arte`,`creatividad`]},{label:`Música`,tags:[`música`,`arte`]},{label:`Educación física`,tags:[`deporte`,`salud`]},{label:`Civismo o Ética`,tags:[`sociedad`,`debate`]},{label:`Tecnología o taller`,tags:[`manualidades`,`construcción`]}]},{id:`activities`,title:`Actividades favoritas`,prompt:`¿Qué actividades disfrutas hacer en tu tiempo libre o en la escuela?`,help:`Marca todas las que realmente disfrutes, no las que creas que deberías elegir.`,options:[{label:`Leer`,tags:[`lectura`,`cultura`]},{label:`Escribir`,tags:[`escritura`,`creatividad`]},{label:`Resolver problemas matemáticos`,tags:[`cálculo`,`lógica`]},{label:`Hacer experimentos`,tags:[`ciencia`,`experimentos`]},{label:`Dibujar o diseñar`,tags:[`arte`,`diseño`]},{label:`Tocar un instrumento o cantar`,tags:[`música`,`arte`]},{label:`Hacer deporte`,tags:[`deporte`,`salud`]},{label:`Bailar`,tags:[`arte`,`deporte`]},{label:`Ayudar a otras personas`,tags:[`ayudar`,`empatía`]},{label:`Usar computadoras o programar`,tags:[`tecnología`,`lógica`]},{label:`Jugar videojuegos`,tags:[`tecnología`,`lógica`]},{label:`Cuidar plantas o animales`,tags:[`naturaleza`,`animales`]},{label:`Cocinar`,tags:[`cocina`,`creatividad`]},{label:`Armar o reparar cosas`,tags:[`manualidades`,`construcción`]},{label:`Debatir`,tags:[`debate`,`sociedad`]},{label:`Organizar eventos`,tags:[`organización`,`liderazgo`]},{label:`Aprender idiomas`,tags:[`idiomas`,`cultura`]},{label:`Vender o emprender`,tags:[`negocios`,`emprendimiento`]}]},{id:`aptitudes`,title:`Aptitudes`,prompt:`¿En qué te sientes bueno/a o crees que destacas?`,help:`Piensa en lo que profesores, familiares o amigos te han reconocido.`,options:[{label:`Cálculo mental`,tags:[`cálculo`]},{label:`Comprensión de lectura`,tags:[`lectura`]},{label:`Escritura`,tags:[`escritura`]},{label:`Memorizar`,tags:[`memoria`]},{label:`Creatividad`,tags:[`creatividad`]},{label:`Comunicación`,tags:[`comunicación`]},{label:`Liderazgo`,tags:[`liderazgo`]},{label:`Organización`,tags:[`organización`]},{label:`Tecnología`,tags:[`tecnología`]},{label:`Deporte`,tags:[`deporte`]},{label:`Música`,tags:[`música`]},{label:`Dibujo o arte`,tags:[`arte`]},{label:`Empatía`,tags:[`empatía`]},{label:`Resolver conflictos`,tags:[`sociedad`,`empatía`]},{label:`Manualidades`,tags:[`manualidades`]},{label:`Análisis de datos`,tags:[`datos`,`análisis`]}]},{id:`workdays`,title:`Un día de trabajo`,prompt:`¿Qué te gustaría hacer en un día de trabajo?`,help:`Imagina tu rutina ideal. Elige las actividades que más te emocionen.`,options:[{label:`Atender y ayudar personas`,tags:[`ayudar`,`personas`]},{label:`Resolver problemas con números`,tags:[`cálculo`,`análisis`]},{label:`Crear diseños o contenido`,tags:[`creatividad`,`diseño`]},{label:`Construir o reparar cosas`,tags:[`construcción`,`manualidades`]},{label:`Investigar y experimentar`,tags:[`ciencia`,`experimentos`]},{label:`Vender o negociar`,tags:[`negocios`,`comunicación`]},{label:`Enseñar o capacitar`,tags:[`comunicación`,`personas`]},{label:`Organizar equipos o eventos`,tags:[`organización`,`liderazgo`]},{label:`Cuidar animales`,tags:[`animales`,`naturaleza`]},{label:`Cuidar la salud de personas`,tags:[`salud`,`ayudar`]},{label:`Programar o crear apps`,tags:[`tecnología`,`lógica`]},{label:`Escribir historias o noticias`,tags:[`escritura`,`lectura`]},{label:`Defender causas o personas`,tags:[`justicia`,`debate`]},{label:`Cocinar o preparar alimentos`,tags:[`cocina`,`creatividad`]},{label:`Producir música o videos`,tags:[`música`,`creatividad`]},{label:`Entrenar o competir`,tags:[`deporte`,`salud`]}]},{id:`environment`,title:`Ambiente de trabajo`,prompt:`¿Cómo te imaginas trabajando en el futuro?`,help:`Puedes elegir varios ambientes. No hay respuestas correctas o incorrectas.`,options:[{label:`Solo/a`,tags:[`autonomía`]},{label:`En equipo`,tags:[`equipo`]},{label:`Al aire libre`,tags:[`naturaleza`]},{label:`En oficina`,tags:[`organización`]},{label:`En laboratorio`,tags:[`experimentos`]},{label:`Con personas`,tags:[`personas`]},{label:`Con animales`,tags:[`animales`]},{label:`Con números y datos`,tags:[`datos`,`cálculo`]},{label:`Con tecnología`,tags:[`tecnología`]},{label:`Creando cosas`,tags:[`creatividad`,`diseño`]},{label:`Ayudando a la comunidad`,tags:[`ayudar`,`sociedad`]},{label:`Liderando proyectos`,tags:[`liderazgo`]}]},{id:`values`,title:`Lo que valoras`,prompt:`¿Qué es lo más importante para ti en un futuro trabajo?`,help:`Elige hasta tres opciones que más te importen.`,options:[{label:`Ayudar a los demás`,tags:[`ayudar`]},{label:`Creatividad`,tags:[`creatividad`]},{label:`Estabilidad económica`,tags:[`estabilidad`]},{label:`Libertad`,tags:[`autonomía`]},{label:`Aprender siempre`,tags:[`ciencia`,`cultura`]},{label:`Liderar`,tags:[`liderazgo`]},{label:`Impacto social`,tags:[`sociedad`]},{label:`Trabajo seguro`,tags:[`estabilidad`]},{label:`Reconocimiento`,tags:[`liderazgo`]},{label:`Tiempo libre`,tags:[`bienestar`]}]},{id:`future`,title:`Tu futuro`,prompt:`¿Cómo te imaginas en el futuro?`,help:`Elige las escenas que más te gustaría vivir dentro de unos años.`,options:[{label:`Ayudando a mi comunidad`,tags:[`ayudar`,`sociedad`]},{label:`Con mi propio negocio`,tags:[`negocios`,`liderazgo`]},{label:`Viviendo de mi arte`,tags:[`arte`,`creatividad`]},{label:`Siendo reconocido en mi profesión`,tags:[`liderazgo`]},{label:`Viajando por mi trabajo`,tags:[`idiomas`,`actualidad`]},{label:`Trabajando con tecnología`,tags:[`tecnología`]},{label:`En un hospital o laboratorio`,tags:[`salud`,`ciencia`]},{label:`En una oficina`,tags:[`organización`,`negocios`]},{label:`Al aire libre`,tags:[`naturaleza`,`deporte`]},{label:`Dando clases`,tags:[`comunicación`,`personas`]},{label:`En un juzgado o despacho`,tags:[`justicia`,`debate`]},{label:`Con estabilidad económica`,tags:[`estabilidad`]}]}],Ne=[{name:`Medicina`,tags:[`salud`,`ciencia`,`ayudar`,`personas`]},{name:`Enfermería`,tags:[`salud`,`ayudar`,`personas`,`equipo`]},{name:`Psicología`,tags:[`personas`,`emociones`,`ayudar`,`ciencia`]},{name:`Nutrición`,tags:[`salud`,`ciencia`,`ayudar`,`bienestar`]},{name:`Veterinaria`,tags:[`animales`,`salud`,`ciencia`,`naturaleza`]},{name:`Biología`,tags:[`ciencia`,`naturaleza`,`experimentos`,`análisis`]},{name:`Química`,tags:[`ciencia`,`experimentos`,`análisis`,`cálculo`]},{name:`Física`,tags:[`ciencia`,`cálculo`,`análisis`,`tecnología`]},{name:`Matemáticas`,tags:[`cálculo`,`análisis`,`datos`,`lógica`]},{name:`Ingeniería en sistemas`,tags:[`tecnología`,`cálculo`,`lógica`,`datos`]},{name:`Ciencia de datos`,tags:[`datos`,`cálculo`,`tecnología`,`análisis`]},{name:`Ingeniería civil`,tags:[`cálculo`,`construcción`,`naturaleza`,`organización`]},{name:`Ingeniería mecánica`,tags:[`cálculo`,`construcción`,`tecnología`,`manualidades`]},{name:`Ingeniería industrial`,tags:[`cálculo`,`organización`,`negocios`,`liderazgo`]},{name:`Arquitectura`,tags:[`arte`,`construcción`,`creatividad`,`diseño`]},{name:`Diseño gráfico`,tags:[`arte`,`creatividad`,`tecnología`,`diseño`]},{name:`Animación y videojuegos`,tags:[`arte`,`tecnología`,`creatividad`,`lógica`]},{name:`Diseño de modas`,tags:[`diseño`,`arte`,`creatividad`,`actualidad`]},{name:`Comunicación`,tags:[`escritura`,`personas`,`creatividad`,`actualidad`]},{name:`Periodismo`,tags:[`escritura`,`lectura`,`actualidad`,`sociedad`]},{name:`Derecho`,tags:[`lectura`,`debate`,`sociedad`,`justicia`]},{name:`Criminología`,tags:[`justicia`,`análisis`,`sociedad`,`lógica`]},{name:`Administración`,tags:[`organización`,`liderazgo`,`negocios`,`datos`]},{name:`Contaduría`,tags:[`cálculo`,`organización`,`datos`,`negocios`]},{name:`Docencia`,tags:[`ayudar`,`personas`,`comunicación`,`lectura`]},{name:`Trabajo social`,tags:[`ayudar`,`sociedad`,`personas`,`empatía`]},{name:`Gastronomía`,tags:[`cocina`,`creatividad`,`manualidades`,`emprendimiento`]},{name:`Música`,tags:[`música`,`arte`,`creatividad`,`disciplina`]},{name:`Artes escénicas`,tags:[`arte`,`creatividad`,`personas`,`comunicación`]},{name:`Ciencias del deporte`,tags:[`deporte`,`salud`,`equipo`,`disciplina`]},{name:`Turismo`,tags:[`personas`,`idiomas`,`organización`,`actualidad`]},{name:`Mercadotecnia`,tags:[`creatividad`,`negocios`,`personas`,`actualidad`]},{name:`Relaciones internacionales`,tags:[`idiomas`,`sociedad`,`debate`,`actualidad`]},{name:`Ciencias políticas`,tags:[`sociedad`,`debate`,`actualidad`,`liderazgo`]},{name:`Historia`,tags:[`historia`,`cultura`,`lectura`,`sociedad`]},{name:`Literatura`,tags:[`lectura`,`escritura`,`cultura`,`creatividad`]},{name:`Lenguas extranjeras`,tags:[`idiomas`,`cultura`,`comunicación`,`lectura`]}],z={mode:`student`,session:null,profile:null,dashboard:null,dashboardError:``,view:`dashboard`,unitView:null,unitResults:{},error:``,notice:``,staffTab:`dashboard`,paymentsPage:1,sidebarCollapsed:localStorage.getItem(`ecoems_sidebar`)===`collapsed`,collapsedSubjects:Le(),fichaStudentId:null,fichaTrigger:null,fichaEscHandler:null,unitAssign:null,payDialog:null,subjectsGroupId:null,activeTest:null,subjectFilter:`all`,loading:!0,pendingLoginUsername:``,studentInvitation:null,passwordRecovery:!1,examAnalytics:null,examPassingScore:70},B=null,Pe=null,Fe=null,Ie=null;function V(e){return String(e??``).replaceAll(`&`,`&amp;`).replaceAll(`<`,`&lt;`).replaceAll(`>`,`&gt;`).replaceAll(`"`,`&quot;`).replaceAll(`'`,`&#039;`)}function Le(){try{let e=JSON.parse(localStorage.getItem(`ecoems_collapsed_subjects`)||`[]`);return new Set(Array.isArray(e)?e:[])}catch{return new Set}}function Re(){localStorage.setItem(`ecoems_collapsed_subjects`,JSON.stringify([...z.collapsedSubjects]))}function ze(e){z.collapsedSubjects.has(e)?z.collapsedSubjects.delete(e):z.collapsedSubjects.add(e),Re()}function Be(e){let[t,...n]=String(e).split(` `);return{emoji:t,text:n.join(` `)}}var Ve=[`ecoems_nav_open`,`ecoems_sidebar_off`,`curso_comipems_v1`,`curso_ecoems_alumnos_v1`,`curso_ecoems_pagos_v1`,`curso_ecoems_asistencia_v1`,`curso_ecoems_plan_v1`,`curso_ecoems_perfiles_v1`,`curso_ecoems_entregas_v1`,`lectura_reto_v1`,`mate_reto_v1`];function He(){let e=new Set;for(let t=0;t<localStorage.length;t+=1){let n=localStorage.key(t);n&&n.startsWith(`ecoems_`)&&e.add(n)}for(let t of Ve)e.add(t);for(let t of e)localStorage.removeItem(t);z.sidebarCollapsed=!1,z.collapsedSubjects=new Set}function H(e){z.error=e,z.notice=``}function U(e){z.notice=e,z.error=``}function Ue(e,t){if(!e)return()=>{};let n=document.activeElement,r=`a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])`,i=n=>{if(n.key===`Escape`){n.preventDefault(),t();return}if(n.key!==`Tab`)return;let i=[...e.querySelectorAll(r)].filter(e=>e.offsetParent!==null||e===document.activeElement);if(!i.length)return;let a=i[0],o=i[i.length-1];n.shiftKey&&document.activeElement===a?(n.preventDefault(),o.focus()):!n.shiftKey&&document.activeElement===o&&(n.preventDefault(),a.focus())};return document.addEventListener(`keydown`,i),requestAnimationFrame(()=>{(e.querySelector(`[autofocus]`)||e.querySelector(r))?.focus()}),()=>{document.removeEventListener(`keydown`,i),n?.isConnected&&typeof n.focus==`function`&&n.focus()}}function We(){if(!z.error&&!z.notice)return``;let e=!!z.error,t=e?`error`:`notice`,n=z.error||z.notice;return`<div class="alert ${t}" role="${e?`alert`:`status`}" aria-live="${e?`assertive`:`polite`}">${V(n)}</div>`}function W(){return`
+  `}var ve={admin:`Administrador`,teacher:`Profesor`,student:`Alumno`,guardian:`Tutor`},ye={admin:`Administra usuarios, contenido y configuración del piloto.`,teacher:`Activa unidades, registra asistencia y da seguimiento a tu grupo.`,student:`Tus unidades activas aparecerán aquí cuando el profesor las abra.`,guardian:`Aquí verás el avance de tus hijos cuando la cuenta esté vinculada.`},be={not_started:`Sin empezar`,in_progress:`En progreso`,completed:`Completada`,mastered:`Dominada`},xe={tipo:`Práctica`,reto:`Reto`,capitulo:`Capítulo`},Se=`v3-2026`,Ce=`v9-grupos`,we=20,Te={dashboard:`📊 Dashboard`,grupos:`🏫 Grupos`,alumnos:`👥 Alumnos`,examen:`🎓 Exámenes`,materias:`📚 Materias`,asistencia:`📅 Asistencia`,pagos:`💳 Pagos`,tareas:`📝 Tareas`,actividad:`📈 Actividad`,tutores:`💬 Tutores`,usuarios:`🛠️ Usuarios`,contenido:`🗂️ Contenido`,auditoria:`🧾 Auditoría`,configuracion:`⚙️ Configuración`},L=`xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`,Ee={dashboard:`<svg ${L}><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`,grupos:`<svg ${L}><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m12 3 10 5-10 5L2 8Z"/></svg>`,alumnos:`<svg ${L}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,examen:`<svg ${L}><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>`,materias:`<svg ${L}><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>`,asistencia:`<svg ${L}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>`,pagos:`<svg ${L}><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,tareas:`<svg ${L}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`,actividad:`<svg ${L}><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>`,tutores:`<svg ${L}><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>`,usuarios:`<svg ${L}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,contenido:`<svg ${L}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>`,auditoria:`<svg ${L}><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg>`,configuracion:`<svg ${L}><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>`,vocacional:`<svg ${L}><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,collapse:`<svg ${L}><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>`,expand:`<svg ${L}><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>`,logout:`<svg ${L}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`};function De(e){return Ee[e]||Ee.dashboard}var Oe={present:`Presente`,late:`Tarde`,excused:`Justificado`,absent:`Falta`},ke={diagnostic:`Diagnóstico`,quiz:`Examen corto`,exam:`Examen`,project:`Tarea / Proyecto`,participation:`Participación`,other:`Otra`},Ae={apertura:{label:`Apertura a la experiencia`,emoji:`💡`,copy:`Curiosidad, imaginación y ganas de aprender cosas nuevas.`},responsabilidad:{label:`Responsabilidad`,emoji:`🎯`,copy:`Constancia, orden y cumplimiento de tus metas.`},extraversion:{label:`Extraversión`,emoji:`🗣️`,copy:`Energía social y facilidad para conectar con otras personas.`},amabilidad:{label:`Amabilidad`,emoji:`🤝`,copy:`Empatía, respeto y ganas de colaborar.`},estabilidad:{label:`Estabilidad emocional`,emoji:`🌊`,copy:`Calma y manejo de la presión en momentos difíciles.`}},je=[{id:`p1`,dim:`apertura`,text:`Me gusta probar cosas nuevas y aprender temas distintos.`},{id:`p2`,dim:`apertura`,text:`Soy imaginativo/a y disfruto crear ideas, historias o proyectos.`},{id:`p3`,dim:`apertura`,reverse:!0,text:`Prefiero quedarme con las rutinas de siempre antes que probar novedades.`},{id:`p4`,dim:`responsabilidad`,text:`Cumplo mis tareas aunque no tenga muchas ganas.`},{id:`p5`,dim:`responsabilidad`,text:`Organizo mi tiempo y mis materiales con anticipación.`},{id:`p6`,dim:`responsabilidad`,reverse:!0,text:`Dejo las cosas para el último momento.`},{id:`p7`,dim:`extraversion`,text:`Disfruto hablar con gente nueva y hacer amigos.`},{id:`p8`,dim:`extraversion`,text:`Me siento con energía cuando estoy en grupo.`},{id:`p9`,dim:`extraversion`,reverse:!0,text:`Prefiero quedarme callado/a en reuniones grandes.`},{id:`p10`,dim:`amabilidad`,text:`Escucho y ayudo cuando alguien tiene un problema.`},{id:`p11`,dim:`amabilidad`,reverse:!0,text:`Me cuesta ponerme en el lugar de los demás.`},{id:`p12`,dim:`amabilidad`,text:`Trato con respeto a quienes piensan distinto a mí.`},{id:`p13`,dim:`estabilidad`,text:`Me recupero rápido cuando algo me sale mal.`},{id:`p14`,dim:`estabilidad`,reverse:!0,text:`Me preocupo mucho por cosas que todavía no pasan.`},{id:`p15`,dim:`estabilidad`,text:`Mantengo la calma en situaciones de presión.`}],Me=[{label:`Nada`,emoji:`😐`},{label:`Poco`,emoji:`🙂`},{label:`A veces`,emoji:`😌`},{label:`Bastante`,emoji:`😄`},{label:`Mucho`,emoji:`🤩`}],R=[{id:`series`,title:`Contenido que disfrutas`,prompt:`¿Qué series, películas o videos sueles ver?`,help:`Elige todo lo que de verdad ves. Tus gustos nos ayudan a detectar áreas de interés.`,options:[{label:`Novelas y K-dramas`,tags:[`personas`,`emociones`]},{label:`Series de policías, crimen o misterio`,tags:[`análisis`,`lógica`,`justicia`]},{label:`Anime`,tags:[`creatividad`,`arte`]},{label:`Ciencia ficción y fantasía`,tags:[`ciencia`,`tecnología`,`creatividad`]},{label:`Documentales de naturaleza`,tags:[`ciencia`,`naturaleza`]},{label:`Documentales de historia`,tags:[`historia`,`cultura`]},{label:`Deportes`,tags:[`deporte`,`equipo`,`salud`]},{label:`Comedia`,tags:[`creatividad`,`personas`]},{label:`Drama`,tags:[`personas`,`emociones`]},{label:`Terror o suspenso`,tags:[`análisis`,`creatividad`]},{label:`Caricaturas`,tags:[`arte`,`creatividad`]},{label:`Reality shows`,tags:[`personas`,`actualidad`]},{label:`Superhéroes`,tags:[`justicia`,`creatividad`]},{label:`Videos de YouTube`,tags:[`actualidad`,`tecnología`]},{label:`Podcasts`,tags:[`cultura`,`actualidad`]},{label:`Videojuegos`,tags:[`tecnología`,`lógica`]},{label:`Contenido de cocina`,tags:[`cocina`,`creatividad`]},{label:`Música y conciertos`,tags:[`música`,`arte`]},{label:`Moda y belleza`,tags:[`diseño`,`creatividad`]},{label:`Tecnología y gadgets`,tags:[`tecnología`,`ciencia`]}]},{id:`subjects`,title:`Materias favoritas`,prompt:`¿Qué materias de la escuela disfrutas o se te dan mejor?`,help:`Piensa en las clases que más te gustan, aunque no seas el mejor de tu grupo.`,options:[{label:`Español y Literatura`,tags:[`lectura`,`escritura`]},{label:`Matemáticas`,tags:[`cálculo`,`lógica`]},{label:`Física y Química`,tags:[`ciencia`,`experimentos`]},{label:`Biología`,tags:[`ciencia`,`naturaleza`]},{label:`Historia`,tags:[`historia`,`cultura`]},{label:`Geografía`,tags:[`naturaleza`,`cultura`]},{label:`Inglés u otros idiomas`,tags:[`idiomas`,`cultura`]},{label:`Computación`,tags:[`tecnología`,`lógica`]},{label:`Artes`,tags:[`arte`,`creatividad`]},{label:`Música`,tags:[`música`,`arte`]},{label:`Educación física`,tags:[`deporte`,`salud`]},{label:`Civismo o Ética`,tags:[`sociedad`,`debate`]},{label:`Tecnología o taller`,tags:[`manualidades`,`construcción`]}]},{id:`activities`,title:`Actividades favoritas`,prompt:`¿Qué actividades disfrutas hacer en tu tiempo libre o en la escuela?`,help:`Marca todas las que realmente disfrutes, no las que creas que deberías elegir.`,options:[{label:`Leer`,tags:[`lectura`,`cultura`]},{label:`Escribir`,tags:[`escritura`,`creatividad`]},{label:`Resolver problemas matemáticos`,tags:[`cálculo`,`lógica`]},{label:`Hacer experimentos`,tags:[`ciencia`,`experimentos`]},{label:`Dibujar o diseñar`,tags:[`arte`,`diseño`]},{label:`Tocar un instrumento o cantar`,tags:[`música`,`arte`]},{label:`Hacer deporte`,tags:[`deporte`,`salud`]},{label:`Bailar`,tags:[`arte`,`deporte`]},{label:`Ayudar a otras personas`,tags:[`ayudar`,`empatía`]},{label:`Usar computadoras o programar`,tags:[`tecnología`,`lógica`]},{label:`Jugar videojuegos`,tags:[`tecnología`,`lógica`]},{label:`Cuidar plantas o animales`,tags:[`naturaleza`,`animales`]},{label:`Cocinar`,tags:[`cocina`,`creatividad`]},{label:`Armar o reparar cosas`,tags:[`manualidades`,`construcción`]},{label:`Debatir`,tags:[`debate`,`sociedad`]},{label:`Organizar eventos`,tags:[`organización`,`liderazgo`]},{label:`Aprender idiomas`,tags:[`idiomas`,`cultura`]},{label:`Vender o emprender`,tags:[`negocios`,`emprendimiento`]}]},{id:`aptitudes`,title:`Aptitudes`,prompt:`¿En qué te sientes bueno/a o crees que destacas?`,help:`Piensa en lo que profesores, familiares o amigos te han reconocido.`,options:[{label:`Cálculo mental`,tags:[`cálculo`]},{label:`Comprensión de lectura`,tags:[`lectura`]},{label:`Escritura`,tags:[`escritura`]},{label:`Memorizar`,tags:[`memoria`]},{label:`Creatividad`,tags:[`creatividad`]},{label:`Comunicación`,tags:[`comunicación`]},{label:`Liderazgo`,tags:[`liderazgo`]},{label:`Organización`,tags:[`organización`]},{label:`Tecnología`,tags:[`tecnología`]},{label:`Deporte`,tags:[`deporte`]},{label:`Música`,tags:[`música`]},{label:`Dibujo o arte`,tags:[`arte`]},{label:`Empatía`,tags:[`empatía`]},{label:`Resolver conflictos`,tags:[`sociedad`,`empatía`]},{label:`Manualidades`,tags:[`manualidades`]},{label:`Análisis de datos`,tags:[`datos`,`análisis`]}]},{id:`workdays`,title:`Un día de trabajo`,prompt:`¿Qué te gustaría hacer en un día de trabajo?`,help:`Imagina tu rutina ideal. Elige las actividades que más te emocionen.`,options:[{label:`Atender y ayudar personas`,tags:[`ayudar`,`personas`]},{label:`Resolver problemas con números`,tags:[`cálculo`,`análisis`]},{label:`Crear diseños o contenido`,tags:[`creatividad`,`diseño`]},{label:`Construir o reparar cosas`,tags:[`construcción`,`manualidades`]},{label:`Investigar y experimentar`,tags:[`ciencia`,`experimentos`]},{label:`Vender o negociar`,tags:[`negocios`,`comunicación`]},{label:`Enseñar o capacitar`,tags:[`comunicación`,`personas`]},{label:`Organizar equipos o eventos`,tags:[`organización`,`liderazgo`]},{label:`Cuidar animales`,tags:[`animales`,`naturaleza`]},{label:`Cuidar la salud de personas`,tags:[`salud`,`ayudar`]},{label:`Programar o crear apps`,tags:[`tecnología`,`lógica`]},{label:`Escribir historias o noticias`,tags:[`escritura`,`lectura`]},{label:`Defender causas o personas`,tags:[`justicia`,`debate`]},{label:`Cocinar o preparar alimentos`,tags:[`cocina`,`creatividad`]},{label:`Producir música o videos`,tags:[`música`,`creatividad`]},{label:`Entrenar o competir`,tags:[`deporte`,`salud`]}]},{id:`environment`,title:`Ambiente de trabajo`,prompt:`¿Cómo te imaginas trabajando en el futuro?`,help:`Puedes elegir varios ambientes. No hay respuestas correctas o incorrectas.`,options:[{label:`Solo/a`,tags:[`autonomía`]},{label:`En equipo`,tags:[`equipo`]},{label:`Al aire libre`,tags:[`naturaleza`]},{label:`En oficina`,tags:[`organización`]},{label:`En laboratorio`,tags:[`experimentos`]},{label:`Con personas`,tags:[`personas`]},{label:`Con animales`,tags:[`animales`]},{label:`Con números y datos`,tags:[`datos`,`cálculo`]},{label:`Con tecnología`,tags:[`tecnología`]},{label:`Creando cosas`,tags:[`creatividad`,`diseño`]},{label:`Ayudando a la comunidad`,tags:[`ayudar`,`sociedad`]},{label:`Liderando proyectos`,tags:[`liderazgo`]}]},{id:`values`,title:`Lo que valoras`,prompt:`¿Qué es lo más importante para ti en un futuro trabajo?`,help:`Elige hasta tres opciones que más te importen.`,options:[{label:`Ayudar a los demás`,tags:[`ayudar`]},{label:`Creatividad`,tags:[`creatividad`]},{label:`Estabilidad económica`,tags:[`estabilidad`]},{label:`Libertad`,tags:[`autonomía`]},{label:`Aprender siempre`,tags:[`ciencia`,`cultura`]},{label:`Liderar`,tags:[`liderazgo`]},{label:`Impacto social`,tags:[`sociedad`]},{label:`Trabajo seguro`,tags:[`estabilidad`]},{label:`Reconocimiento`,tags:[`liderazgo`]},{label:`Tiempo libre`,tags:[`bienestar`]}]},{id:`future`,title:`Tu futuro`,prompt:`¿Cómo te imaginas en el futuro?`,help:`Elige las escenas que más te gustaría vivir dentro de unos años.`,options:[{label:`Ayudando a mi comunidad`,tags:[`ayudar`,`sociedad`]},{label:`Con mi propio negocio`,tags:[`negocios`,`liderazgo`]},{label:`Viviendo de mi arte`,tags:[`arte`,`creatividad`]},{label:`Siendo reconocido en mi profesión`,tags:[`liderazgo`]},{label:`Viajando por mi trabajo`,tags:[`idiomas`,`actualidad`]},{label:`Trabajando con tecnología`,tags:[`tecnología`]},{label:`En un hospital o laboratorio`,tags:[`salud`,`ciencia`]},{label:`En una oficina`,tags:[`organización`,`negocios`]},{label:`Al aire libre`,tags:[`naturaleza`,`deporte`]},{label:`Dando clases`,tags:[`comunicación`,`personas`]},{label:`En un juzgado o despacho`,tags:[`justicia`,`debate`]},{label:`Con estabilidad económica`,tags:[`estabilidad`]}]}],Ne=[{name:`Medicina`,tags:[`salud`,`ciencia`,`ayudar`,`personas`]},{name:`Enfermería`,tags:[`salud`,`ayudar`,`personas`,`equipo`]},{name:`Psicología`,tags:[`personas`,`emociones`,`ayudar`,`ciencia`]},{name:`Nutrición`,tags:[`salud`,`ciencia`,`ayudar`,`bienestar`]},{name:`Veterinaria`,tags:[`animales`,`salud`,`ciencia`,`naturaleza`]},{name:`Biología`,tags:[`ciencia`,`naturaleza`,`experimentos`,`análisis`]},{name:`Química`,tags:[`ciencia`,`experimentos`,`análisis`,`cálculo`]},{name:`Física`,tags:[`ciencia`,`cálculo`,`análisis`,`tecnología`]},{name:`Matemáticas`,tags:[`cálculo`,`análisis`,`datos`,`lógica`]},{name:`Ingeniería en sistemas`,tags:[`tecnología`,`cálculo`,`lógica`,`datos`]},{name:`Ciencia de datos`,tags:[`datos`,`cálculo`,`tecnología`,`análisis`]},{name:`Ingeniería civil`,tags:[`cálculo`,`construcción`,`naturaleza`,`organización`]},{name:`Ingeniería mecánica`,tags:[`cálculo`,`construcción`,`tecnología`,`manualidades`]},{name:`Ingeniería industrial`,tags:[`cálculo`,`organización`,`negocios`,`liderazgo`]},{name:`Arquitectura`,tags:[`arte`,`construcción`,`creatividad`,`diseño`]},{name:`Diseño gráfico`,tags:[`arte`,`creatividad`,`tecnología`,`diseño`]},{name:`Animación y videojuegos`,tags:[`arte`,`tecnología`,`creatividad`,`lógica`]},{name:`Diseño de modas`,tags:[`diseño`,`arte`,`creatividad`,`actualidad`]},{name:`Comunicación`,tags:[`escritura`,`personas`,`creatividad`,`actualidad`]},{name:`Periodismo`,tags:[`escritura`,`lectura`,`actualidad`,`sociedad`]},{name:`Derecho`,tags:[`lectura`,`debate`,`sociedad`,`justicia`]},{name:`Criminología`,tags:[`justicia`,`análisis`,`sociedad`,`lógica`]},{name:`Administración`,tags:[`organización`,`liderazgo`,`negocios`,`datos`]},{name:`Contaduría`,tags:[`cálculo`,`organización`,`datos`,`negocios`]},{name:`Docencia`,tags:[`ayudar`,`personas`,`comunicación`,`lectura`]},{name:`Trabajo social`,tags:[`ayudar`,`sociedad`,`personas`,`empatía`]},{name:`Gastronomía`,tags:[`cocina`,`creatividad`,`manualidades`,`emprendimiento`]},{name:`Música`,tags:[`música`,`arte`,`creatividad`,`disciplina`]},{name:`Artes escénicas`,tags:[`arte`,`creatividad`,`personas`,`comunicación`]},{name:`Ciencias del deporte`,tags:[`deporte`,`salud`,`equipo`,`disciplina`]},{name:`Turismo`,tags:[`personas`,`idiomas`,`organización`,`actualidad`]},{name:`Mercadotecnia`,tags:[`creatividad`,`negocios`,`personas`,`actualidad`]},{name:`Relaciones internacionales`,tags:[`idiomas`,`sociedad`,`debate`,`actualidad`]},{name:`Ciencias políticas`,tags:[`sociedad`,`debate`,`actualidad`,`liderazgo`]},{name:`Historia`,tags:[`historia`,`cultura`,`lectura`,`sociedad`]},{name:`Literatura`,tags:[`lectura`,`escritura`,`cultura`,`creatividad`]},{name:`Lenguas extranjeras`,tags:[`idiomas`,`cultura`,`comunicación`,`lectura`]}],z={mode:`student`,session:null,profile:null,dashboard:null,dashboardError:``,view:`dashboard`,unitView:null,unitResults:{},error:``,notice:``,staffTab:`dashboard`,paymentsPage:1,sidebarCollapsed:localStorage.getItem(`ecoems_sidebar`)===`collapsed`,collapsedSubjects:Le(),fichaStudentId:null,fichaTrigger:null,fichaEscHandler:null,unitAssign:null,payDialog:null,subjectsGroupId:null,activeTest:null,subjectFilter:`all`,loading:!0,pendingLoginUsername:``,studentInvitation:null,passwordRecovery:!1,examAnalytics:null,examPassingScore:70,examSubjectOpen:`espanol`,examOpen:`espanol:final`,examRulesOpen:``},B=null,Pe=null,Fe=null,Ie=null;function V(e){return String(e??``).replaceAll(`&`,`&amp;`).replaceAll(`<`,`&lt;`).replaceAll(`>`,`&gt;`).replaceAll(`"`,`&quot;`).replaceAll(`'`,`&#039;`)}function Le(){try{let e=JSON.parse(localStorage.getItem(`ecoems_collapsed_subjects`)||`[]`);return new Set(Array.isArray(e)?e:[])}catch{return new Set}}function Re(){localStorage.setItem(`ecoems_collapsed_subjects`,JSON.stringify([...z.collapsedSubjects]))}function ze(e){z.collapsedSubjects.has(e)?z.collapsedSubjects.delete(e):z.collapsedSubjects.add(e),Re()}function Be(e){let[t,...n]=String(e).split(` `);return{emoji:t,text:n.join(` `)}}var Ve=[`ecoems_nav_open`,`ecoems_sidebar_off`,`curso_comipems_v1`,`curso_ecoems_alumnos_v1`,`curso_ecoems_pagos_v1`,`curso_ecoems_asistencia_v1`,`curso_ecoems_plan_v1`,`curso_ecoems_perfiles_v1`,`curso_ecoems_entregas_v1`,`lectura_reto_v1`,`mate_reto_v1`];function He(){let e=new Set;for(let t=0;t<localStorage.length;t+=1){let n=localStorage.key(t);n&&n.startsWith(`ecoems_`)&&e.add(n)}for(let t of Ve)e.add(t);for(let t of e)localStorage.removeItem(t);z.sidebarCollapsed=!1,z.collapsedSubjects=new Set}function H(e){z.error=e,z.notice=``}function U(e){z.notice=e,z.error=``}function Ue(e,t){if(!e)return()=>{};let n=document.activeElement,r=`a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])`,i=n=>{if(n.key===`Escape`){n.preventDefault(),t();return}if(n.key!==`Tab`)return;let i=[...e.querySelectorAll(r)].filter(e=>e.offsetParent!==null||e===document.activeElement);if(!i.length)return;let a=i[0],o=i[i.length-1];n.shiftKey&&document.activeElement===a?(n.preventDefault(),o.focus()):!n.shiftKey&&document.activeElement===o&&(n.preventDefault(),a.focus())};return document.addEventListener(`keydown`,i),requestAnimationFrame(()=>{(e.querySelector(`[autofocus]`)||e.querySelector(r))?.focus()}),()=>{document.removeEventListener(`keydown`,i),n?.isConnected&&typeof n.focus==`function`&&n.focus()}}function We(){if(!z.error&&!z.notice)return``;let e=!!z.error,t=e?`error`:`notice`,n=z.error||z.notice;return`<div class="alert ${t}" role="${e?`alert`:`status`}" aria-live="${e?`assertive`:`polite`}">${V(n)}</div>`}function W(){return`
     <header class="top">
       <a class="brand" href="/" aria-label="ECOEMS inicio">
         <span class="brand-mark">E</span>
@@ -549,7 +549,7 @@ npm run dev</code></pre>
         </section>
       </main>
     </div>
-  `,B.querySelector(`#retry-btn`).addEventListener(`click`,()=>{z.error=``,Ye(),t.auth.getSession().then(({data:e})=>{e.session?mt(e.session):G()})}),B.querySelector(`#fatal-logout`).addEventListener(`click`,Pi)}function J(e){if(!e)return``;let[t,n,r]=String(e).split(`-`).map(Number);return!t||!n||!r?String(e):new Intl.DateTimeFormat(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,timeZone:`UTC`}).format(new Date(Date.UTC(t,n-1,r)))}function Ct(e,t,n){return`${e} ${e===1?t:n}`}function wt(e){return zt(e)}function Tt(e){let t=e.profiles.filter(e=>e.role===`teacher`),n=e.guardians,r=e.externalAccounts||[],i=e.students||[],a=new Set(i.map(e=>e.profile_id)),o=e.profiles.filter(e=>e.role===`student`&&!a.has(e.id));return`
+  `,B.querySelector(`#retry-btn`).addEventListener(`click`,()=>{z.error=``,Ye(),t.auth.getSession().then(({data:e})=>{e.session?mt(e.session):G()})}),B.querySelector(`#fatal-logout`).addEventListener(`click`,Ni)}function J(e){if(!e)return``;let[t,n,r]=String(e).split(`-`).map(Number);return!t||!n||!r?String(e):new Intl.DateTimeFormat(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,timeZone:`UTC`}).format(new Date(Date.UTC(t,n-1,r)))}function Ct(e,t,n){return`${e} ${e===1?t:n}`}function wt(e){return zt(e)}function Tt(e){let t=e.profiles.filter(e=>e.role===`teacher`),n=e.guardians,r=e.externalAccounts||[],i=e.students||[],a=new Set(i.map(e=>e.profile_id)),o=e.profiles.filter(e=>e.role===`student`&&!a.has(e.id));return`
     <div class="section-title">
       <div>
         <span class="card-label">Usuarios</span>
@@ -1130,7 +1130,7 @@ npm run dev</code></pre>
         </main>
       </div>
     </div>
-  `}function Bt(e,t){return e?t===`grupos`?Jt(e):t===`alumnos`?Yt(e):t===`examen`?Zt(e):t===`materias`?tn(e):t===`asistencia`?nn(e):t===`pagos`?pn(e):t===`tareas`?xn(e):t===`actividad`?Sn(e):t===`vocacional`?Cn(e):t===`tutores`?wn(e):t===`usuarios`?Tt(e):t===`contenido`?Dt(e):t===`auditoria`?At(e):t===`configuracion`?Mt(e):Ht(e):z.dashboardError?`
+  `}function Bt(e,t){return e?t===`grupos`?Jt(e):t===`alumnos`?Yt(e):t===`examen`?Xt(e):t===`materias`?en(e):t===`asistencia`?tn(e):t===`pagos`?fn(e):t===`tareas`?bn(e):t===`actividad`?xn(e):t===`vocacional`?Sn(e):t===`tutores`?Cn(e):t===`usuarios`?Tt(e):t===`contenido`?Dt(e):t===`auditoria`?At(e):t===`configuracion`?Mt(e):Ht(e):z.dashboardError?`
         <article class="card wide">
           <span class="card-label">Panel</span>
           <h2>No se pudo cargar</h2>
@@ -1178,7 +1178,7 @@ npm run dev</code></pre>
             <span class="card-label">Score del grupo</span>
             <h2 class="score-value">${r} <span class="score-den">/ 100</span></h2>
           </div>
-          ${Nr(r,{mini:!0})}
+          ${Mr(r,{mini:!0})}
         </div>
         <p class="dash-hint">Promedio del grupo: 50 % avance de unidades + 50 % precisión en ejercicios.</p>
         ${n.length?`
@@ -1189,7 +1189,7 @@ npm run dev</code></pre>
                     <strong>${V(e.name)}</strong>
                     <small>${V(e.code)} · ⚡ ${e.xp} XP · 📚 ${e.units_done}/${e.units_total} unidades · ${e.accuracy==null?`sin precisión`:`🎯 ${Math.round(e.accuracy)}%`} · faltas: ${e.absences}</small>
                   </span>
-                  ${Nr(t,{mini:!0,hidden:!0})}
+                  ${Mr(t,{mini:!0,hidden:!0})}
                 </button>
               `}).join(``)}
           </div>
@@ -1339,7 +1339,7 @@ npm run dev</code></pre>
             <div class="student-card-body">
               <div class="student-card-head">
                 <div class="avatar-big">${V((e.full_name||`A`).slice(0,1).toUpperCase())}</div>
-                ${Nr(r,{mini:!0})}
+                ${Mr(r,{mini:!0})}
               </div>
               <div class="student-card-copy">
                 <strong>${V(e.full_name)}</strong>
@@ -1357,67 +1357,104 @@ npm run dev</code></pre>
         `}).join(``)}
     </div>
 
-    ${Qt(e)}
+    ${Zt(e)}
   `:`
       <div class="section-title"><div><span class="card-label">Alumnos</span><h2>Grupo</h2></div></div>
       <article class="card wide"><p class="empty-state">Todavía no hay alumnos. Da de alta al primero aquí abajo.</p></article>
-      ${Qt(e)}
-    `}function Xt(e){let t=Array.isArray(z.examAnalytics)?z.examAnalytics:[],n=Number(z.examPassingScore)||70,r=!!z.examAnalytics,i=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`},a=e=>e?.sessionId?e.status===`in_progress`?`in_progress`:e.score==null?`cancelled`:Number(e.score)>=n?`passed`:`failed`:`not_started`,o=e=>t.filter(t=>a(t)===e).length,s=t.filter(e=>[`passed`,`failed`].includes(a(e))&&e.score!=null),c=s.length?(s.reduce((e,t)=>e+Number(t.score),0)/s.length).toFixed(1):`—`,l=s.length?Math.round(o(`passed`)/s.length*100):null,u=new Map;for(let e of t)if([`passed`,`failed`].includes(a(e)))for(let t of e.topics||[]){let e=u.get(t.sectionKey)||{sectionKey:t.sectionKey,sectionTitle:t.sectionTitle,correct:0,total:0,students:0,need:0};e.correct+=Number(t.correct)||0,e.total+=Number(t.total)||0,e.students+=1,(e.total?Math.round(e.correct/e.total*100):0)<n&&(e.need+=1),u.set(t.sectionKey,e)}let d=[...u.values()].map(e=>({...e,accuracy:e.total?Math.round(e.correct/e.total*100):0})).sort((e,t)=>e.accuracy-t.accuracy),f={passed:{label:`Aprobado`,tone:`success`,icon:`✓`},failed:{label:`Reprobado`,tone:`danger`,icon:`✗`},in_progress:{label:`En curso`,tone:`pill-blue`,icon:`⏳`},cancelled:{label:`Cancelado`,tone:`pill-amber`,icon:`⚠️`},not_started:{label:`Sin presentar`,tone:``,icon:`—`}};return`
-    <section class="exam-analytics" id="exam-analytics">
-      <div class="section-title tight">
-        <div>
-          <span class="card-label">Analítica</span>
-          <h2>Estado y temas por reforzar · Español</h2>
-          <p class="muted">Abre cualquier examen calificado para ver qué temas falló cada alumno y cómo subir su calificación.</p>
+      ${Zt(e)}
+    `}function Xt(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=!!(e.settings||[]).find(e=>e.key===`final_exam_spanish_enabled`)?.value,i=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0);t.filter(e=>e.status===`completed`),t.filter(e=>e.status===`in_progress`);let a=e=>{let t=[i,Math.max(0,Number(e)||0)].filter(e=>e>0);return t.length?Math.min(...t):0},o=e=>Number(e)>0?Number(e):`∞`,s=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`},c=[{subjectId:`espanol`,subjectName:`Español`,exams:[{id:`final`,label:`Examen final`,title:`Español`,color:`var(--subject-espanol)`,icon:`E`,enabled:r,enabledLabel:r?`Disponible`:`Desactivado`,description:`Preguntas de opción múltiple sobre todo lo visto en el curso.`,stats:[{value:`13`,label:`secciones`},{value:`136`,label:`preguntas`},{value:`—`,label:`minutos`}],preview:!0,guide:!0},{id:`lectura`,label:`Examen`,title:`Lectura y comprensión`,color:`#7c6cff`,icon:`L`,enabled:!0,enabledLabel:`Disponible`,description:`5 lecturas completas y 30 preguntas de comprensión.`,stats:[{value:`5`,label:`secciones`},{value:`30`,label:`preguntas`},{value:`60`,label:`minutos`}],link:`./lectura-examen.html`,cta:`Contestar examen`}]}],l=Array.isArray(z.examAnalytics)?z.examAnalytics:[],u=e=>l.filter(t=>t.kind===e),d=e=>`
+    <div class="exam-config-grid">
+      <div class="exam-global-box">
+        <div class="exam-policy-head">
+          <span class="exam-policy-icon" aria-hidden="true">🌐</span>
+          <div><strong>Límite global</strong><small>Se aplica a todos los grupos</small></div>
         </div>
+        <div class="exam-policy-control">
+          <label class="field">
+            <span>Intentos permitidos</span>
+            <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${i}" inputmode="numeric">
+          </label>
+          <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
+        </div>
+        <p class="group-exam-note">Ahora: <strong>${o(i)}</strong> ${i===1?`intento global`:`intentos globales`}.</p>
+      </div>
+      <div class="exam-groups-box">
+        <div class="exam-policy-head">
+          <span class="exam-policy-icon" aria-hidden="true">👥</span>
+          <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
+        </div>
+        ${n.length?`
+          <div class="exam-group-list">
+            ${n.map(e=>{let t=(e.students||[]).length,n=a(e.max_attempts);return`
+                <div class="exam-group-row">
+                  <div class="exam-group-info">
+                    <strong>${V(e.name)}</strong>
+                    <small>${t} ${t===1?`alumno`:`alumnos`} · Efectivo: <strong>${o(n)}</strong></small>
+                  </div>
+                  <div class="exam-group-actions">
+                    <label class="field">
+                      <span>Intentos</span>
+                      <input type="number" min="0" max="999" step="1" data-group-attempts-value="${V(e.id)}" value="${Math.max(0,Number(e.max_attempts)||0)}" inputmode="numeric">
+                    </label>
+                    <button class="btn ghost" type="button" data-save-group-attempts="${V(e.id)}">Guardar</button>
+                  </div>
+                </div>
+              `}).join(``)}
+          </div>
+        `:`<p class="empty-state">Todavía no hay grupos que configurar.</p>`}
+      </div>
+    </div>
+  `,f=e=>{let t=u(e.id),n=Number(z.examPassingScore)||70,r=e=>e?.sessionId?e.status===`in_progress`?`in_progress`:e.score==null?`cancelled`:Number(e.score)>=n?`passed`:`failed`:`not_started`,i=e=>t.filter(t=>r(t)===e).length,a=t.filter(e=>[`passed`,`failed`].includes(r(e))&&e.score!=null),o=a.length?(a.reduce((e,t)=>e+Number(t.score),0)/a.length).toFixed(1):`—`,c=a.length?Math.round(i(`passed`)/a.length*100):null,l={passed:{label:`Aprobado`,tone:`success`,icon:`✓`},failed:{label:`Reprobado`,tone:`danger`,icon:`✗`},in_progress:{label:`En curso`,tone:`pill-blue`,icon:`⏳`},cancelled:{label:`Cancelado`,tone:`pill-amber`,icon:`⚠️`},not_started:{label:`Sin presentar`,tone:``,icon:`—`}},d=new Map;for(let e of t)if([`passed`,`failed`].includes(r(e)))for(let t of e.topics||[]){let e=d.get(t.sectionKey)||{sectionKey:t.sectionKey,sectionTitle:t.sectionTitle,correct:0,total:0,students:0,need:0};e.correct+=Number(t.correct)||0,e.total+=Number(t.total)||0,e.students+=1,(e.total?Math.round(e.correct/e.total*100):0)<n&&(e.need+=1),d.set(t.sectionKey,e)}let f=[...d.values()].map(e=>({...e,accuracy:e.total?Math.round(e.correct/e.total*100):0})).sort((e,t)=>e.accuracy-t.accuracy);return`
+      <div class="exam-detail-head">
         <div class="exam-passing-control" role="group" aria-label="Mínimo aprobatorio">
+          <span class="muted" style="margin-right:6px">Mínimo aprobatorio:</span>
           ${[60,70,80].map(e=>`
             <button type="button" class="exam-passing-btn ${n===e?`active`:``}" data-exam-passing="${e}">${e}%</button>
           `).join(``)}
         </div>
       </div>
 
-      <div class="dash-stats exam-kpis">
+      <div class="dash-stats exam-kpis" style="margin-top:12px">
         <article class="stat-card stat-green">
           <div class="stat-top"><span class="stat-label">Aprobados</span><span class="stat-icon" aria-hidden="true">✓</span></div>
-          <div class="stat-num">${o(`passed`)}</div>
-          <p class="stat-note">${l==null?`Sin evaluados`:`${l}% de evaluados`}</p>
+          <div class="stat-num">${i(`passed`)}</div>
+          <p class="stat-note">${c==null?`Sin evaluados`:`${c}% de evaluados`}</p>
         </article>
         <article class="stat-card stat-red">
           <div class="stat-top"><span class="stat-label">Reprobados</span><span class="stat-icon" aria-hidden="true">✗</span></div>
-          <div class="stat-num">${o(`failed`)}</div>
+          <div class="stat-num">${i(`failed`)}</div>
           <p class="stat-note">Menor a ${n}%</p>
         </article>
         <article class="stat-card stat-blue">
           <div class="stat-top"><span class="stat-label">En curso ahora</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
-          <div class="stat-num">${o(`in_progress`)}</div>
+          <div class="stat-num">${i(`in_progress`)}</div>
           <p class="stat-note">Contestando</p>
         </article>
         <article class="stat-card stat-amber">
           <div class="stat-top"><span class="stat-label">Sin presentar</span><span class="stat-icon" aria-hidden="true">—</span></div>
-          <div class="stat-num">${o(`not_started`)}</div>
+          <div class="stat-num">${i(`not_started`)}</div>
           <p class="stat-note">De ${t.length} alumnos</p>
         </article>
         <article class="stat-card stat-violet">
           <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
-          <div class="stat-num">${c===`—`?`—`:`${c}%`}</div>
-          <p class="stat-note">${s.length} calificados</p>
+          <div class="stat-num">${o===`—`?`—`:`${o}%`}</div>
+          <p class="stat-note">${a.length} calificados</p>
         </article>
         <article class="stat-card stat-info">
           <div class="stat-top"><span class="stat-label">Cancelados</span><span class="stat-icon" aria-hidden="true">⚠️</span></div>
-          <div class="stat-num">${o(`cancelled`)}</div>
+          <div class="stat-num">${i(`cancelled`)}</div>
           <p class="stat-note">Por salida / límite</p>
         </article>
       </div>
 
-      ${d.length?`
-      <article class="card wide">
+      ${f.length?`
+      <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar en Español</h2></div>
+          <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar</h2></div>
           <span class="pill info">Ordenados del dominio más bajo al más alto</span>
         </div>
         <div class="exam-topic-grid">
-          ${d.map(e=>{let t=e.accuracy<n?`danger`:e.accuracy<85?`warning`:`success`;return`
+          ${f.map(e=>{let t=e.accuracy<n?`danger`:e.accuracy<85?`warning`:`success`;return`
               <div class="exam-topic-card">
                 <div class="exam-topic-head">
                   <strong>${V(e.sectionTitle)}</strong>
@@ -1431,307 +1468,155 @@ npm run dev</code></pre>
               </div>
             `}).join(``)}
         </div>
-      </article>
-      `:`<article class="card wide"><p class="empty-state">Aún no hay exámenes calificados con desglose por tema.</p></article>`}
+      </div>
+      `:`<div class="card wide" style="margin-top:14px"><p class="empty-state">Aún no hay exámenes calificados con desglose por tema.</p></div>`}
 
-      <article class="card wide">
+      <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Detalle por alumno</span><h2>Estado y temas a reforzar</h2></div>
+          <div><span class="card-label">Detalle por alumno</span><h2>Calificaciones, tiempos y reforzamiento</h2></div>
         </div>
-        ${r?t.length?`
+        ${t.length?`
           <div class="exam-student-list">
-            ${t.map(e=>{let t=a(e),r=f[t],o=(e.topics||[]).map(e=>({...e,accuracy:e.total?Math.round(Number(e.correct)/Number(e.total)*100):0})).filter(e=>e.accuracy<n).sort((e,t)=>e.accuracy-t.accuracy),s=e.score==null?``:`${Number(e.score).toFixed(1)}%`;return`
+            ${t.map(e=>{let t=r(e),i=l[t],a=(e.topics||[]).map(e=>({...e,accuracy:e.total?Math.round(Number(e.correct)/Number(e.total)*100):0})).filter(e=>e.accuracy<n).sort((e,t)=>e.accuracy-t.accuracy),o=[...e.sectionTimes||[]].filter(e=>Number(e.durationMs)>0).sort((e,t)=>Number(t.durationMs)-Number(e.durationMs)).slice(0,2),c=e.score==null?``:`${Number(e.score).toFixed(1)}%`;return`
                 <details class="exam-student-row">
                   <summary>
-                    <span class="exam-student-status ${r.tone}" aria-hidden="true">${r.icon}</span>
+                    <span class="exam-student-status ${i.tone}" aria-hidden="true">${i.icon}</span>
                     <span class="exam-student-main">
                       <strong>${V(e.studentName||`Alumno`)}</strong>
-                      <small>${V(e.studentCode||`—`)} · ${V(e.groupName||`Sin grupo`)}${e.status===`completed`&&e.score!=null?` · ${e.correctAnswers}/${e.totalQuestions} aciertos · ${i(e.durationMs)}`:e.status===`in_progress`?` · ${e.answeredQuestions??0}/${e.totalQuestions??`—`} respondidas`:``}</small>
+                      <small>${V(e.studentCode||`—`)} · ${V(e.groupName||`Sin grupo`)}${e.status===`completed`&&e.score!=null?` · ${e.correctAnswers}/${e.totalQuestions} aciertos · ⏱ ${s(e.durationMs)}`:e.status===`in_progress`?` · ${e.answeredQuestions??0}/${e.totalQuestions??`—`} respondidas`:``}</small>
                     </span>
-                    <span class="pill ${r.tone}">${r.label}${s?` · ${s}`:``}</span>
+                    <span class="pill ${i.tone}">${i.label}${c?` · ${c}`:``}</span>
                   </summary>
-                  ${o.length?`
-                    <div class="exam-student-topics">
-                      <span class="card-label">Reforzar</span>
-                      <div class="exam-topic-chips">
-                        ${o.map(e=>`
-                          <span class="exam-topic-chip ${e.accuracy<70?`danger`:`warning`}">
-                            ${V(e.sectionTitle)} (${e.accuracy}%)
-                          </span>
-                        `).join(``)}
+                  <div class="exam-student-detail">
+                    ${a.length?`
+                      <div class="exam-student-topics">
+                        <span class="card-label">Temas a reforzar</span>
+                        <div class="exam-topic-chips">
+                          ${a.map(e=>`
+                            <span class="exam-topic-chip ${e.accuracy<70?`danger`:`warning`}">
+                              ${V(e.sectionTitle)} (${e.accuracy}%)
+                            </span>
+                          `).join(``)}
+                        </div>
                       </div>
-                    </div>
-                  `:`<div class="exam-student-topics"><span class="card-label">Sin temas por reforzar</span></div>`}
+                    `:`<div class="exam-student-topics"><span class="card-label">Sin temas por reforzar</span></div>`}
+                    ${o.length?`
+                      <div class="exam-student-topics">
+                        <span class="card-label">⏱ Dónde se tardó más</span>
+                        <div class="exam-topic-chips">
+                          ${o.map(e=>`
+                            <span class="exam-topic-chip info">
+                              ${V(e.sectionTitle)} (${s(e.durationMs)})
+                            </span>
+                          `).join(``)}
+                        </div>
+                      </div>
+                    `:``}
+                  </div>
                 </details>
               `}).join(``)}
           </div>
-        `:`<p class="empty-state">No hay alumnos en tus grupos todavía.</p>`:`<p class="empty-state">Cargando analítica…</p>`}
+        `:`<p class="empty-state">No hay alumnos en tus grupos todavía.</p>`}
+      </div>
+    `},p=e=>{let r=u(e.id);return`
+      <div class="exam-per-student-list">
+        ${n.flatMap(e=>(e.students||[]).map(t=>({student:t,groupName:e.name,groupAttempts:Math.max(0,Number(e.max_attempts)||0)}))).map(({student:e,groupName:n,groupAttempts:i})=>{r.find(t=>t.studentId===e.id);let s=t.filter(t=>t.student_id===e.id&&t.status===`completed`).length,c=a(i),l=c===0||s<c;return`
+            <div class="exam-per-student-row">
+              <div class="exam-per-student-main">
+                <strong>${V(e.full_name||`Alumno`)}</strong>
+                <small>${V(e.student_code||`—`)} · ${V(n)}</small>
+              </div>
+              <span class="pill ${l?`success`:``}">${l?`Puede contestar`:`Intentos agotados`}</span>
+              <div class="exam-per-student-fields">
+                <label class="field"><span>Intentos usados</span><input type="number" disabled value="${s}"></label>
+                <label class="field"><span>Límite (grupo)</span><input type="number" disabled value="${o(c)}"></label>
+              </div>
+            </div>
+          `}).join(``)}
+      </div>
+    `},m=c.map((e,t)=>{let n=z.examSubjectOpen===e.subjectId;return`
+      <article class="card wide exam-subject">
+        <button class="exam-subject-head" type="button" data-exam-subject-toggle="${V(e.subjectId)}" aria-expanded="${n?`true`:`false`}">
+          <span class="exam-subject-avatar" style="background:${V(e.exams[0]?.color||`var(--brand)`)}">${V(String(e.subjectName).trim().slice(0,1).toUpperCase())}</span>
+          <span class="exam-subject-copy">
+            <span class="card-label">Materia ${t+1}</span>
+            <h3>${V(e.subjectName)}</h3>
+            <small>${e.exams.length} ${e.exams.length===1?`examen`:`exámenes`} · ${e.exams.filter(e=>e.enabled).length} activo(s)</small>
+          </span>
+          <span class="exam-subject-chev ${n?`open`:``}" aria-hidden="true">▾</span>
+        </button>
+        ${n?`
+        <div class="exam-subject-body">
+          ${e.exams.map(t=>{let n=z.examOpen===`${e.subjectId}:${t.id}`,r=u(t.id).filter(e=>e.status===`completed`).length,i=z.examRulesOpen===`${e.subjectId}:${t.id}`;return`
+              <div class="exam-unit-card">
+                <button class="exam-unit-head" type="button" data-exam-toggle="${V(e.subjectId)}:${V(t.id)}" aria-expanded="${n?`true`:`false`}">
+                  <span class="exam-ref-icon" style="background:${V(t.color)}">${V(t.icon)}</span>
+                  <span class="exam-unit-copy">
+                    <span class="card-label">${V(t.label)}</span>
+                    <h3>${V(t.title)}</h3>
+                    <small>${V(t.stats.map(e=>`${e.value} ${e.label}`).join(` · `))}</small>
+                  </span>
+                  <span class="exam-unit-side">
+                    <span class="pill ${t.enabled?`success`:``}">${V(t.enabledLabel)}</span>
+                    ${r?`<span class="pill info">${r} ${r===1?`resultado`:`resultados`}</span>`:``}
+                  </span>
+                  <span class="exam-subject-chev ${n?`open`:``}" aria-hidden="true">▾</span>
+                </button>
+                ${n?`
+                <div class="exam-unit-body">
+                  <div class="exam-unit-actions">
+                    ${t.preview?`<button class="btn ghost" type="button" data-preview-final-exam>Vista previa del banco</button>`:``}
+                    ${t.link?`<a class="btn ghost" href="${V(t.link)}" target="_blank" rel="noopener">Abrir examen →</a>`:``}
+                    ${t.guide?`<a class="btn ghost" href="${y}" target="_blank" rel="noopener">Guía de estudio</a>`:``}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <div class="exam-unit-section-head">
+                      <span class="card-label">Configuración</span>
+                      <h4>Intentos de este examen</h4>
+                    </div>
+                    ${d(t)}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <button class="exam-unit-section-head toggle" type="button" data-exam-rules-toggle="${V(e.subjectId)}:${V(t.id)}" aria-expanded="${i?`true`:`false`}">
+                      <span>
+                        <span class="card-label">Reglas por alumno</span>
+                        <h4>${i?`Excepciones individuales`:`Aplicar excepciones individuales`}</h4>
+                      </span>
+                      <span class="exam-rules-switch ${i?`on`:``}" aria-hidden="true"><span></span></span>
+                    </button>
+                    ${i?`<div style="margin-top:12px">${p(t)}</div>`:`<p class="muted" style="margin-top:8px"><small>Desactivado: todos los alumnos heredan las reglas del grupo. Actívalo para ajustar alumnos en lo individual.</small></p>`}
+                  </div>
+
+                  <div class="exam-unit-section">
+                    <div class="exam-unit-section-head">
+                      <span class="card-label">Resultados</span>
+                      <h4>Calificaciones y reforzamiento de este examen</h4>
+                    </div>
+                    ${f(t)}
+                  </div>
+                </div>
+                `:``}
+              </div>
+            `}).join(``)}
+        </div>
+        `:``}
       </article>
-    </section>
-  `}function Zt(e){let t=Array.isArray(e.examSessions)?e.examSessions:[],n=Array.isArray(e.groups)?e.groups:[],r=!!(e.settings||[]).find(e=>e.key===`final_exam_spanish_enabled`)?.value,i=Math.max(0,Number((e.settings||[]).find(e=>e.key===`final_exam_spanish_max_attempts`)?.value??e.globalMaxAttempts)||0),a=t.filter(e=>e.status===`completed`),o=t.filter(e=>e.status===`in_progress`),s=a.filter(e=>Number.isFinite(Number(e.score))),c=s.length?(s.reduce((e,t)=>e+Number(t.score),0)/s.length).toFixed(2):`—`,l=e=>{let t=[i,Math.max(0,Number(e)||0)].filter(e=>e>0);return t.length?Math.min(...t):0},u=e=>Number(e)>0?Number(e):`∞`,d=e=>e?new Date(e).toLocaleString(`es-MX`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`—`,f=e=>{let t=Math.max(0,Math.round(Number(e||0)/1e3));return`${String(Math.floor(t/60)).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`};return`
+    `}).join(``);return`
     ${Vt()}
 
     <div class="section-title">
       <div>
-        <span class="card-label">Evaluación</span>
-        <h2>Exámenes finales por materia</h2>
-        <p class="muted" style="margin-top:4px">Cada materia tiene sus propios intentos, tiempo y reglas de permanencia. Así lo ven tus alumnos.</p>
+        <span class="card-label">Evaluación por materias</span>
+        <h2>Exámenes finales</h2>
+        <p class="muted" style="margin-top:4px">Despliega una materia para ver sus exámenes, configurar intentos y revisar calificaciones, reforzamiento y tiempos por alumno.</p>
       </div>
-      <div class="section-title-actions">
-        <span class="pill violet">🛡 Modo examen supervisado</span>
-        <span class="pill ${a.length?`success`:``}">${a.length} ${a.length===1?`resultado`:`resultados`}</span>
-        <button class="btn ghost" type="button" data-preview-final-exam>Vista previa del examen →</button>
-      </div>
+      <span class="pill violet">🛡 Modo examen supervisado</span>
     </div>
 
-    <div class="exam-cards-grid" style="margin-top:0">
-      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
-        <div style="height:6px;background:var(--subject-espanol)"></div>
-        <div style="padding:22px 22px 20px">
-          <div class="exam-ref-head">
-            <div class="exam-ref-identity">
-              <span class="exam-ref-icon" style="background:var(--subject-espanol)">E</span>
-              <div>
-                <span class="card-label">Examen final</span>
-                <h3 class="exam-ref-title">Español</h3>
-              </div>
-            </div>
-            <span class="pill ${r?`success`:``}">${r?`Disponible`:`Desactivado`}</span>
-          </div>
-          <p class="muted" style="margin-top:16px">Preguntas de opción múltiple sobre todo lo visto en el curso. ${i>0?`${i} ${i===1?`intento`:`intentos`} permitidos.`:`Sin límite de intentos.`} Los resultados y tiempos de cada alumno aparecen abajo.</p>
-          <div class="exam-ref-stats">
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">13</div><div class="exam-ref-stat-label">secciones</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">136</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">—</div><div class="exam-ref-stat-label">minutos</div></div>
-          </div>
-          <div class="exam-ref-footer">
-            <div class="exam-attempts-note">
-              <strong>${a.length} ${a.length===1?`resultado`:`resultados`} · ${o.length} en curso</strong>
-              <small>Pantalla completa · Aviso si el alumno sale de la pantalla</small>
-            </div>
-            <div class="exam-card-buttons">
-              <button class="btn primary" type="button" data-preview-final-exam>Abrir vista previa →</button>
-              <a class="btn ghost" href="${y}" target="_blank" rel="noopener">Guía</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
-        <div style="height:6px;background:#7c6cff"></div>
-        <div style="padding:22px 22px 20px">
-          <div class="exam-ref-head">
-            <div class="exam-ref-identity">
-              <span class="exam-ref-icon" style="background:#7c6cff">L</span>
-              <div>
-                <span class="card-label">Examen final</span>
-                <h3 class="exam-ref-title">Lectura y comprensión</h3>
-              </div>
-            </div>
-            <span class="pill success">Disponible</span>
-          </div>
-          <p class="muted" style="margin-top:16px">5 lecturas completas y 30 preguntas de comprensión. Las respuestas y el resultado de cada alumno quedan registrados y aparecen abajo en resultados.</p>
-          <div class="exam-ref-stats">
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">5</div><div class="exam-ref-stat-label">secciones</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
-            <div class="exam-ref-stat"><div class="exam-ref-stat-value">60</div><div class="exam-ref-stat-label">minutos</div></div>
-          </div>
-          <div class="exam-ref-footer">
-            <div class="exam-attempts-note">
-              <strong>Aprobado · Visible para alumnos</strong>
-              <small>Registro por sesión con puntaje en el panel</small>
-            </div>
-            <div class="exam-card-buttons">
-              <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    ${Xt(e)}
-
-    <div class="dash-stats exam-stats">
-      <article class="stat-card stat-blue">
-        <div class="stat-top"><span class="stat-label">Sesiones</span><span class="stat-icon" aria-hidden="true">📋</span></div>
-        <div class="stat-num">${t.length}</div>
-        <p class="stat-note">Incluye sesiones terminadas y en curso.</p>
-      </article>      <article class="stat-card stat-green">
-        <div class="stat-top"><span class="stat-label">Terminadas</span><span class="stat-icon" aria-hidden="true">✅</span></div>
-        <div class="stat-num">${a.length}</div>
-        <p class="stat-note">Con puntaje calculado en el servidor.</p>
-      </article>
-      <article class="stat-card stat-violet">
-        <div class="stat-top"><span class="stat-label">Promedio</span><span class="stat-icon" aria-hidden="true">📈</span></div>
-        <div class="stat-num">${c}${c===`—`?``:` %`}</div>
-        <p class="stat-note">Solo alumnos que terminaron el examen.</p>
-      </article>
-      <article class="stat-card stat-amber">
-        <div class="stat-top"><span class="stat-label">En curso</span><span class="stat-icon" aria-hidden="true">⏳</span></div>
-        <div class="stat-num">${o.length}</div>
-        <p class="stat-note">${t[0]?`Última sesión: ${V(d(t[0].started_at))}`:`Todavía sin actividad.`}</p>
-      </article>
-    </div>
-
-    <article class="card wide exam-policy-card">
-      <div class="card-heading card-heading-center">
-        <div>
-          <span class="card-label">Configuración</span>
-          <h2>Intentos permitidos</h2>
-        </div>
-        <span class="pill info">Se aplica el menor entre global y grupo</span>
-      </div>
-      <p class="dash-hint">El tope global aplica a todos los alumnos; cada grupo puede tener uno menor.</p>
-      <div class="exam-config-grid">
-        <div class="exam-global-box">
-          <div class="exam-policy-head">
-            <span class="exam-policy-icon" aria-hidden="true">🌐</span>
-            <div><strong>Límite global</strong><small>Todos los grupos</small></div>
-          </div>
-          <div class="exam-policy-control">
-            <label class="field">
-              <span>Intentos permitidos</span>
-              <input type="number" min="0" max="999" step="1" data-global-attempts-value value="${i}" inputmode="numeric">
-            </label>
-            <button class="btn primary" type="button" data-save-global-attempts>Guardar límite</button>
-          </div>
-          <p class="group-exam-note">Ahora: <strong>${u(i)}</strong> ${i===1?`intento global`:`intentos globales`}.</p>
-          <ul class="exam-policy-help">
-            <li><span aria-hidden="true">♾️</span> Usa <strong>0</strong> para no limitar.</li>
-            <li><span aria-hidden="true">⚖️</span> Se aplica el menor entre el tope global y el del grupo.</li>
-            <li><span aria-hidden="true">⏳</span> Las sesiones en curso no consumen intentos.</li>
-          </ul>
-        </div>
-
-        <div class="exam-groups-box">
-          <div class="exam-policy-head">
-            <span class="exam-policy-icon" aria-hidden="true">👥</span>
-            <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
-          </div>
-          ${n.length?`
-            <div class="exam-group-list">
-              ${n.map(e=>{let t=(e.students||[]).length,n=l(e.max_attempts);return`
-                  <div class="exam-group-row">
-                    <div class="exam-group-info">
-                      <strong>${V(e.name)}</strong>
-                      <small>${t} ${t===1?`alumno`:`alumnos`} · Efectivo: <strong>${u(n)}</strong></small>
-                    </div>
-                    <div class="exam-group-actions">
-                      <label class="field">
-                        <span>Intentos</span>
-                        <input type="number" min="0" max="999" step="1" data-group-attempts-value="${V(e.id)}" value="${Math.max(0,Number(e.max_attempts)||0)}" inputmode="numeric">
-                      </label>
-                      <button class="btn ghost" type="button" data-save-group-attempts="${V(e.id)}">Guardar</button>
-                    </div>
-                  </div>
-                `}).join(``)}
-            </div>
-          `:`<p class="empty-state">Todavía no hay grupos que configurar.</p>`}
-        </div>
-      </div>
-    </article>
-
-    <article class="card wide lec-draft-card">
-      <div class="exam-card-head">
-        <div class="exam-card-identity">
-          <span class="exam-card-icon lec-draft-icon" aria-hidden="true">📖</span>
-          <div>
-            <span class="card-label">Aprobado · Segundo examen de Español</span>
-            <h2>Lectura y comprensión</h2>
-          </div>
-        </div>
-        <div class="exam-card-pills">
-          <span class="pill violet">5 lecturas largas</span>
-          <span class="pill info">30 preguntas</span>
-          <span class="pill success">Disponible para alumnos</span>
-        </div>
-      </div>
-      <p class="muted">Un cuento, un texto de divulgación, un artículo de opinión, una crónica y un texto cultural, con 6 preguntas por lectura. Cada reactivo incluye su clave y explicación para revisión docente.</p>
-      <div class="exam-facts">
-        <div><strong>5</strong><small>lecturas completas</small></div>
-        <div><strong>30</strong><small>preguntas con clave</small></div>
-        <div><strong>60</strong><small>minutos sugeridos</small></div>
-      </div>
-      <div class="row exam-card-actions">
-        <div class="exam-attempts-note">
-          <strong>Aprobado y visible para alumnos</strong>
-          <small>Registro por sesión con puntaje en el panel. Cualquier cambio de intentos aquí sustituye únicamente ese valor para el alumno seleccionado.</small>
-        </div>
-        <div class="exam-card-buttons">
-          <a class="btn primary" href="./lectura-examen.html" target="_blank" rel="noopener">Abrir examen →</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card wide exam-per-student-card">
-      <div class="card-heading">
-        <div>
-          <span class="card-label">Excepciones individuales</span>
-          <h2>Reglas por alumno</h2>
-          <p class="muted">Cualquier cambio aquí sustituye únicamente ese valor para el alumno seleccionado.</p>
-        </div>
-        <span class="pill violet">👤 Acceso individual</span>
-      </div>
-      ${n.length?`
-        <div class="exam-per-student-list">
-          ${n.flatMap(e=>(e.students||[]).map(t=>({student:t,groupName:e.name,groupAttempts:Math.max(0,Number(e.max_attempts)||0)}))).map(({student:e,groupName:n,groupAttempts:r})=>{let i=t.filter(t=>t.student_id===e.id).filter(e=>e.status===`completed`).length,a=l(r),o=a===0||i<a;return`
-              <div class="exam-per-student-row">
-                <div class="exam-per-student-main">
-                  <strong>${V(e.full_name||`Alumno`)}</strong>
-                  <small>${V(e.student_code||`—`)} · ${V(n)}</small>
-                </div>
-                <span class="pill ${o?`success`:``}">${o?`Puede contestar`:`Intentos agotados`}</span>
-                <div class="exam-per-student-fields">
-                  <label class="field"><span>Intentos usados</span><input type="number" disabled value="${i}"></label>
-                  <label class="field"><span>Límite (grupo)</span><input type="number" disabled value="${u(a)}"></label>
-                </div>
-              </div>
-            `}).join(``)}
-        </div>
-      `:`<p class="empty-state">Todavía no hay alumnos en tus grupos.</p>`}
-    </article>
-
-    <article class="card wide exam-results-card">
-      <div class="card-heading card-heading-center">
-        <div>
-          <span class="card-label">Detalle</span>
-          <h2>Resultados por alumno</h2>
-        </div>
-        <span class="pill ${t.length?``:`pill-amber`}">${t.length} ${t.length===1?`sesión`:`sesiones`}</span>
-      </div>
-      ${t.length?`
-        <div class="exam-result-list">
-          ${t.map(e=>{let t=e.status===`completed`,n=Number(e.score);return`
-              <div class="exam-result-row">
-                <span class="exam-result-icon ${t?`done`:`pending`}" aria-hidden="true">${t?`🎓`:`⏳`}</span>
-                <div class="exam-result-copy">
-                  <strong>${V(e.student_name||`Alumno`)}</strong>
-                  <small>
-                    <span class="pill ${e.kind===`reading`?`violet`:`info`}" style="padding:2px 8px;font-size:10px">${V(e.exam_label||`Examen`)}</span>
-                    · <span class="student-code">${V(e.student_code||`—`)}</span>
-                    · ${V(e.group_name||`Sin grupo`)}
-                    · ${t?`${Number(e.correct_answers)}/${Number(e.total_questions)} aciertos`:`${Number(e.answered_questions||0)} respondidas`}
-                    · ⏱ ${f(e.duration_ms)}
-                    · ${V(d(e.started_at))}
-                  </small>
-                </div>
-                <span class="pill ${t?`success`:`pill-amber`}">${t&&Number.isFinite(n)?`${n.toFixed(2)} %`:`En curso`}</span>
-              </div>
-            `}).join(``)}
-        </div>
-      `:`<p class="empty-state">Todavía no hay sesiones del examen. Cuando un alumno lo conteste, el resultado aparecerá aquí con aciertos, tiempo y puntaje.</p>`}
-    </article>
-
-    <article class="card wide exam-vocational">
-      <span class="exam-vocational-icon" aria-hidden="true">🧭</span>
-      <div>
-        <span class="card-label">Orientación vocacional</span>
-        <h2>Test oficial y taller ampliado</h2>
-        <p class="muted">El test vocacional oficial se consulta en la ficha de cada alumno, dentro de la pestaña <strong>Alumnos</strong>. El taller ampliado vive en su propia página, <a href="./vocacional.html">Taller vocacional →</a>; sus respuestas (RIASEC y checklist) permanecen en el dispositivo de quien lo usa y no se guardan en la base.</p>
-        <a class="btn ghost" href="./vocacional.html">Abrir taller vocacional →</a>
-      </div>
-    </article>
-  `}function Qt(e){let t=e.groups||[],n=e.kind===`admin`;return`
+    ${m}
+  `}function Zt(e){let t=e.groups||[],n=e.kind===`admin`;return`
     <article class="card wide create-student-card">
       <div class="card-heading">
         <div><span class="card-label">Alta</span><h2>Nuevo alumno</h2></div>
@@ -1806,9 +1691,9 @@ npm run dev</code></pre>
         </form>
       </details>
 
-      ${$t(z.studentInvitation)}
+      ${Qt(z.studentInvitation)}
     </article>
-  `}function $t(e){return e?`
+  `}function Qt(e){return e?`
     <div class="answer-box correct" data-student-invitation>
       <strong>Invitación para ${V(e.fullName)}</strong>
       <p>Comparte este enlace con el alumno o su tutor. Vence en 72 h y solo funciona una vez.</p>
@@ -1822,7 +1707,7 @@ npm run dev</code></pre>
       </div>
       <p><small>Usuario: ${V(e.username)} · Matrícula: ${V(e.studentCode)} · Vence: ${V(e.expiresAtLabel)}</small></p>
     </div>
-  `:``}function en(e,t){let n=(e.publishedUnits||[]).find(e=>e.id===t);return n?.versions?.length?n.versions[0].id:``}function tn(e){let t=e.board||[],n=e.groups||[],r=n.some(e=>e.id===z.subjectsGroupId)?z.subjectsGroupId:n[0]?.id||null,i=e.students||[],a=new Map;for(let t of e.assignments||[])t.group_id===r&&(a.has(t.unit_id)||a.set(t.unit_id,t));let o=e.terms||[],s=t.reduce((e,t)=>e+(t.units||[]).length,0),c=t.reduce((e,t)=>e+(t.assessments||[]).length,0),l=n.find(e=>e.id===r);return t.length?`
+  `:``}function $t(e,t){let n=(e.publishedUnits||[]).find(e=>e.id===t);return n?.versions?.length?n.versions[0].id:``}function en(e){let t=e.board||[],n=e.groups||[],r=n.some(e=>e.id===z.subjectsGroupId)?z.subjectsGroupId:n[0]?.id||null,i=e.students||[],a=new Map;for(let t of e.assignments||[])t.group_id===r&&(a.has(t.unit_id)||a.set(t.unit_id,t));let o=e.terms||[],s=t.reduce((e,t)=>e+(t.units||[]).length,0),c=t.reduce((e,t)=>e+(t.assessments||[]).length,0),l=n.find(e=>e.id===r);return t.length?`
     <div class="section-title">
       <div>
         <span class="card-label">Materias</span>
@@ -1866,7 +1751,7 @@ npm run dev</code></pre>
                   <span class="pill">${n.length}</span>
                 </div>
                 <div class="unit-list">
-                  ${n.map(t=>{let n=a.get(t.id),o=t.students||[],s=i.filter(e=>e.group_id===r),c=(n?.overrides||[]).filter(e=>e.status===`closed`).length,l=Math.max(0,s.length-c),u=en(e,t.id);return`
+                  ${n.map(t=>{let n=a.get(t.id),o=t.students||[],s=i.filter(e=>e.group_id===r),c=(n?.overrides||[]).filter(e=>e.status===`closed`).length,l=Math.max(0,s.length-c),u=$t(e,t.id);return`
                       <div class="board-unit">
                         <span class="unit-number">U${String(t.num).padStart(2,`0`)}</span>
                         <div class="unit-main">
@@ -1954,7 +1839,7 @@ npm run dev</code></pre>
   `:`
       <div class="section-title"><div><span class="card-label">Materias</span><h2>Contenido</h2></div></div>
       <article class="card wide"><p class="empty-state">Aún no hay materias activas con contenido.</p></article>
-    `}function nn(e){let t=e.groups||[],n=e.students||[];return t.length?`
+    `}function tn(e){let t=e.groups||[],n=e.students||[];return t.length?`
     <div class="section-title">
       <div>
         <span class="card-label">Asistencia</span>
@@ -2016,13 +1901,13 @@ npm run dev</code></pre>
   `:`
       <div class="section-title"><div><span class="card-label">Asistencia</span><h2>Grupos</h2></div></div>
       <article class="card wide"><p class="empty-state">No tienes grupos asignados.</p></article>
-    `}async function rn(){let e=z.dashboard;if(!e||z.staffTab!==`asistencia`)return;let n=e.groups||[],r=e.students||[],i=n.map(e=>e.id);if(!i.length)return;let a=()=>({present:0,late:0,excused:0,absent:0,total:0});try{let{data:e,error:o}=await t.from(`attendance_sessions`).select(`id,group_id,session_date`).in(`group_id`,i).order(`session_date`,{ascending:!1}).limit(2e3);if(o)throw o;let s=new Map,c=new Map,l=new Map;for(let t of e||[]){s.set(t.id,t.group_id),c.set(t.group_id,(c.get(t.group_id)||0)+1);let e=l.get(t.group_id);(!e||String(t.session_date)>String(e))&&l.set(t.group_id,t.session_date)}let u=new Map(i.map(e=>[e,a()])),d=[...s.keys()];if(d.length){let{data:e,error:n}=await t.from(`attendance`).select(`session_id,status`).in(`session_id`,d);if(n)throw n;for(let t of e||[]){let e=s.get(t.session_id),n=u.get(e);n&&n[t.status]!=null&&(n[t.status]+=1,n.total+=1)}}if(z.staffTab!==`asistencia`)return;let f=(e,t)=>new Map([...B.querySelectorAll(e)].map(e=>[e.dataset[t],e])),p=f(`[data-attendance-group-meta]`,`attendanceGroupMeta`),m=f(`[data-attendance-group-summary]`,`attendanceGroupSummary`),h=e=>e.total?Math.round((e.present+e.late)*100/e.total):null,g=a(),_=0;for(let e of n){let t=u.get(e.id)||a(),n=r.filter(t=>t.group_id===e.id),i=c.get(e.id)||0,o=l.get(e.id),s=h(t);_+=i,g.present+=t.present,g.late+=t.late,g.excused+=t.excused,g.absent+=t.absent,g.total+=t.total;let d=p.get(e.id);d&&(d.textContent=`${n.length} ${n.length===1?`alumno`:`alumnos`} · ${i} ${i===1?`sesión`:`sesiones`}${o?` · Última: ${J(String(o).slice(0,10))}`:` · Sin registros`}`);let f=m.get(e.id);f&&(f.innerHTML=s===null?`<span class="pill">Sin registros todavía</span>`:`
+    `}async function nn(){let e=z.dashboard;if(!e||z.staffTab!==`asistencia`)return;let n=e.groups||[],r=e.students||[],i=n.map(e=>e.id);if(!i.length)return;let a=()=>({present:0,late:0,excused:0,absent:0,total:0});try{let{data:e,error:o}=await t.from(`attendance_sessions`).select(`id,group_id,session_date`).in(`group_id`,i).order(`session_date`,{ascending:!1}).limit(2e3);if(o)throw o;let s=new Map,c=new Map,l=new Map;for(let t of e||[]){s.set(t.id,t.group_id),c.set(t.group_id,(c.get(t.group_id)||0)+1);let e=l.get(t.group_id);(!e||String(t.session_date)>String(e))&&l.set(t.group_id,t.session_date)}let u=new Map(i.map(e=>[e,a()])),d=[...s.keys()];if(d.length){let{data:e,error:n}=await t.from(`attendance`).select(`session_id,status`).in(`session_id`,d);if(n)throw n;for(let t of e||[]){let e=s.get(t.session_id),n=u.get(e);n&&n[t.status]!=null&&(n[t.status]+=1,n.total+=1)}}if(z.staffTab!==`asistencia`)return;let f=(e,t)=>new Map([...B.querySelectorAll(e)].map(e=>[e.dataset[t],e])),p=f(`[data-attendance-group-meta]`,`attendanceGroupMeta`),m=f(`[data-attendance-group-summary]`,`attendanceGroupSummary`),h=e=>e.total?Math.round((e.present+e.late)*100/e.total):null,g=a(),_=0;for(let e of n){let t=u.get(e.id)||a(),n=r.filter(t=>t.group_id===e.id),i=c.get(e.id)||0,o=l.get(e.id),s=h(t);_+=i,g.present+=t.present,g.late+=t.late,g.excused+=t.excused,g.absent+=t.absent,g.total+=t.total;let d=p.get(e.id);d&&(d.textContent=`${n.length} ${n.length===1?`alumno`:`alumnos`} · ${i} ${i===1?`sesión`:`sesiones`}${o?` · Última: ${J(String(o).slice(0,10))}`:` · Sin registros`}`);let f=m.get(e.id);f&&(f.innerHTML=s===null?`<span class="pill">Sin registros todavía</span>`:`
             <span class="pill ${s>=80?`success`:s>=60?`warning`:`danger`}">📊 ${s}% asistencia</span>
             <span class="pill pill-green">✅ ${t.present} presentes</span>
             <span class="pill pill-amber">⏰ ${t.late} tarde</span>
             <span class="pill pill-blue">✳️ ${t.excused} justificadas</span>
             <span class="pill pill-red">❌ ${t.absent} faltas</span>
-          `)}let v=(e,t)=>{let n=B.querySelector(e);n&&(n.textContent=t)},y=h(g);v(`[data-attendance-global-rate]`,y===null?`—`:`${y}%`),v(`[data-attendance-global-absent]`,String(g.absent)),v(`[data-attendance-global-excused]`,String(g.excused)),v(`[data-attendance-global-sessions]`,String(_))}catch{}}var an={semanal:`Semanal`,quincenal:`Quincenal`,mensual:`Mensual`,contado:`Contado`,beca:`Beca`,otro:`Otro`},on={efectivo:`Efectivo`,transferencia:`Transferencia`,tarjeta:`Tarjeta`,otro:`Otro`};function sn(e,t){return(t||[]).filter(t=>t.student_id===e&&t.status!==`voided`)}function cn(e,t){return sn(e,t).reduce((e,t)=>e+Number(t.amount||0),0)}function ln(e,t){return sn(e,t).slice().sort((e,t)=>String(t.paid_at).localeCompare(String(e.paid_at)))[0]||null}function X(e){return Number(e||0).toLocaleString(`es-MX`,{style:`currency`,currency:`MXN`})}function Z(e){return e.toISOString().slice(0,10)}function un(e,t){if(![`semanal`,`quincenal`,`mensual`].includes(e))return null;let n=new Date(`${t||Z(new Date)}T00:00:00Z`);if(Number.isNaN(n.getTime()))return null;let r=n.getUTCFullYear(),i=n.getUTCMonth();if(e===`mensual`)return{start:Z(new Date(Date.UTC(r,i,1))),end:Z(new Date(Date.UTC(r,i+1,0)))};if(e===`quincenal`)return n.getUTCDate()<=15?{start:Z(new Date(Date.UTC(r,i,1))),end:Z(new Date(Date.UTC(r,i,15)))}:{start:Z(new Date(Date.UTC(r,i,16))),end:Z(new Date(Date.UTC(r,i+1,0)))};let a=(n.getUTCDay()+6)%7,o=new Date(Date.UTC(r,i,n.getUTCDate()-a)),s=new Date(Date.UTC(o.getUTCFullYear(),o.getUTCMonth(),o.getUTCDate()+6));return{start:Z(o),end:Z(s)}}function dn(e){return e===`voided`?`Anulado`:e===`partial`?`Parcial`:`Pagado`}function fn(e){return{"al corriente":`Al corriente`,parcial:`Pago parcial`,pendiente:`Pendiente`,vencido:`Vencido`,beca:`Beca`,manual:`Plan manual`,"sin cuota":`Sin cuota`}[e]||`Pendiente`}function pn(e){let t=e.students||[],n=e.billingByStudent||new Map,r=e.billingStatusByStudent||new Map,i=e.payments||[],a=Math.max(1,Math.ceil(i.length/we)),o=Math.min(Math.max(1,z.paymentsPage),a),s=i.slice((o-1)*we,o*we),c=new Date,l=`${c.getFullYear()}-${String(c.getMonth()+1).padStart(2,`0`)}`,u=i.filter(e=>e.status!==`voided`),d=i.length-u.length,f=u.filter(e=>String(e.paid_at||``).slice(0,7)===l),p=f.reduce((e,t)=>e+Number(t.amount||0),0),m=u.reduce((e,t)=>e+Number(t.amount||0),0),h=t.filter(e=>n.has(e.id)).length;return`
+          `)}let v=(e,t)=>{let n=B.querySelector(e);n&&(n.textContent=t)},y=h(g);v(`[data-attendance-global-rate]`,y===null?`—`:`${y}%`),v(`[data-attendance-global-absent]`,String(g.absent)),v(`[data-attendance-global-excused]`,String(g.excused)),v(`[data-attendance-global-sessions]`,String(_))}catch{}}var rn={semanal:`Semanal`,quincenal:`Quincenal`,mensual:`Mensual`,contado:`Contado`,beca:`Beca`,otro:`Otro`},an={efectivo:`Efectivo`,transferencia:`Transferencia`,tarjeta:`Tarjeta`,otro:`Otro`};function on(e,t){return(t||[]).filter(t=>t.student_id===e&&t.status!==`voided`)}function sn(e,t){return on(e,t).reduce((e,t)=>e+Number(t.amount||0),0)}function cn(e,t){return on(e,t).slice().sort((e,t)=>String(t.paid_at).localeCompare(String(e.paid_at)))[0]||null}function X(e){return Number(e||0).toLocaleString(`es-MX`,{style:`currency`,currency:`MXN`})}function Z(e){return e.toISOString().slice(0,10)}function ln(e,t){if(![`semanal`,`quincenal`,`mensual`].includes(e))return null;let n=new Date(`${t||Z(new Date)}T00:00:00Z`);if(Number.isNaN(n.getTime()))return null;let r=n.getUTCFullYear(),i=n.getUTCMonth();if(e===`mensual`)return{start:Z(new Date(Date.UTC(r,i,1))),end:Z(new Date(Date.UTC(r,i+1,0)))};if(e===`quincenal`)return n.getUTCDate()<=15?{start:Z(new Date(Date.UTC(r,i,1))),end:Z(new Date(Date.UTC(r,i,15)))}:{start:Z(new Date(Date.UTC(r,i,16))),end:Z(new Date(Date.UTC(r,i+1,0)))};let a=(n.getUTCDay()+6)%7,o=new Date(Date.UTC(r,i,n.getUTCDate()-a)),s=new Date(Date.UTC(o.getUTCFullYear(),o.getUTCMonth(),o.getUTCDate()+6));return{start:Z(o),end:Z(s)}}function un(e){return e===`voided`?`Anulado`:e===`partial`?`Parcial`:`Pagado`}function dn(e){return{"al corriente":`Al corriente`,parcial:`Pago parcial`,pendiente:`Pendiente`,vencido:`Vencido`,beca:`Beca`,manual:`Plan manual`,"sin cuota":`Sin cuota`}[e]||`Pendiente`}function fn(e){let t=e.students||[],n=e.billingByStudent||new Map,r=e.billingStatusByStudent||new Map,i=e.payments||[],a=Math.max(1,Math.ceil(i.length/we)),o=Math.min(Math.max(1,z.paymentsPage),a),s=i.slice((o-1)*we,o*we),c=new Date,l=`${c.getFullYear()}-${String(c.getMonth()+1).padStart(2,`0`)}`,u=i.filter(e=>e.status!==`voided`),d=i.length-u.length,f=u.filter(e=>String(e.paid_at||``).slice(0,7)===l),p=f.reduce((e,t)=>e+Number(t.amount||0),0),m=u.reduce((e,t)=>e+Number(t.amount||0),0),h=t.filter(e=>n.has(e.id)).length;return`
     <div class="section-title">
       <div>
         <span class="card-label">Finanzas</span>
@@ -2067,7 +1952,7 @@ npm run dev</code></pre>
       </div>
       ${t.length?`
         <div class="pay-board">
-          ${t.map(e=>{let t=n.get(e.id)||{},a=r.get(e.id)||{},o=t.plan||a.plan||`mensual`,s=cn(e.id,i),c=ln(e.id,i),l=(e.full_name||`A`).trim().slice(0,1).toUpperCase(),u=a.period_start?{start:a.period_start,end:a.period_end}:un(o),d=a.balance==null?null:Number(a.balance),f=d==null?`is-none`:d>0?`is-debt`:d<0?`is-credit`:`is-even`,p=d==null?`Sin datos`:d>0?`Por pagar`:d<0?`A favor`:`Al corriente`,m=a.paid==null?null:Number(a.paid),h=c?String(c.paid_at).slice(0,10):a.last_paid_at?String(a.last_paid_at).slice(0,10):null,g=t.fee||a.fee;return`
+          ${t.map(e=>{let t=n.get(e.id)||{},a=r.get(e.id)||{},o=t.plan||a.plan||`mensual`,s=sn(e.id,i),c=cn(e.id,i),l=(e.full_name||`A`).trim().slice(0,1).toUpperCase(),u=a.period_start?{start:a.period_start,end:a.period_end}:ln(o),d=a.balance==null?null:Number(a.balance),f=d==null?`is-none`:d>0?`is-debt`:d<0?`is-credit`:`is-even`,p=d==null?`Sin datos`:d>0?`Por pagar`:d<0?`A favor`:`Al corriente`,m=a.paid==null?null:Number(a.paid),h=c?String(c.paid_at).slice(0,10):a.last_paid_at?String(a.last_paid_at).slice(0,10):null,g=t.fee||a.fee;return`
               <article class="pay-card">
                 <div class="pay-card-head">
                   <span class="pay-avatar" aria-hidden="true">${V(l)}</span>
@@ -2075,7 +1960,7 @@ npm run dev</code></pre>
                     <strong>${V(e.full_name)}</strong>
                     <small>${V(e.student_code||``)}${e.group_name?` · ${V(e.group_name)}`:``}</small>
                   </div>
-                  <span class="pill ${n.has(e.id)?``:`pill-amber`}">${n.has(e.id)?V(an[o]||o):`Sin plan`}</span>
+                  <span class="pill ${n.has(e.id)?``:`pill-amber`}">${n.has(e.id)?V(rn[o]||o):`Sin plan`}</span>
                 </div>
                 <p class="pay-card-period">📆 Periodo: ${u&&u.start?`${V(J(u.start))} – ${V(J(u.end))}`:`Sin periodo definido`}</p>
                 <div class="pay-balance ${f}">
@@ -2096,7 +1981,7 @@ npm run dev</code></pre>
                   </div>
                   <div class="pay-metric">
                     <span class="card-label">Estado</span>
-                    <strong class="${a.status===`al corriente`||a.status===`beca`?`pay-good`:`pay-last`}">${V(fn(a.status))}</strong>
+                    <strong class="${a.status===`al corriente`||a.status===`beca`?`pay-good`:`pay-last`}">${V(dn(a.status))}</strong>
                   </div>
                   <div class="pay-metric">
                     <span class="card-label">Último pago</span>
@@ -2122,16 +2007,16 @@ npm run dev</code></pre>
         </div>
       </div>
       ${i.length?`
-        ${$n({total:i.length,page:o,target:`payments`})}
+        ${Qn({total:i.length,page:o,target:`payments`})}
         <ul class="data-list pay-list">
           ${s.map(e=>`
               <li>
                 <div>
                   <strong>${V(t.find(t=>t.id===e.student_id)?.full_name||`Alumno`)}${e.receipt_no?` · ${V(e.receipt_no)}`:``}</strong>
-                  <small>${V(J(String(e.paid_at).slice(0,10)))} · ${V(on[e.method]||e.method)}${e.period_start?` · ${V(J(e.period_start))}–${V(J(e.period_end))}`:e.period?` · ${V(e.period)}`:``}${e.status===`voided`&&e.void_reason?` · Motivo: ${V(e.void_reason)}`:``}</small>
+                  <small>${V(J(String(e.paid_at).slice(0,10)))} · ${V(an[e.method]||e.method)}${e.period_start?` · ${V(J(e.period_start))}–${V(J(e.period_end))}`:e.period?` · ${V(e.period)}`:``}${e.status===`voided`&&e.void_reason?` · Motivo: ${V(e.void_reason)}`:``}</small>
                 </div>
                 <div class="pay-history-actions">
-                  <span class="pill ${e.status===`voided`?`pill-amber`:`success`}">${X(e.amount)} · ${V(dn(e.status))}</span>
+                  <span class="pill ${e.status===`voided`?`pill-amber`:`success`}">${X(e.amount)} · ${V(un(e.status))}</span>
                   <button class="btn ghost" data-receipt-payment="${V(e.id)}" aria-label="Descargar recibo ${V(e.receipt_no||e.id)}">Recibo</button>
                   ${e.status===`voided`?``:`<button class="btn ghost" data-void-payment="${V(e.id)}">Anular</button>`}
                 </div>
@@ -2140,7 +2025,7 @@ npm run dev</code></pre>
         </ul>
       `:`<p class="empty-state">Aún no hay pagos registrados. Usa "Registrar pago" en cada alumno.</p>`}
     </article>
-  `}function mn(){let e=z.payDialog;if(!e)return``;let t=z.dashboard,n=(t?.students||[]).find(t=>t.id===e.studentId),r=(t?.billingByStudent||new Map).get(e.studentId)||{},i=new Date().toISOString().slice(0,10),a=(n?.full_name||`A`).trim().slice(0,1).toUpperCase(),o=e.mode===`plan`;return`
+  `}function pn(){let e=z.payDialog;if(!e)return``;let t=z.dashboard,n=(t?.students||[]).find(t=>t.id===e.studentId),r=(t?.billingByStudent||new Map).get(e.studentId)||{},i=new Date().toISOString().slice(0,10),a=(n?.full_name||`A`).trim().slice(0,1).toUpperCase(),o=e.mode===`plan`;return`
     <div class="unit-assign-overlay" data-pay-overlay>
       <section class="unit-assign-dialog pay-dialog" role="dialog" aria-modal="true" aria-labelledby="pay-title">
         <button type="button" class="ficha-close" data-pay-close aria-label="Cerrar">✕</button>
@@ -2150,14 +2035,14 @@ npm run dev</code></pre>
           <div class="pay-who">
             <span class="card-label">${o?`Plan de pago`:`Registrar pago`}</span>
             <h2 id="pay-title">${V(n?.full_name||`Alumno`)}</h2>
-            <p class="muted">${V(n?.student_code||``)}${n?.group_name?` · ${V(n.group_name)}`:``}${!o&&r.plan?` · Plan ${V(an[r.plan]||r.plan)}`:``}</p>
+            <p class="muted">${V(n?.student_code||``)}${n?.group_name?` · ${V(n.group_name)}`:``}${!o&&r.plan?` · Plan ${V(rn[r.plan]||r.plan)}`:``}</p>
           </div>
         </header>
 
         <form class="form pay-form" data-pay-form>
           ${o?`
             <div class="pay-plan-grid">
-              ${Object.entries(an).map(([e,t])=>`
+              ${Object.entries(rn).map(([e,t])=>`
                 <button type="button" class="pay-plan-option ${(r.plan||`mensual`)===e?`selected`:``}" data-pay-plan="${e}">
                   ${V(t)}
                 </button>
@@ -2187,7 +2072,7 @@ npm run dev</code></pre>
             <div class="field">
               <span>Método</span>
               <div class="pay-method-grid">
-                ${Object.entries(on).map(([e,t],n)=>`
+                ${Object.entries(an).map(([e,t],n)=>`
                   <button type="button" class="pay-method-option ${n===0?`selected`:``}" data-pay-method="${e}">
                     ${V(t)}
                   </button>
@@ -2214,7 +2099,7 @@ npm run dev</code></pre>
         </form>
       </section>
     </div>
-  `}function hn(e,t){z.payDialog={studentId:e,mode:t,escHandler:null},gn()}function gn(){document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),z.payDialog?.escHandler&&(z.payDialog.escHandler(),z.payDialog.escHandler=null);let e=mn();if(!e){document.body.classList.remove(`unit-assign-open`);return}document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`);let t=document.querySelector(`[data-pay-overlay]`),n=()=>_n();t.querySelectorAll(`[data-pay-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),z.payDialog.escHandler=Ue(t,n);let r=t.querySelector(`[data-pay-form]`);r&&r.addEventListener(`submit`,e=>bn(e,r)),t.querySelectorAll(`[data-pay-method]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-method]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="method"]`);n&&(n.value=e.dataset.payMethod)})}),t.querySelectorAll(`[data-pay-plan]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-plan]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="plan"]`);n&&(n.value=e.dataset.payPlan)})}),requestAnimationFrame(()=>{t.querySelector(`[data-pay-close]`)?.focus()})}function _n(){z.payDialog?.escHandler&&z.payDialog.escHandler(),z.payDialog=null,document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function vn(e){let n=e.dataset.voidPayment;if(!n||e.disabled)return;let r=window.prompt(`Motivo de la anulación (mínimo 3 caracteres):`,``);if(r===null)return;let i=r.trim();if(i.length<3){H(`Escribe un motivo de al menos 3 caracteres para anular el pago.`);return}e.disabled=!0,e.textContent=`Anulando…`;let{error:a}=await t.rpc(`app_void_payment`,{p_payment_id:n,p_reason:i});a?(H(a.message||`No se pudo anular el pago.`),e.disabled=!1,e.textContent=`Anular`):(U(`Pago anulado. El historial conserva el registro y el motivo.`),await K(z.profile))}function yn(e){let t=(z.dashboard?.payments||[]).find(t=>t.id===e);if(!t){H(`No se encontró el pago para generar el recibo.`);return}let n=(z.dashboard?.students||[]).find(e=>e.id===t.student_id),r=(z.dashboard?.billingByStudent||new Map).get(t.student_id)||{};v({id:t.id,receipt_no:t.receipt_no,paid_at:J(String(t.paid_at||``).slice(0,10)),amount:X(t.amount),method:on[t.method]||t.method||`—`,period_start:t.period_start?J(t.period_start):``,period_end:t.period_end?J(t.period_end):``,period:t.period,status:t.status,student_name:n?.full_name||`Alumno`,student_code:n?.student_code||``,group_name:n?.group_name||``,plan:an[r.plan]||r.plan||``,void_reason:t.void_reason||``}),U(t.status===`voided`?`Recibo descargado. El documento marca el pago como anulado.`:`Recibo descargado.`)}async function bn(e,n){e.preventDefault();let r=z.payDialog;if(!r)return;let i=new FormData(n),a=n.querySelector(`button[type="submit"]`),o=n.querySelector(`[data-pay-error]`);a&&(a.disabled=!0);try{if(r.mode===`plan`){let e=String(i.get(`fee`)||``).trim(),{error:n}=await t.from(`student_billing`).upsert({student_id:r.studentId,plan:String(i.get(`plan`)||`mensual`),fee:e?Number(e):null,notes:String(i.get(`notes`)||``).trim()||null,updated_by:z.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`student_id`});if(n)throw n;_n(),U(`Plan de pago guardado.`)}else{let e=Number(i.get(`amount`));if(!e||e<=0)throw Error(`Escribe un monto válido.`);let n=String(i.get(`paid_at`)||Z(new Date)),a=un(((z.dashboard?.billingByStudent||new Map).get(r.studentId)||{}).plan||`mensual`,n),{error:o}=await t.from(`payments`).insert({student_id:r.studentId,amount:e,paid_at:n,method:String(i.get(`method`)||`efectivo`),period:String(i.get(`period`)||``).trim()||null,notes:String(i.get(`notes`)||``).trim()||null,period_start:a?.start||null,period_end:a?.end||null,idempotency_key:crypto.randomUUID(),recorded_by:z.profile?.id??null});if(o)throw o.code===`23505`||/duplicad|idéntico/i.test(o.message||``)?Error(`Ya existe un pago idéntico para ese periodo. Revisa el historial antes de registrarlo otra vez.`):o;_n(),U(`Pago registrado con folio.`)}await K(z.profile)}catch(e){a&&(a.disabled=!1),o&&(o.hidden=!1,o.textContent=e?.message||`No se pudo guardar.`)}}function xn(e){let t=e.tasks||[],n=e.groups||[],r=e.board||[],i=e.publishedUnits||e.units||[],a={pending:`Pendiente`,submitted:`Entregada`,late:`Tarde`},o=e=>{if(!e.due_at)return`Sin fecha`;let t=new Date(e.due_at),n=t.getTime()<Date.now()&&(e.submissions||[]).some(e=>e.status===`pending`),r=t.toLocaleDateString(`es-MX`,{day:`2-digit`,month:`short`});return n?`Venció ${r}`:`Entrega ${r}`},s={submissions:0,delivered:0,pending:0};for(let e of t){let t=e.submissions||[];s.submissions+=t.length,s.delivered+=t.filter(e=>e.status===`submitted`||e.status===`late`).length}s.pending=Math.max(0,s.submissions-s.delivered);let c=s.submissions?Math.round(s.delivered*100/s.submissions):null;return`
+  `}function mn(e,t){z.payDialog={studentId:e,mode:t,escHandler:null},hn()}function hn(){document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),z.payDialog?.escHandler&&(z.payDialog.escHandler(),z.payDialog.escHandler=null);let e=pn();if(!e){document.body.classList.remove(`unit-assign-open`);return}document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`);let t=document.querySelector(`[data-pay-overlay]`),n=()=>gn();t.querySelectorAll(`[data-pay-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),z.payDialog.escHandler=Ue(t,n);let r=t.querySelector(`[data-pay-form]`);r&&r.addEventListener(`submit`,e=>yn(e,r)),t.querySelectorAll(`[data-pay-method]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-method]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="method"]`);n&&(n.value=e.dataset.payMethod)})}),t.querySelectorAll(`[data-pay-plan]`).forEach(e=>{e.addEventListener(`click`,()=>{t.querySelectorAll(`[data-pay-plan]`).forEach(e=>e.classList.remove(`selected`)),e.classList.add(`selected`);let n=r?.querySelector(`input[name="plan"]`);n&&(n.value=e.dataset.payPlan)})}),requestAnimationFrame(()=>{t.querySelector(`[data-pay-close]`)?.focus()})}function gn(){z.payDialog?.escHandler&&z.payDialog.escHandler(),z.payDialog=null,document.querySelectorAll(`[data-pay-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function _n(e){let n=e.dataset.voidPayment;if(!n||e.disabled)return;let r=window.prompt(`Motivo de la anulación (mínimo 3 caracteres):`,``);if(r===null)return;let i=r.trim();if(i.length<3){H(`Escribe un motivo de al menos 3 caracteres para anular el pago.`);return}e.disabled=!0,e.textContent=`Anulando…`;let{error:a}=await t.rpc(`app_void_payment`,{p_payment_id:n,p_reason:i});a?(H(a.message||`No se pudo anular el pago.`),e.disabled=!1,e.textContent=`Anular`):(U(`Pago anulado. El historial conserva el registro y el motivo.`),await K(z.profile))}function vn(e){let t=(z.dashboard?.payments||[]).find(t=>t.id===e);if(!t){H(`No se encontró el pago para generar el recibo.`);return}let n=(z.dashboard?.students||[]).find(e=>e.id===t.student_id),r=(z.dashboard?.billingByStudent||new Map).get(t.student_id)||{};v({id:t.id,receipt_no:t.receipt_no,paid_at:J(String(t.paid_at||``).slice(0,10)),amount:X(t.amount),method:an[t.method]||t.method||`—`,period_start:t.period_start?J(t.period_start):``,period_end:t.period_end?J(t.period_end):``,period:t.period,status:t.status,student_name:n?.full_name||`Alumno`,student_code:n?.student_code||``,group_name:n?.group_name||``,plan:rn[r.plan]||r.plan||``,void_reason:t.void_reason||``}),U(t.status===`voided`?`Recibo descargado. El documento marca el pago como anulado.`:`Recibo descargado.`)}async function yn(e,n){e.preventDefault();let r=z.payDialog;if(!r)return;let i=new FormData(n),a=n.querySelector(`button[type="submit"]`),o=n.querySelector(`[data-pay-error]`);a&&(a.disabled=!0);try{if(r.mode===`plan`){let e=String(i.get(`fee`)||``).trim(),{error:n}=await t.from(`student_billing`).upsert({student_id:r.studentId,plan:String(i.get(`plan`)||`mensual`),fee:e?Number(e):null,notes:String(i.get(`notes`)||``).trim()||null,updated_by:z.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`student_id`});if(n)throw n;gn(),U(`Plan de pago guardado.`)}else{let e=Number(i.get(`amount`));if(!e||e<=0)throw Error(`Escribe un monto válido.`);let n=String(i.get(`paid_at`)||Z(new Date)),a=ln(((z.dashboard?.billingByStudent||new Map).get(r.studentId)||{}).plan||`mensual`,n),{error:o}=await t.from(`payments`).insert({student_id:r.studentId,amount:e,paid_at:n,method:String(i.get(`method`)||`efectivo`),period:String(i.get(`period`)||``).trim()||null,notes:String(i.get(`notes`)||``).trim()||null,period_start:a?.start||null,period_end:a?.end||null,idempotency_key:crypto.randomUUID(),recorded_by:z.profile?.id??null});if(o)throw o.code===`23505`||/duplicad|idéntico/i.test(o.message||``)?Error(`Ya existe un pago idéntico para ese periodo. Revisa el historial antes de registrarlo otra vez.`):o;gn(),U(`Pago registrado con folio.`)}await K(z.profile)}catch(e){a&&(a.disabled=!1),o&&(o.hidden=!1,o.textContent=e?.message||`No se pudo guardar.`)}}function bn(e){let t=e.tasks||[],n=e.groups||[],r=e.board||[],i=e.publishedUnits||e.units||[],a={pending:`Pendiente`,submitted:`Entregada`,late:`Tarde`},o=e=>{if(!e.due_at)return`Sin fecha`;let t=new Date(e.due_at),n=t.getTime()<Date.now()&&(e.submissions||[]).some(e=>e.status===`pending`),r=t.toLocaleDateString(`es-MX`,{day:`2-digit`,month:`short`});return n?`Venció ${r}`:`Entrega ${r}`},s={submissions:0,delivered:0,pending:0};for(let e of t){let t=e.submissions||[];s.submissions+=t.length,s.delivered+=t.filter(e=>e.status===`submitted`||e.status===`late`).length}s.pending=Math.max(0,s.submissions-s.delivered);let c=s.submissions?Math.round(s.delivered*100/s.submissions):null;return`
     <div class="section-title">
       <div>
         <span class="card-label">Tareas</span>
@@ -2337,7 +2222,7 @@ npm run dev</code></pre>
           </article>
         `}).join(``):`<article class="card wide"><p class="empty-state">Aún no hay tareas. Crea la primera arriba.</p></article>`}
     </div>
-  `}function Sn(e){let t=e.activity||[],n=[[`todo`,`Todo`],[`ejercicio`,`Ejercicios`],[`unidad`,`Unidades`],[`tarea`,`Tareas`],[`calificacion`,`Calificaciones`],[`observacion`,`Observaciones`]],r=Object.fromEntries(n.slice(1)),i={ejercicio:0,unidad:0,tarea:0,calificacion:0,observacion:0};for(let e of t)i[e.kind]!=null&&(i[e.kind]+=1);return`
+  `}function xn(e){let t=e.activity||[],n=[[`todo`,`Todo`],[`ejercicio`,`Ejercicios`],[`unidad`,`Unidades`],[`tarea`,`Tareas`],[`calificacion`,`Calificaciones`],[`observacion`,`Observaciones`]],r=Object.fromEntries(n.slice(1)),i={ejercicio:0,unidad:0,tarea:0,calificacion:0,observacion:0};for(let e of t)i[e.kind]!=null&&(i[e.kind]+=1);return`
     <div class="section-title">
       <div>
         <span class="card-label">Actividad</span>
@@ -2405,7 +2290,7 @@ npm run dev</code></pre>
         `).join(``):`<p class="empty-state">Todavía no hay actividad registrada. En cuanto haya ejercicios, entregas o calificaciones aparecerán aquí.</p>`}
       </div>
     </article>
-  `}function Cn(e){let t=z.profile,n=jn(t,`vocational`),r=!!n?.completed_at,i=+!!n?.personality_result;return`
+  `}function Sn(e){let t=z.profile,n=An(t,`vocational`),r=!!n?.completed_at,i=+!!n?.personality_result;return`
     ${Vt()}
 
     <div class="section-title">
@@ -2456,7 +2341,7 @@ npm run dev</code></pre>
         <p class="empty-state">Realiza el test vocacional para ver tus resultados aquí. También puedes abrir el taller completo desde el botón de arriba.</p>
       </article>
     `}
-  `}function wn(e){let t=e.students||[],n=t.reduce((e,t)=>e+(t.guardians||[]).length,0),r=t.filter(e=>!(e.guardians||[]).length).length,i=t.length?Math.round((t.length-r)*100/t.length):null;return`
+  `}function Cn(e){let t=e.students||[],n=t.reduce((e,t)=>e+(t.guardians||[]).length,0),r=t.filter(e=>!(e.guardians||[]).length).length,i=t.length?Math.round((t.length-r)*100/t.length):null;return`
     <div class="section-title">
       <div>
         <span class="card-label">Tutores</span>
@@ -2536,7 +2421,7 @@ npm run dev</code></pre>
         </div>
       `:`<p class="empty-state">No hay alumnos. Da de alta primero.</p>`}
     </article>
-  `}var Tn={español:`var(--subject-espanol)`,espanol:`var(--subject-espanol)`,"lengua y comunicación":`var(--subject-espanol)`,"habilidad verbal":`var(--subject-verbal)`,"habilidad verbal y escrita":`var(--subject-verbal)`,matemáticas:`var(--subject-matematicas)`,matematicas:`var(--subject-matematicas)`,"habilidad matemática":`var(--subject-habmat)`,"habilidad matematica":`var(--subject-habmat)`};function En(e){return Tn[String(e||``).trim().toLowerCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g,``)]||`var(--brand)`}var Dn={espanol:`Español`,"habilidad-verbal":`Habilidad Verbal`,matematicas:`Matemáticas`,"habilidad-matematica":`Habilidad Matemática`};function On(e){let t=String(e||``).trim().toLowerCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g,``);return[`español`,`espanol`,`lengua y comunicación`].includes(t)?`espanol`:t.includes(`habilidad verbal`)?`habilidad-verbal`:[`matemáticas`,`matematicas`].includes(t)?`matematicas`:t.includes(`habilidad matemática`)||t.includes(`habilidad matematica`)?`habilidad-matematica`:t.replace(/\s+/g,`-`)}function kn(e){let t=new Map([[`all`,e.length]]);for(let n of e){let e=On(n.unit?.subject_name);t.set(e,(t.get(e)||0)+1)}return[`all`,...Array.from(t.keys()).filter(e=>e!==`all`)].map(e=>{let n=z.subjectFilter===e,r=e===`all`?`Todas`:Dn[e]||e;return`
+  `}var wn={español:`var(--subject-espanol)`,espanol:`var(--subject-espanol)`,"lengua y comunicación":`var(--subject-espanol)`,"habilidad verbal":`var(--subject-verbal)`,"habilidad verbal y escrita":`var(--subject-verbal)`,matemáticas:`var(--subject-matematicas)`,matematicas:`var(--subject-matematicas)`,"habilidad matemática":`var(--subject-habmat)`,"habilidad matematica":`var(--subject-habmat)`};function Tn(e){return wn[String(e||``).trim().toLowerCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g,``)]||`var(--brand)`}var En={espanol:`Español`,"habilidad-verbal":`Habilidad Verbal`,matematicas:`Matemáticas`,"habilidad-matematica":`Habilidad Matemática`};function Dn(e){let t=String(e||``).trim().toLowerCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g,``);return[`español`,`espanol`,`lengua y comunicación`].includes(t)?`espanol`:t.includes(`habilidad verbal`)?`habilidad-verbal`:[`matemáticas`,`matematicas`].includes(t)?`matematicas`:t.includes(`habilidad matemática`)||t.includes(`habilidad matematica`)?`habilidad-matematica`:t.replace(/\s+/g,`-`)}function On(e){let t=new Map([[`all`,e.length]]);for(let n of e){let e=Dn(n.unit?.subject_name);t.set(e,(t.get(e)||0)+1)}return[`all`,...Array.from(t.keys()).filter(e=>e!==`all`)].map(e=>{let n=z.subjectFilter===e,r=e===`all`?`Todas`:En[e]||e;return`
       <button
         type="button"
         role="tab"
@@ -2544,7 +2429,7 @@ npm run dev</code></pre>
         class="subject-filter-btn ${n?`active`:``}"
         data-subject-filter="${V(e)}"
       >${V(r)} · ${t.get(e)||0}</button>
-    `}).join(``)}function An(e){if(!e.student)return`
+    `}).join(``)}function kn(e){if(!e.student)return`
       <article class="card wide">
         <span class="card-label">Mi espacio</span>
         <h2>Sin expediente de alumno</h2>
@@ -2599,10 +2484,10 @@ npm run dev</code></pre>
 
       ${e.units.length?`
         <div class="subject-filter" role="tablist" aria-label="Filtrar unidades por materia">
-          ${kn(e.units)}
+          ${On(e.units)}
         </div>
         <div class="student-unit-grid">
-          ${e.units.filter(e=>z.subjectFilter===`all`||On(e.unit?.subject_name)===z.subjectFilter).map(e=>{let t=e.progress?.status||`not_started`,n=be[t]||`Sin empezar`,r=e.progress?.best_accuracy==null?null:Math.round(e.progress.best_accuracy),i=e.progress?.attempts_count||0,a=e.unit?.estimated_minutes,o=En(e.unit?.subject_name),s=t===`completed`||t===`mastered`;return`
+          ${e.units.filter(e=>z.subjectFilter===`all`||Dn(e.unit?.subject_name)===z.subjectFilter).map(e=>{let t=e.progress?.status||`not_started`,n=be[t]||`Sin empezar`,r=e.progress?.best_accuracy==null?null:Math.round(e.progress.best_accuracy),i=e.progress?.attempts_count||0,a=e.unit?.estimated_minutes,o=Tn(e.unit?.subject_name),s=t===`completed`||t===`mastered`;return`
                 <article class="student-unit-card" style="--accent:${o}">
                   <div class="student-unit-top">
                     <span class="student-unit-subject">${V(e.unit?.subject_name||`Materia`)}</span>
@@ -2650,8 +2535,8 @@ npm run dev</code></pre>
       </div>
     </section>
     ${a()}
-    ${Mn(e)}
-  `}function jn(e,t){let n=t===`personality`?e?.personality:e?.aptitude;return n&&typeof n==`object`?n:null}function Mn(e){let t=e.profile||{},n=jn(t,`personality`),r=jn(t,`vocational`),i=!!n?.completed_at,a=!!r?.completed_at,o=Array.isArray(t.interests)?t.interests:[],s=Array.isArray(t.aptitudes)?t.aptitudes:[],c=(Array.isArray(t.career_suggestions)?t.career_suggestions:[]).slice(0,3).map(e=>typeof e==`string`?e:e?.name).filter(Boolean);return`
+    ${jn(e)}
+  `}function An(e,t){let n=t===`personality`?e?.personality:e?.aptitude;return n&&typeof n==`object`?n:null}function jn(e){let t=e.profile||{},n=An(t,`personality`),r=An(t,`vocational`),i=!!n?.completed_at,a=!!r?.completed_at,o=Array.isArray(t.interests)?t.interests:[],s=Array.isArray(t.aptitudes)?t.aptitudes:[],c=(Array.isArray(t.career_suggestions)?t.career_suggestions:[]).slice(0,3).map(e=>typeof e==`string`?e:e?.name).filter(Boolean);return`
     <article class="card wide student-tests">
       <div class="card-heading">
         <div>
@@ -2713,7 +2598,7 @@ npm run dev</code></pre>
         </div>
       `:``}
     </article>
-  `}function Nn(e){let t={},n={};for(let r of je){let i=e[r.id];if(i==null)continue;let a=r.reverse?5-i:i+1;t[r.dim]=(t[r.dim]||0)+a,n[r.dim]=(n[r.dim]||0)+1}let r={};for(let e of Object.keys(Ae)){let i=n[e]||0,a=t[e]||0;r[e]=i?Math.max(0,Math.min(100,Math.round((a-i)/Math.max(1,i*4)*100))):0}return r}function Pn(e){let t=new Set,n={};for(let r of R){let i=Array.isArray(e[r.id])?e[r.id]:[];n[r.id]=i;for(let e of i){let n=r.options.find(t=>t.label===e);for(let e of n?.tags||[])t.add(e)}}let r=[...new Set([...e.series||[],...e.subjects||[],...e.activities||[]])],i=[...new Set(e.aptitudes||[])],a=[...new Set(e.workdays||[])],o=[...new Set(e.environment||[])],s=[...new Set(e.values||[])],c=[...new Set(e.future||[])],l={};for(let e of Ne)for(let t of e.tags)l[t]=(l[t]||0)+1;let u=Ne.map(e=>{let n=e.tags.filter(e=>t.has(e)),r=n.reduce((e,t)=>e+1/l[t],0);return{name:e.name,matches:n,weight:r}}).filter(e=>e.matches.length>0).sort((e,t)=>t.weight-e.weight||e.name.localeCompare(t.name)).slice(0,8),d=u[0]?.weight||1,f=u.map(e=>({name:e.name,score:Math.round(e.weight/d*100),matches:e.matches}));return{version:1,completed_at:new Date().toISOString(),interests:r,aptitudes:i,workdays:a,environment:o,values:s,future:c,tags:[...t],career_suggestions:f,career_choice:e.career_choice||null}}function Fn(e){return Object.entries(e).sort((e,t)=>t[1]-e[1]).slice(0,2).map(([e])=>e)}function In(e){return e.kind===`personality`?je.length:R.length+1}function Ln(e){return e.kind===`personality`?je[e.step]||null:R[e.step]||null}function Rn(e){if(e.kind===`personality`){let t=je[e.step];if(!t)return``;let n=e.answers[t.id];return`
+  `}function Mn(e){let t={},n={};for(let r of je){let i=e[r.id];if(i==null)continue;let a=r.reverse?5-i:i+1;t[r.dim]=(t[r.dim]||0)+a,n[r.dim]=(n[r.dim]||0)+1}let r={};for(let e of Object.keys(Ae)){let i=n[e]||0,a=t[e]||0;r[e]=i?Math.max(0,Math.min(100,Math.round((a-i)/Math.max(1,i*4)*100))):0}return r}function Nn(e){let t=new Set,n={};for(let r of R){let i=Array.isArray(e[r.id])?e[r.id]:[];n[r.id]=i;for(let e of i){let n=r.options.find(t=>t.label===e);for(let e of n?.tags||[])t.add(e)}}let r=[...new Set([...e.series||[],...e.subjects||[],...e.activities||[]])],i=[...new Set(e.aptitudes||[])],a=[...new Set(e.workdays||[])],o=[...new Set(e.environment||[])],s=[...new Set(e.values||[])],c=[...new Set(e.future||[])],l={};for(let e of Ne)for(let t of e.tags)l[t]=(l[t]||0)+1;let u=Ne.map(e=>{let n=e.tags.filter(e=>t.has(e)),r=n.reduce((e,t)=>e+1/l[t],0);return{name:e.name,matches:n,weight:r}}).filter(e=>e.matches.length>0).sort((e,t)=>t.weight-e.weight||e.name.localeCompare(t.name)).slice(0,8),d=u[0]?.weight||1,f=u.map(e=>({name:e.name,score:Math.round(e.weight/d*100),matches:e.matches}));return{version:1,completed_at:new Date().toISOString(),interests:r,aptitudes:i,workdays:a,environment:o,values:s,future:c,tags:[...t],career_suggestions:f,career_choice:e.career_choice||null}}function Pn(e){return Object.entries(e).sort((e,t)=>t[1]-e[1]).slice(0,2).map(([e])=>e)}function Fn(e){return e.kind===`personality`?je.length:R.length+1}function In(e){return e.kind===`personality`?je[e.step]||null:R[e.step]||null}function Ln(e){if(e.kind===`personality`){let t=je[e.step];if(!t)return``;let n=e.answers[t.id];return`
       <div class="test-scale">
         ${Me.map((e,t)=>`
           <button type="button" class="test-option ${n===t?`selected`:``}" data-test-option="${t}">
@@ -2722,7 +2607,7 @@ npm run dev</code></pre>
           </button>
         `).join(``)}
       </div>
-    `}if(e.step>=R.length){let t=Pn(e.answers).career_suggestions.map(e=>e.name),n=e.answers.career_choice||``;return`
+    `}if(e.step>=R.length){let t=Nn(e.answers).career_suggestions.map(e=>e.name),n=e.answers.career_choice||``;return`
       <div class="test-career-grid">
         ${t.map(e=>`
           <button type="button" class="test-option ${n===e?`selected`:``}" data-test-option="${V(e)}">
@@ -2749,7 +2634,7 @@ npm run dev</code></pre>
       <span class="pill">${n.length} seleccionados${r?` · máximo ${r}`:``}</span>
       <button type="button" class="btn-mini" data-test-clear ${n.length?``:`hidden`}>Limpiar selección</button>
     </div>
-  `}function zn(e){let t=e.result||{},n=e.kind===`personality`?t.personality:t.aptitude,r=z.dashboard?.profile||{};if(e.kind===`personality`){let e=n?.scores||{},t=Fn(e).map(e=>Ae[e]?.label).filter(Boolean);return`
+  `}function Rn(e){let t=e.result||{},n=e.kind===`personality`?t.personality:t.aptitude,r=z.dashboard?.profile||{};if(e.kind===`personality`){let e=n?.scores||{},t=Pn(e).map(e=>Ae[e]?.label).filter(Boolean);return`
       <div class="test-result">
         <div class="test-result-hero">
           <span class="test-result-emoji" aria-hidden="true">🧠</span>
@@ -2841,14 +2726,14 @@ npm run dev</code></pre>
         <button type="button" class="btn primary" data-test-close>Cerrar</button>
       </div>
     </div>
-  `}function Bn(e){let t=In(e),n=Math.min(e.step,t-1);if(e.kind===`personality`){let t=je[n];return t?e.answers[t.id]!=null:!1}return n>=R.length?!!e.answers.career_choice:(e.answers[R[n].id]||[]).length>0}function Vn(){let e=z.activeTest;if(!e)return``;if(e.saved)return`
+  `}function zn(e){let t=Fn(e),n=Math.min(e.step,t-1);if(e.kind===`personality`){let t=je[n];return t?e.answers[t.id]!=null:!1}return n>=R.length?!!e.answers.career_choice:(e.answers[R[n].id]||[]).length>0}function Bn(){let e=z.activeTest;if(!e)return``;if(e.saved)return`
       <div class="test-overlay" data-test-overlay>
         <section class="test-dialog" role="dialog" aria-modal="true" aria-labelledby="test-title">
           <button type="button" class="ficha-close" data-test-close aria-label="Cerrar test">✕</button>
-          <div class="test-body">${zn(e)}</div>
+          <div class="test-body">${Rn(e)}</div>
         </section>
       </div>
-    `;let t=In(e),n=Math.min(e.step,t-1),r=Math.round((n+1)/t*100),i=Ln(e),a=e.kind===`vocational`&&n>=R.length,o=e.kind===`personality`?`Test de personalidad`:`Test de orientación vocacional`,s=e.kind===`personality`?`Pregunta ${n+1}`:a?`Tu carrera ideal`:R[n].title,c=e.kind===`personality`?i.text:a?`¿Cuál de estas carreras te llama más la atención?`:R[n].prompt,l=e.kind===`personality`?`Elige la opción que mejor te describa. No hay respuestas buenas o malas.`:a?`Puedes elegir una carrera o decir que aún no lo sabes.`:R[n].help,u=Bn(e);return`
+    `;let t=Fn(e),n=Math.min(e.step,t-1),r=Math.round((n+1)/t*100),i=In(e),a=e.kind===`vocational`&&n>=R.length,o=e.kind===`personality`?`Test de personalidad`:`Test de orientación vocacional`,s=e.kind===`personality`?`Pregunta ${n+1}`:a?`Tu carrera ideal`:R[n].title,c=e.kind===`personality`?i.text:a?`¿Cuál de estas carreras te llama más la atención?`:R[n].prompt,l=e.kind===`personality`?`Elige la opción que mejor te describa. No hay respuestas buenas o malas.`:a?`Puedes elegir una carrera o decir que aún no lo sabes.`:R[n].help,u=zn(e);return`
     <div class="test-overlay" data-test-overlay>
       <section class="test-dialog" role="dialog" aria-modal="true" aria-labelledby="test-title">
         <button type="button" class="ficha-close" data-test-close aria-label="Cerrar test">✕</button>
@@ -2868,7 +2753,7 @@ npm run dev</code></pre>
         <div class="test-body">
           <h3 class="test-prompt">${V(c)}</h3>
           <p class="test-help">${V(l)}</p>
-          ${Rn(e)}
+          ${Ln(e)}
           <div class="test-error" data-test-error hidden></div>
         </div>
 
@@ -2880,7 +2765,7 @@ npm run dev</code></pre>
         </footer>
       </section>
     </div>
-  `}function Hn(){let e=document.querySelector(`[data-test-overlay]`);if(!e)return;let t=z.activeTest;if(!t)return;let n=()=>Gn({refresh:!0});if(e.querySelectorAll(`[data-test-close]`).forEach(e=>{e.addEventListener(`click`,n)}),e.addEventListener(`click`,t=>{t.target===e&&n()}),z.activeTest.escHandler=Ue(e,n),t.saved){e.querySelectorAll(`[data-test-retry]`).forEach(e=>{e.addEventListener(`click`,()=>{let e=t.kind;Gn({silent:!0}),Wn(e)})});return}let r=()=>{let t=e.querySelector(`.test-dialog`);t&&(t.scrollTop=0)},i=()=>{let n=e.querySelector(`[data-test-next]`);if(!n)return;let r=Bn(t);n.setAttribute(`aria-disabled`,r?`false`:`true`),r?n.removeAttribute(`data-pending`):n.setAttribute(`data-pending`,`1`)},a=()=>{let n=e.querySelector(`.test-choice-foot`);if(!n)return;let r=R[t.step];if(!r)return;let a=Array.isArray(t.answers[r.id])?t.answers[r.id]:[],o=r.id===`values`?3:null,s=n.querySelector(`.pill`);s&&(s.textContent=`${a.length} seleccionados${o?` · máximo ${o}`:``}`);let c=n.querySelector(`[data-test-clear]`);c&&(c.hidden=a.length===0),i()};e.querySelectorAll(`[data-test-option]`).forEach(n=>{n.addEventListener(`click`,()=>{let i=n.dataset.testOption,o=In(t);if(t.kind===`personality`){let e=je[t.step];t.answers[e.id]=Number(i),t.step<o-1?(t.step+=1,Un(),r()):Kn(null);return}if(t.step>=R.length){t.answers.career_choice=i,n.classList.add(`selected`);let r=e.querySelector(`[data-test-error]`);r&&(r.hidden=!1,r.textContent=`Guardando tus resultados…`),Kn(null);return}let s=R[t.step],c=Array.isArray(t.answers[s.id])?[...t.answers[s.id]]:[],l=c.indexOf(i),u=s.id===`values`?3:null;l>=0?c.splice(l,1):(!u||c.length<u)&&c.push(i),t.answers[s.id]=c;let d=c.includes(i);n.classList.toggle(`selected`,d);let f=n.querySelector(`.test-check`);f&&(f.textContent=d?`✓`:`+`),a()})});let o=e.querySelector(`[data-test-clear]`);o&&o.addEventListener(`click`,()=>{let n=R[t.step];n&&(t.answers[n.id]=[],e.querySelectorAll(`[data-test-option].selected`).forEach(e=>{e.classList.remove(`selected`);let t=e.querySelector(`.test-check`);t&&(t.textContent=`+`)}),a())}),e.querySelector(`[data-test-back]`)?.addEventListener(`click`,()=>{t.step>0&&(--t.step,Un(),r())}),e.querySelector(`[data-test-next]`)?.addEventListener(`click`,async n=>{if(!Bn(t)){let n=e.querySelector(`[data-test-error]`);n&&(n.hidden=!1,n.textContent=t.kind===`personality`?`Elige una opción antes de continuar.`:`Selecciona al menos una opción antes de continuar.`);return}let r=In(t);t.step<r-1?(t.step+=1,Un()):await Kn(n.currentTarget)})}function Un(){document.querySelectorAll(`[data-test-overlay]`).forEach(e=>e.remove()),z.activeTest?.escHandler&&(z.activeTest.escHandler(),z.activeTest.escHandler=null);let e=Vn();e?(document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`test-open`),Hn(),requestAnimationFrame(()=>{document.querySelector(`[data-test-close]`)?.focus()})):document.body.classList.remove(`test-open`)}function Wn(e){z.activeTest={kind:e,step:0,answers:{},saved:!1,result:null,escHandler:null},Un()}function Gn({silent:e=!1,refresh:t=!1}={}){z.activeTest?.escHandler&&z.activeTest.escHandler(),z.activeTest=null,document.querySelectorAll(`[data-test-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`test-open`),t&&!e&&$()}async function Kn(e){let n=z.activeTest;if(!n||n.saving||e?.disabled)return;n.saving=!0;let r=document.querySelector(`[data-test-error]`);r&&e&&(r.hidden=!0,r.textContent=``);let i;if(n.kind===`personality`){let e=Nn(n.answers);i={version:1,completed_at:new Date().toISOString(),scores:e,top:Fn(e),answers:n.answers}}else i=Pn(n.answers);e&&(e.disabled=!0,e.textContent=`Guardando…`);let{data:a,error:o}=await t.rpc(`app_save_student_test`,{p_kind:n.kind,p_payload:i});o?(n.saving=!1,e&&(e.disabled=!1,e.textContent=`Guardar resultados`),r&&(r.hidden=!1,r.textContent=o.message||`No se pudieron guardar los resultados.`)):(n.saved=!0,n.result=a||{},n.savedAt=new Date().toISOString(),z.dashboard&&(z.dashboard.profile=z.dashboard.profile||{},n.kind===`personality`?z.dashboard.profile.personality=i:(z.dashboard.profile.aptitude=i,z.dashboard.profile.interests=i.interests,z.dashboard.profile.aptitudes=i.aptitudes,z.dashboard.profile.strengths=i.aptitudes,z.dashboard.profile.career_suggestions=i.career_suggestions,i.career_choice&&(z.dashboard.profile.career_choice=i.career_choice))),Un())}function qn(e){let t=e.privacy||{},n=t.version||Se,r=t.url||`/privacidad.html`,i=e.children||[],o=e.pending||[],s=i.length>0,c=i.length+o.length,l=c?o.length?`Pendiente`:`Aceptado`:`Sin vínculos`,u=c&&!o.length?`success`:``;return`
+  `}function Vn(){let e=document.querySelector(`[data-test-overlay]`);if(!e)return;let t=z.activeTest;if(!t)return;let n=()=>Wn({refresh:!0});if(e.querySelectorAll(`[data-test-close]`).forEach(e=>{e.addEventListener(`click`,n)}),e.addEventListener(`click`,t=>{t.target===e&&n()}),z.activeTest.escHandler=Ue(e,n),t.saved){e.querySelectorAll(`[data-test-retry]`).forEach(e=>{e.addEventListener(`click`,()=>{let e=t.kind;Wn({silent:!0}),Un(e)})});return}let r=()=>{let t=e.querySelector(`.test-dialog`);t&&(t.scrollTop=0)},i=()=>{let n=e.querySelector(`[data-test-next]`);if(!n)return;let r=zn(t);n.setAttribute(`aria-disabled`,r?`false`:`true`),r?n.removeAttribute(`data-pending`):n.setAttribute(`data-pending`,`1`)},a=()=>{let n=e.querySelector(`.test-choice-foot`);if(!n)return;let r=R[t.step];if(!r)return;let a=Array.isArray(t.answers[r.id])?t.answers[r.id]:[],o=r.id===`values`?3:null,s=n.querySelector(`.pill`);s&&(s.textContent=`${a.length} seleccionados${o?` · máximo ${o}`:``}`);let c=n.querySelector(`[data-test-clear]`);c&&(c.hidden=a.length===0),i()};e.querySelectorAll(`[data-test-option]`).forEach(n=>{n.addEventListener(`click`,()=>{let i=n.dataset.testOption,o=Fn(t);if(t.kind===`personality`){let e=je[t.step];t.answers[e.id]=Number(i),t.step<o-1?(t.step+=1,Hn(),r()):Gn(null);return}if(t.step>=R.length){t.answers.career_choice=i,n.classList.add(`selected`);let r=e.querySelector(`[data-test-error]`);r&&(r.hidden=!1,r.textContent=`Guardando tus resultados…`),Gn(null);return}let s=R[t.step],c=Array.isArray(t.answers[s.id])?[...t.answers[s.id]]:[],l=c.indexOf(i),u=s.id===`values`?3:null;l>=0?c.splice(l,1):(!u||c.length<u)&&c.push(i),t.answers[s.id]=c;let d=c.includes(i);n.classList.toggle(`selected`,d);let f=n.querySelector(`.test-check`);f&&(f.textContent=d?`✓`:`+`),a()})});let o=e.querySelector(`[data-test-clear]`);o&&o.addEventListener(`click`,()=>{let n=R[t.step];n&&(t.answers[n.id]=[],e.querySelectorAll(`[data-test-option].selected`).forEach(e=>{e.classList.remove(`selected`);let t=e.querySelector(`.test-check`);t&&(t.textContent=`+`)}),a())}),e.querySelector(`[data-test-back]`)?.addEventListener(`click`,()=>{t.step>0&&(--t.step,Hn(),r())}),e.querySelector(`[data-test-next]`)?.addEventListener(`click`,async n=>{if(!zn(t)){let n=e.querySelector(`[data-test-error]`);n&&(n.hidden=!1,n.textContent=t.kind===`personality`?`Elige una opción antes de continuar.`:`Selecciona al menos una opción antes de continuar.`);return}let r=Fn(t);t.step<r-1?(t.step+=1,Hn()):await Gn(n.currentTarget)})}function Hn(){document.querySelectorAll(`[data-test-overlay]`).forEach(e=>e.remove()),z.activeTest?.escHandler&&(z.activeTest.escHandler(),z.activeTest.escHandler=null);let e=Bn();e?(document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`test-open`),Vn(),requestAnimationFrame(()=>{document.querySelector(`[data-test-close]`)?.focus()})):document.body.classList.remove(`test-open`)}function Un(e){z.activeTest={kind:e,step:0,answers:{},saved:!1,result:null,escHandler:null},Hn()}function Wn({silent:e=!1,refresh:t=!1}={}){z.activeTest?.escHandler&&z.activeTest.escHandler(),z.activeTest=null,document.querySelectorAll(`[data-test-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`test-open`),t&&!e&&$()}async function Gn(e){let n=z.activeTest;if(!n||n.saving||e?.disabled)return;n.saving=!0;let r=document.querySelector(`[data-test-error]`);r&&e&&(r.hidden=!0,r.textContent=``);let i;if(n.kind===`personality`){let e=Mn(n.answers);i={version:1,completed_at:new Date().toISOString(),scores:e,top:Pn(e),answers:n.answers}}else i=Nn(n.answers);e&&(e.disabled=!0,e.textContent=`Guardando…`);let{data:a,error:o}=await t.rpc(`app_save_student_test`,{p_kind:n.kind,p_payload:i});o?(n.saving=!1,e&&(e.disabled=!1,e.textContent=`Guardar resultados`),r&&(r.hidden=!1,r.textContent=o.message||`No se pudieron guardar los resultados.`)):(n.saved=!0,n.result=a||{},n.savedAt=new Date().toISOString(),z.dashboard&&(z.dashboard.profile=z.dashboard.profile||{},n.kind===`personality`?z.dashboard.profile.personality=i:(z.dashboard.profile.aptitude=i,z.dashboard.profile.interests=i.interests,z.dashboard.profile.aptitudes=i.aptitudes,z.dashboard.profile.strengths=i.aptitudes,z.dashboard.profile.career_suggestions=i.career_suggestions,i.career_choice&&(z.dashboard.profile.career_choice=i.career_choice))),Hn())}function Kn(e){let t=e.privacy||{},n=t.version||Se,r=t.url||`/privacidad.html`,i=e.children||[],o=e.pending||[],s=i.length>0,c=i.length+o.length,l=c?o.length?`Pendiente`:`Aceptado`:`Sin vínculos`,u=c&&!o.length?`success`:``;return`
     <article class="card wide privacy-gate">
       <div class="card-heading">
         <div>
@@ -2943,12 +2828,12 @@ npm run dev</code></pre>
       </article>
     `:``}
 
-    ${s?Jn(e):``}
+    ${s?qn(e):``}
 
     ${s?a():``}
 
-    ${s?Xn(e):``}
-  `}function Jn(e){let t=e.children||[],n=e.academics||new Map;return`
+    ${s?Yn(e):``}
+  `}function qn(e){let t=e.children||[],n=e.academics||new Map;return`
     <article class="card wide">
       <div class="card-heading">
         <div>
@@ -2958,9 +2843,9 @@ npm run dev</code></pre>
         <span class="pill">Solo lectura</span>
       </div>
       <p class="muted"><small>Ves lo que el personal registra para tus hijos. No puedes editar nada desde aquí.</small></p>
-      ${t.map(e=>Yn(e,n.get(e.id)||{})).join(``)}
+      ${t.map(e=>Jn(e,n.get(e.id)||{})).join(``)}
     </article>
-  `}function Yn(e,t){let n=t.stats||{},r=t.progress||[],i=t.grades||[],a=t.attendance||[],o=t.observations||[],s=t.tasks||[],c=t.guidance||{},l=a.reduce((e,t)=>(e[t.status]=(e[t.status]||0)+1,e),{}),u=a.length,d=u?Math.round(((l.present||0)+(l.late||0))*100/u):null,f=r.filter(e=>e.status===`completed`||e.status===`mastered`).length,p=r.filter(e=>e.status===`in_progress`).length,m=s.filter(e=>!e.submission||e.submission.status===`pending`),h=Array.isArray(c.interests)?c.interests:[],g=Array.isArray(c.aptitudes)?c.aptitudes:[],_=Array.isArray(c.strengths)?c.strengths:[],v=Array.isArray(c.career_suggestions)?c.career_suggestions.map(e=>typeof e==`string`?e:e?.name).filter(Boolean):[],y=h.length||g.length||_.length||v.length||c.career_choice,b=e=>e.submission?{pending:`Pendiente`,submitted:`Entregada`,late:`Entregada tarde`}[e.submission.status]||`Pendiente`:`Sin registrar`,x=e=>({present:`Asistencia`,late:`Retardo`,excused:`Justificado`,absent:`Falta`})[e]||e;return`
+  `}function Jn(e,t){let n=t.stats||{},r=t.progress||[],i=t.grades||[],a=t.attendance||[],o=t.observations||[],s=t.tasks||[],c=t.guidance||{},l=a.reduce((e,t)=>(e[t.status]=(e[t.status]||0)+1,e),{}),u=a.length,d=u?Math.round(((l.present||0)+(l.late||0))*100/u):null,f=r.filter(e=>e.status===`completed`||e.status===`mastered`).length,p=r.filter(e=>e.status===`in_progress`).length,m=s.filter(e=>!e.submission||e.submission.status===`pending`),h=Array.isArray(c.interests)?c.interests:[],g=Array.isArray(c.aptitudes)?c.aptitudes:[],_=Array.isArray(c.strengths)?c.strengths:[],v=Array.isArray(c.career_suggestions)?c.career_suggestions.map(e=>typeof e==`string`?e:e?.name).filter(Boolean):[],y=h.length||g.length||_.length||v.length||c.career_choice,b=e=>e.submission?{pending:`Pendiente`,submitted:`Entregada`,late:`Entregada tarde`}[e.submission.status]||`Pendiente`:`Sin registrar`,x=e=>({present:`Asistencia`,late:`Retardo`,excused:`Justificado`,absent:`Falta`})[e]||e;return`
     <section class="guardian-child">
       <div class="guardian-child-head">
         <div>
@@ -3080,7 +2965,7 @@ npm run dev</code></pre>
         </div>
       </div>
     </section>
-  `}function Xn(e){let t=e.billingByStudent||new Map,n=e.billingStatusByStudent||new Map;return`
+  `}function Yn(e){let t=e.billingByStudent||new Map,n=e.billingStatusByStudent||new Map;return`
     <article class="card wide">
       <div class="card-heading">
         <div>
@@ -3089,7 +2974,7 @@ npm run dev</code></pre>
         </div>
         <span class="pill">Solo lectura</span>
       </div>
-      ${e.children.map(r=>{let i=t.get(r.id)||{},a=n.get(r.id)||{},o=i.plan||a.plan||`mensual`,s=cn(r.id,e.payments),c=ln(r.id,e.payments),l=sn(r.id,e.payments).slice().sort((e,t)=>String(t.paid_at).localeCompare(String(e.paid_at))).slice(0,3),u=a.period_start?{start:a.period_start,end:a.period_end}:un(o),d=a.balance==null?null:Number(a.balance),f=d==null?`is-none`:d>0?`is-debt`:d<0?`is-credit`:`is-even`,p=d==null?`Sin datos`:d>0?`Por pagar`:d<0?`A favor`:`Al corriente`;return`
+      ${e.children.map(r=>{let i=t.get(r.id)||{},a=n.get(r.id)||{},o=i.plan||a.plan||`mensual`,s=sn(r.id,e.payments),c=cn(r.id,e.payments),l=on(r.id,e.payments).slice().sort((e,t)=>String(t.paid_at).localeCompare(String(e.paid_at))).slice(0,3),u=a.period_start?{start:a.period_start,end:a.period_end}:ln(o),d=a.balance==null?null:Number(a.balance),f=d==null?`is-none`:d>0?`is-debt`:d<0?`is-credit`:`is-even`,p=d==null?`Sin datos`:d>0?`Por pagar`:d<0?`A favor`:`Al corriente`;return`
           <div class="guardian-pay">
             <div class="guardian-pay-head">
               <div>
@@ -3097,8 +2982,8 @@ npm run dev</code></pre>
                 <small>${V(r.student_code)}</small>
               </div>
               <div class="pay-cells">
-                <span class="pill">${V(an[o]||o)}${i.fee?` · ${X(i.fee)}`:``}</span>
-                ${a.status?`<span class="pill ${a.status===`al corriente`||a.status===`beca`?`success`:`pill-amber`}">${V(fn(a.status))}</span>`:``}
+                <span class="pill">${V(rn[o]||o)}${i.fee?` · ${X(i.fee)}`:``}</span>
+                ${a.status?`<span class="pill ${a.status===`al corriente`||a.status===`beca`?`success`:`pill-amber`}">${V(dn(a.status))}</span>`:``}
                 <span class="pill ${s>0?`success`:``}">Pagado: ${X(s)}</span>
                 ${c?`<span class="pill">Último pago: ${V(J(String(c.paid_at).slice(0,10)))}</span>`:`<span class="pill">Sin pagos registrados</span>`}
               </div>
@@ -3118,10 +3003,10 @@ npm run dev</code></pre>
                   <li>
                     <div>
                       <strong>${X(e.amount)}${e.receipt_no?` · ${V(e.receipt_no)}`:``}</strong>
-                      <small>${V(J(String(e.paid_at).slice(0,10)))} · ${V(on[e.method]||e.method)}${e.period_start?` · ${V(J(e.period_start))}–${V(J(e.period_end))}`:``}${e.status===`voided`?` · Anulado`:``}</small>
+                      <small>${V(J(String(e.paid_at).slice(0,10)))} · ${V(an[e.method]||e.method)}${e.period_start?` · ${V(J(e.period_start))}–${V(J(e.period_end))}`:``}${e.status===`voided`?` · Anulado`:``}</small>
                     </div>
                     <div class="pay-history-actions">
-                      <span class="pill ${e.status===`voided`?`pill-amber`:`success`}">${V(dn(e.status))}</span>
+                      <span class="pill ${e.status===`voided`?`pill-amber`:`success`}">${V(un(e.status))}</span>
                       <button class="btn ghost" data-receipt-payment="${V(e.id)}" aria-label="Descargar recibo ${V(e.receipt_no||e.id)}">Recibo</button>
                     </div>
                   </li>
@@ -3133,25 +3018,25 @@ npm run dev</code></pre>
           </div>
         `}).join(``)}
     </article>
-  `}function Zn(e){return z.dashboardError?`
+  `}function Xn(e){return z.dashboardError?`
       <article class="card wide">
         <span class="card-label">Panel</span>
         <h2>No se pudo cargar</h2>
         <p>${V(z.dashboardError)}</p>
       </article>
-    `:z.dashboard?z.dashboard.kind===`admin`?wt(z.dashboard):z.dashboard.kind===`teacher`?zt(z.dashboard):z.dashboard.kind===`guardian`?qn(z.dashboard):An(z.dashboard):`
+    `:z.dashboard?z.dashboard.kind===`admin`?wt(z.dashboard):z.dashboard.kind===`teacher`?zt(z.dashboard):z.dashboard.kind===`guardian`?Kn(z.dashboard):kn(z.dashboard):`
       <article class="card wide">
         <span class="card-label">Panel</span>
         <h2>Cargando datos…</h2>
         <p>Estamos consultando tu grupo y tu avance.</p>
       </article>
-    `}function Qn(e){if(e.role===`admin`||e.role===`teacher`)return zt(z.dashboard);if(e.role===`student`)return`
+    `}function Zn(e){if(e.role===`admin`||e.role===`teacher`)return zt(z.dashboard);if(e.role===`student`)return`
       <div class="shell">
         ${W()}
         <main id="main-content" tabindex="-1" class="dashboard">
           ${We()}
           <div class="dashboard-data dashboard-data-solo">
-            ${Zn(e)}
+            ${Xn(e)}
           </div>
           <div class="row end">
             <button class="btn ghost" id="logout-btn">Cerrar sesión</button>
@@ -3197,7 +3082,7 @@ npm run dev</code></pre>
         </div>
 
         <div class="dashboard-data">
-          ${Zn(e)}
+          ${Xn(e)}
         </div>
 
         <div class="row end">
@@ -3206,7 +3091,7 @@ npm run dev</code></pre>
       </main>
       ${Ge()}
     </div>
-  `}function $n({total:e,page:t,target:n,pageSize:r=we}){let i=Math.max(1,Math.ceil(e/r)),a=Math.min(Math.max(1,t),i),o=e?(a-1)*r+1:0,s=Math.min(a*r,e);return`
+  `}function Qn({total:e,page:t,target:n,pageSize:r=we}){let i=Math.max(1,Math.ceil(e/r)),a=Math.min(Math.max(1,t),i),o=e?(a-1)*r+1:0,s=Math.min(a*r,e);return`
     <div class="pagination" aria-label="Paginación">
       <span>Mostrando ${s-o+1} de ${e} · filas ${o}–${s}</span>
       <div class="row">
@@ -3215,14 +3100,14 @@ npm run dev</code></pre>
         <button class="btn-mini" data-pagination="${V(n)}" data-page="${a+1}" ${a>=i?`disabled`:``} aria-label="Página siguiente">Siguiente →</button>
       </div>
     </div>
-  `}function er(e){return V(e).replaceAll(`
-`,`<br>`)}function tr(e){return be[e?.status]||`Sin empezar`}function nr(e,t){return t?e===t.correct_index?`correct`:e===t.selected_index&&!t.is_correct?`incorrect`:``:``}function rr(e,t,n){let r=Array.isArray(e.options)?e.options:[],i=n.exerciseKey?`data-answer-kind="exercise" data-answer-key="${V(n.exerciseKey)}"`:`data-answer-kind="quiz" data-answer-part="${V(n.part)}" data-answer-key="${V(n.questionKey)}"`,a=n.exerciseKey?`exercise:${n.exerciseKey}`:`quiz:${n.part}:${n.questionKey}`,o=n.disabled||!!z.unitView?.preview;return`
+  `}function $n(e){return V(e).replaceAll(`
+`,`<br>`)}function er(e){return be[e?.status]||`Sin empezar`}function tr(e,t){return t?e===t.correct_index?`correct`:e===t.selected_index&&!t.is_correct?`incorrect`:``:``}function nr(e,t,n){let r=Array.isArray(e.options)?e.options:[],i=n.exerciseKey?`data-answer-kind="exercise" data-answer-key="${V(n.exerciseKey)}"`:`data-answer-kind="quiz" data-answer-part="${V(n.part)}" data-answer-key="${V(n.questionKey)}"`,a=n.exerciseKey?`exercise:${n.exerciseKey}`:`quiz:${n.part}:${n.questionKey}`,o=n.disabled||!!z.unitView?.preview;return`
     <article class="card wide question-card">
       <span class="card-label">${V(n.title||`Pregunta`)}</span>
       <h2>${V(e.prompt||`Pregunta`)}</h2>
       <div class="options">
         ${r.map((e,n)=>`
-          <button class="option-btn ${nr(n,t)}"
+          <button class="option-btn ${tr(n,t)}"
             ${i}
             data-answer-index="${n}"
             ${o?`disabled`:``}>
@@ -3241,13 +3126,13 @@ npm run dev</code></pre>
         </div>
       `:``}
     </article>
-  `}function ir(e,t){let n=String(e.key||``);return e.type===`exercise`?rr(e,t[`exercise:${n}`],{title:`Ejercicio`,exerciseKey:n}):`
+  `}function rr(e,t){let n=String(e.key||``);return e.type===`exercise`?nr(e,t[`exercise:${n}`],{title:`Ejercicio`,exerciseKey:n}):`
     <article class="card wide unit-section">
       <span class="card-label">${e.type===`example`?`Ejemplo`:`Lección`}</span>
       <h2>${V(e.title||`Sección`)}</h2>
-      <p class="unit-body">${er(e.body||``)}</p>
+      <p class="unit-body">${$n(e.body||``)}</p>
     </article>
-  `}function ar(e,t){let n=String(e.key||``),r=!!t,i=!!z.unitView?.preview;return`
+  `}function ir(e,t){let n=String(e.key||``),r=!!t,i=!!z.unitView?.preview;return`
     <article class="card wide question-card">
       <span class="card-label">Ejercicio ${V(n.replace(`ej-`,``))}</span>
       <h2>${V(e.prompt||`Ejercicio`)}</h2>
@@ -3282,7 +3167,7 @@ npm run dev</code></pre>
         </div>
       `:``}
     </article>
-  `}function or(e,t,n,{number:r=null}={}){return`
+  `}function ar(e,t,n,{number:r=null}={}){return`
     <article class="card wide unit-section">
       <div class="unit-section-head">
         <div>
@@ -3291,9 +3176,9 @@ npm run dev</code></pre>
         </div>
         ${r==null?``:`<span class="unit-step-chip mono" aria-hidden="true">PASO ${String(r).padStart(2,`0`)}</span>`}
       </div>
-      <p class="unit-body">${er(n)}</p>
+      <p class="unit-body">${$n(n)}</p>
     </article>
-  `}function sr(e,t){return`
+  `}function or(e,t){return`
     <article class="card wide unit-section">
       <span class="card-label">Ejemplo ${t+1}</span>
       <h2>${V(e.prompt||`Ejemplo`)}</h2>
@@ -3304,12 +3189,12 @@ npm run dev</code></pre>
       `:``}
       ${e.result?`<p class="unit-body"><strong>Resultado:</strong> ${V(e.result)}</p>`:``}
     </article>
-  `}function cr(e){if(!e||typeof e!=`object`)return``;let t=e.intro,n=Array.isArray(e.bloques)?e.bloques:[];return(t?`
+  `}function sr(e){if(!e||typeof e!=`object`)return``;let t=e.intro,n=Array.isArray(e.bloques)?e.bloques:[];return(t?`
     <article class="card wide unit-section">
       <span class="card-label">Capítulo</span>
       <h2>${V(t.t||`Antes de empezar`)}</h2>
-      ${t.p1?`<p class="unit-body">${er(t.p1)}</p>`:``}
-      ${t.p2?`<p class="unit-body">${er(t.p2)}</p>`:``}
+      ${t.p1?`<p class="unit-body">${$n(t.p1)}</p>`:``}
+      ${t.p2?`<p class="unit-body">${$n(t.p2)}</p>`:``}
       ${(t.items||[]).length?`
         <ul class="steps">
           ${t.items.map(e=>`<li>${V(String(e))}</li>`).join(``)}
@@ -3320,22 +3205,22 @@ npm run dev</code></pre>
     <article class="card wide unit-section">
       <span class="card-label">${V(e.rotulo||`Bloque`)}</span>
       <h2>${V(e.nombre||`Sección del capítulo`)}</h2>
-      ${e.intro?`<p class="unit-body">${er(e.intro)}</p>`:``}
+      ${e.intro?`<p class="unit-body">${$n(e.intro)}</p>`:``}
       ${(e.cards||[]).map(e=>`
         <div class="chapter-card">
           <strong>${V(e.titulo||``)}</strong>
           ${e.pill?`<span class="pill">${V(e.pill)}</span>`:``}
-          ${e.hace?`<p class="unit-body">${er(e.hace)}</p>`:``}
+          ${e.hace?`<p class="unit-body">${$n(e.hace)}</p>`:``}
         </div>
       `).join(``)}
     </article>
-  `).join(``)}function lr(e){let t=Array.isArray(e.theory)?e.theory:[],n=Array.isArray(e.guides)?e.guides:[],r=Array.isArray(e.examples)?e.examples:[],i=Array.isArray(e.commonMistakes)?e.commonMistakes:[],a=Array.isArray(e.exercises)?e.exercises:[],o=e.unit?.hook||``,s=e.unit?.truco||``;return[o?or(`Para empezar`,`¿De qué trata?`,o):``,t.map((e,t)=>{let n=typeof e==`string`?{title:`Idea ${t+1}`,body:e}:{title:e.title||`Idea ${t+1}`,body:e.body||e.text||``};return or(`Teoría esencial`,n.title,n.body,{number:t+1})}).join(``),s?or(`Truco`,`Recuerda`,s):``,n.map((e,t)=>{let n=typeof e==`string`?{title:`Actividad ${t+1}`,body:e}:{title:e.title||`Actividad ${t+1}`,body:e.body||e.text||``};return or(`Guía práctica`,n.title,n.body)}).join(``),r.map(sr).join(``),i.map(e=>`
+  `).join(``)}function cr(e){let t=Array.isArray(e.theory)?e.theory:[],n=Array.isArray(e.guides)?e.guides:[],r=Array.isArray(e.examples)?e.examples:[],i=Array.isArray(e.commonMistakes)?e.commonMistakes:[],a=Array.isArray(e.exercises)?e.exercises:[],o=e.unit?.hook||``,s=e.unit?.truco||``;return[o?ar(`Para empezar`,`¿De qué trata?`,o):``,t.map((e,t)=>{let n=typeof e==`string`?{title:`Idea ${t+1}`,body:e}:{title:e.title||`Idea ${t+1}`,body:e.body||e.text||``};return ar(`Teoría esencial`,n.title,n.body,{number:t+1})}).join(``),s?ar(`Truco`,`Recuerda`,s):``,n.map((e,t)=>{let n=typeof e==`string`?{title:`Actividad ${t+1}`,body:e}:{title:e.title||`Actividad ${t+1}`,body:e.body||e.text||``};return ar(`Guía práctica`,n.title,n.body)}).join(``),r.map(or).join(``),i.map(e=>`
       <article class="card wide unit-section mistake-card">
         <span class="card-label">Error común</span>
         <h2>${V(e.title||`Cuidado`)}</h2>
-        <p class="unit-body">${er(e.detail||``)}</p>
+        <p class="unit-body">${$n(e.detail||``)}</p>
       </article>
-    `).join(``),cr(e.chapter),a.map(e=>ar(e,z.unitResults[`exercise:${e.key}`])).join(``)].join(``)}function ur(e,t){let n=Array.isArray(e.quiz)?e.quiz:[],r=e.reto&&typeof e.reto==`object`?e.reto:null;return[...n.map(e=>{let n=e.part||`tipo`,r=String(e.key||``);return rr(e,t[`quiz:${n}:${r}`],{title:xe[n]||`Quiz`,part:n,questionKey:r})}),r?rr(r,t[`quiz:reto:${String(r.key||``)}`],{title:`Reto final`,part:`reto`,questionKey:String(r.key||``)}):``].join(``)}function dr(e){if(!e)return``;if(e.loading)return`
+    `).join(``),sr(e.chapter),a.map(e=>ir(e,z.unitResults[`exercise:${e.key}`])).join(``)].join(``)}function lr(e,t){let n=Array.isArray(e.quiz)?e.quiz:[],r=e.reto&&typeof e.reto==`object`?e.reto:null;return[...n.map(e=>{let n=e.part||`tipo`,r=String(e.key||``);return nr(e,t[`quiz:${n}:${r}`],{title:xe[n]||`Quiz`,part:n,questionKey:r})}),r?nr(r,t[`quiz:reto:${String(r.key||``)}`],{title:`Reto final`,part:`reto`,questionKey:String(r.key||``)}):``].join(``)}function ur(e){if(!e)return``;if(e.loading)return`
       <div class="shell">
         ${W()}
         <main id="main-content" tabindex="-1" class="dashboard unit-page">
@@ -3358,7 +3243,7 @@ npm run dev</code></pre>
           </div>
         </main>
       </div>
-    `;let t=e.assignment||{},n=e.unit||{},r=e.version?.content||{},i=!!e.preview,a=Array.isArray(r.sections)&&r.sections.length>0,o=e.progress,s=o?.status===`completed`||o?.status===`mastered`,c=Array.isArray(r.unit?.objective)?r.unit.objective[0]:r.unit?.objective||``,l=n?.estimated_minutes||r.unit?.estimatedMinutes,u=n?.subject_name||r.unit?.subjectKey||`Materia`,d=En(u),f=tr(o),p=String(n?.title||u||`U`).trim().slice(0,1).toUpperCase(),m=!e.requirements||e.requirements.can_complete,h=e.quizPolicy?.max_attempts,g=h===0?`sin límite de intentos`:Number.isInteger(h)&&h>0?`${h} intentos por pregunta`:``,_=Array.isArray(r.theory)?r.theory:[],v=Array.isArray(r.guides)?r.guides:[],y=Array.isArray(r.examples)?r.examples:[],b=Array.isArray(r.commonMistakes)?r.commonMistakes:[],x=Array.isArray(r.exercises)?r.exercises:[],S=Array.isArray(r.quiz)?r.quiz:[],C=Array.isArray(r.chapter?.bloques)?r.chapter.bloques.length:0,w=a?r.sections.length:+!!r.unit?.hook+_.length+ +!!r.unit?.truco+v.length+y.length+b.length+C,T=S.length+ +!!r.reto,E=a?r.sections.filter(e=>e.type===`exercise`).length:x.length,D=a||w>0||E>0,O=a?r.sections.map(e=>ir(e,z.unitResults)).join(``):lr(r),k=[];return t.instructions&&k.push([`unit-indicaciones`,`Indicaciones`]),D&&k.push([`unit-contenido`,`Contenido`]),T>0&&k.push([`unit-evaluacion`,`Evaluación`]),e.requirements&&k.push([`unit-requisitos`,`Requisitos`]),`
+    `;let t=e.assignment||{},n=e.unit||{},r=e.version?.content||{},i=!!e.preview,a=Array.isArray(r.sections)&&r.sections.length>0,o=e.progress,s=o?.status===`completed`||o?.status===`mastered`,c=Array.isArray(r.unit?.objective)?r.unit.objective[0]:r.unit?.objective||``,l=n?.estimated_minutes||r.unit?.estimatedMinutes,u=n?.subject_name||r.unit?.subjectKey||`Materia`,d=Tn(u),f=er(o),p=String(n?.title||u||`U`).trim().slice(0,1).toUpperCase(),m=!e.requirements||e.requirements.can_complete,h=e.quizPolicy?.max_attempts,g=h===0?`sin límite de intentos`:Number.isInteger(h)&&h>0?`${h} intentos por pregunta`:``,_=Array.isArray(r.theory)?r.theory:[],v=Array.isArray(r.guides)?r.guides:[],y=Array.isArray(r.examples)?r.examples:[],b=Array.isArray(r.commonMistakes)?r.commonMistakes:[],x=Array.isArray(r.exercises)?r.exercises:[],S=Array.isArray(r.quiz)?r.quiz:[],C=Array.isArray(r.chapter?.bloques)?r.chapter.bloques.length:0,w=a?r.sections.length:+!!r.unit?.hook+_.length+ +!!r.unit?.truco+v.length+y.length+b.length+C,T=S.length+ +!!r.reto,E=a?r.sections.filter(e=>e.type===`exercise`).length:x.length,D=a||w>0||E>0,O=a?r.sections.map(e=>rr(e,z.unitResults)).join(``):cr(r),k=[];return t.instructions&&k.push([`unit-indicaciones`,`Indicaciones`]),D&&k.push([`unit-contenido`,`Contenido`]),T>0&&k.push([`unit-evaluacion`,`Evaluación`]),e.requirements&&k.push([`unit-requisitos`,`Requisitos`]),`
     <div class="shell">
       ${W()}
       <main id="main-content" tabindex="-1" class="dashboard unit-page">
@@ -3414,7 +3299,7 @@ npm run dev</code></pre>
                     <h2>Lo que pide tu profesor</h2>
                   </div>
                 </div>
-                <p class="unit-body">${er(t.instructions)}</p>
+                <p class="unit-body">${$n(t.instructions)}</p>
               </section>
             `:``}
 
@@ -3440,7 +3325,7 @@ npm run dev</code></pre>
                   </div>
                   <span class="pill pill-blue">${T} ${T===1?`pregunta`:`preguntas`}</span>
                 </div>
-                <div class="unit-content-grid">${ur(r,z.unitResults)}</div>
+                <div class="unit-content-grid">${lr(r,z.unitResults)}</div>
                 ${g?`<p class="hint">Política de intentos: ${V(g)}.</p>`:``}
               </section>
             `:``}
@@ -3494,7 +3379,7 @@ npm run dev</code></pre>
         </div>
       </main>
     </div>
-  `}function Q(){B.innerHTML=dr(z.unitView);let e=B.querySelector(`#back-btn`);e&&e.addEventListener(`click`,fr),B.querySelectorAll(`[data-unit-back]`).forEach(e=>{e.addEventListener(`click`,fr)}),B.querySelectorAll(`[data-unit-scroll]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`#${e.dataset.unitScroll}`);t&&t.scrollIntoView({behavior:`smooth`,block:`start`})})});let t=B.querySelector(`#complete-unit-btn`);t&&t.addEventListener(`click`,_r),B.querySelectorAll(`[data-answer-key]`).forEach(e=>{e.addEventListener(`click`,gr)}),B.querySelectorAll(`[data-retry-question]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.retryQuestion;t&&(delete z.unitResults[t],Q())})}),B.querySelectorAll(`[data-reveal]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.reveal,n=B.querySelector(`[data-flashcard-answer="${t}"]`);n&&(n.classList.toggle(`hidden`),e.textContent=n.classList.contains(`hidden`)?`Ver respuesta`:`Ocultar respuesta`)})}),Je()}function fr(){z.view=`dashboard`,z.unitView=null,z.unitResults={},z.error=``,z.notice=``,$(),K(z.profile)}async function pr(e){let n=(z.dashboard?.units||[]).find(t=>t.id===e);if(n){z.view=`unit`,z.unitResults={},z.error=``,z.notice=``,z.unitView={assignment:n,unit:n.unit,version:null,progress:n.progress,requirements:null,quizPolicy:null,loading:!0},Q();try{let[e,r,i,a]=await Promise.all([t.from(`unit_versions`).select(`content,version`).eq(`id`,n.unit_version_id).maybeSingle(),t.rpc(`app_start_unit`,{p_assignment_id:n.id}),t.rpc(`app_unit_requirements`,{p_assignment_id:n.id}),t.rpc(`app_quiz_policy`)]);if(q(e.error),q(r.error),q(i.error),q(a.error),z.view!==`unit`||z.unitView?.assignment.id!==n.id)return;z.unitView={assignment:n,unit:n.unit,version:e.data,progress:r.data||n.progress,requirements:i.data,quizPolicy:a.data,loading:!1}}catch(e){if(z.view!==`unit`||z.unitView?.assignment.id!==n.id)return;console.error(`open_unit_error`,e?.message||e),H(`No se pudo abrir la unidad. ${e?.message||``}`.trim()),z.unitView={...z.unitView,loading:!1}}Q()}}async function mr(e,n){if(e&&n){z.view=`unit`,z.unitResults={},z.error=``,z.notice=``,z.unitView={preview:!0,assignment:{id:`preview:${e}`,instructions:``},unit:{id:e,title:`Unidad`},version:null,progress:null,requirements:null,quizPolicy:null,loading:!0},Q();try{let[r,i]=await Promise.all([t.from(`unit_versions`).select(`content,version`).eq(`id`,n).maybeSingle(),t.from(`units`).select(`id,title,subject_id,estimated_minutes`).eq(`id`,e).maybeSingle()]);if(q(r.error),q(i.error),z.view!==`unit`||!z.unitView?.preview)return;let a=i.data||{id:e,title:`Unidad`},o=(z.dashboard?.subjects||[]).find(e=>e.id===a.subject_id);z.unitView={preview:!0,assignment:z.unitView.assignment,unit:{...a,subject_name:o?.name||`Materia`},version:r.data,progress:null,requirements:null,quizPolicy:null,loading:!1}}catch(e){if(z.view!==`unit`||!z.unitView?.preview)return;console.error(`unit_preview_error`,e?.message||e),H(`No se pudo abrir la vista previa. ${e?.message||``}`.trim()),z.unitView={...z.unitView,loading:!1}}Q()}}async function hr(){let e=z.unitView;if(!e||e.loading)return;let{data:n,error:r}=await t.rpc(`app_unit_requirements`,{p_assignment_id:e.assignment.id});r||z.view===`unit`&&z.unitView?.assignment.id===e.assignment.id&&(z.unitView={...z.unitView,requirements:n},Q())}async function gr(e){let n=e.currentTarget,r=z.unitView;if(!r||r.loading||n.disabled||r.preview)return;let i=n.dataset.answerKind,a=n.dataset.answerKey,o=n.dataset.answerPart||`reto`,s=i===`exercise`||i===`flashcard`?`exercise:${a}`:`quiz:${o}:${a}`;if(!a)return;if(i===`flashcard`){z.error=``,z.notice=``,n.disabled=!0;try{let{data:e,error:i}=await t.rpc(`app_record_exercise_attempt`,{p_assignment_id:r.assignment.id,p_exercise_key:a,p_answer:{text:n.dataset.answerText||`x`},p_duration_ms:null});if(i)throw i;if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;z.unitResults[s]=e,e.progress&&(z.unitView.progress=e.progress)}catch{if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;H(`No se pudo guardar tu respuesta. Revisa la conexión e intenta de nuevo.`)}Q();return}let c=Number(n.dataset.answerIndex);if(!Number.isNaN(c)){z.error=``,z.notice=``,n.disabled=!0;try{let{data:e,error:n}=i===`exercise`?await t.rpc(`app_record_exercise_attempt`,{p_assignment_id:r.assignment.id,p_exercise_key:a,p_answer:{index:c},p_duration_ms:null}):await t.rpc(`app_submit_quiz_answer`,{p_assignment_id:r.assignment.id,p_part:o,p_question_key:a,p_selected_index:c});if(n)throw n;if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;z.unitResults[s]={...e,selected_index:c},e.progress&&(z.unitView.progress=e.progress)}catch{if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;H(`No se pudo guardar tu respuesta. Revisa la conexión e intenta de nuevo.`)}Q(),hr()}}async function _r(){let e=z.unitView;if(!e||e.loading||e.preview)return;let n=B.querySelector(`#complete-unit-btn`);n&&(n.disabled=!0,n.textContent=`Guardando…`),z.error=``,z.notice=``;let{data:r,error:i}=await t.rpc(`app_complete_unit`,{p_assignment_id:e.assignment.id});i?(H(i.message||`No se pudo completar la unidad. Revisa la conexión e intenta de nuevo.`),Q()):z.view===`unit`&&z.unitView?.assignment.id===e.assignment.id&&(z.unitView.progress=r,U(`Unidad marcada como completada.`),Q())}function vr(e,t){let n=(z.dashboard?.groups||[]).find(t=>t.id===e),r=new Set((t?.overrides||[]).filter(e=>e.status===`closed`).map(e=>e.student_id));return(n?.students||[]).map(e=>({id:e.id,full_name:e.full_name||`Alumno sin nombre`,student_code:e.student_code||``,selected:!r.has(e.id)}))}function yr({mode:e,unitId:t,versionId:n,groupId:r,assignmentId:i=null}){let a=z.dashboard,o=i?(a?.assignments||[]).find(e=>e.id===i):null,s=r||o?.group_id,c=t||o?.unit_id,l=n||o?.unit_version_id,u=(a?.groups||[]).find(e=>e.id===s);if(!u||!c){H(`No se pudo identificar la unidad o el grupo.`);return}let d=(a?.publishedUnits||[]).find(e=>e.id===c),f=vr(s,o);z.unitAssign={mode:e,unitId:c,versionId:l||en(a,c),groupId:s,assignmentId:i,unitTitle:d?.title||`Unidad`,groupName:u.name,students:f,closesAt:o?.closes_at?String(o.closes_at).slice(0,10):``,saving:!1,escHandler:null},Sr()}function br(){let e=z.unitAssign;if(!e)return``;let t=e.students.filter(e=>e.selected).length,n=t===e.students.length,r=t===0;return`
+  `}function Q(){B.innerHTML=ur(z.unitView);let e=B.querySelector(`#back-btn`);e&&e.addEventListener(`click`,dr),B.querySelectorAll(`[data-unit-back]`).forEach(e=>{e.addEventListener(`click`,dr)}),B.querySelectorAll(`[data-unit-scroll]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`#${e.dataset.unitScroll}`);t&&t.scrollIntoView({behavior:`smooth`,block:`start`})})});let t=B.querySelector(`#complete-unit-btn`);t&&t.addEventListener(`click`,gr),B.querySelectorAll(`[data-answer-key]`).forEach(e=>{e.addEventListener(`click`,hr)}),B.querySelectorAll(`[data-retry-question]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.retryQuestion;t&&(delete z.unitResults[t],Q())})}),B.querySelectorAll(`[data-reveal]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.reveal,n=B.querySelector(`[data-flashcard-answer="${t}"]`);n&&(n.classList.toggle(`hidden`),e.textContent=n.classList.contains(`hidden`)?`Ver respuesta`:`Ocultar respuesta`)})}),Je()}function dr(){z.view=`dashboard`,z.unitView=null,z.unitResults={},z.error=``,z.notice=``,$(),K(z.profile)}async function fr(e){let n=(z.dashboard?.units||[]).find(t=>t.id===e);if(n){z.view=`unit`,z.unitResults={},z.error=``,z.notice=``,z.unitView={assignment:n,unit:n.unit,version:null,progress:n.progress,requirements:null,quizPolicy:null,loading:!0},Q();try{let[e,r,i,a]=await Promise.all([t.from(`unit_versions`).select(`content,version`).eq(`id`,n.unit_version_id).maybeSingle(),t.rpc(`app_start_unit`,{p_assignment_id:n.id}),t.rpc(`app_unit_requirements`,{p_assignment_id:n.id}),t.rpc(`app_quiz_policy`)]);if(q(e.error),q(r.error),q(i.error),q(a.error),z.view!==`unit`||z.unitView?.assignment.id!==n.id)return;z.unitView={assignment:n,unit:n.unit,version:e.data,progress:r.data||n.progress,requirements:i.data,quizPolicy:a.data,loading:!1}}catch(e){if(z.view!==`unit`||z.unitView?.assignment.id!==n.id)return;console.error(`open_unit_error`,e?.message||e),H(`No se pudo abrir la unidad. ${e?.message||``}`.trim()),z.unitView={...z.unitView,loading:!1}}Q()}}async function pr(e,n){if(e&&n){z.view=`unit`,z.unitResults={},z.error=``,z.notice=``,z.unitView={preview:!0,assignment:{id:`preview:${e}`,instructions:``},unit:{id:e,title:`Unidad`},version:null,progress:null,requirements:null,quizPolicy:null,loading:!0},Q();try{let[r,i]=await Promise.all([t.from(`unit_versions`).select(`content,version`).eq(`id`,n).maybeSingle(),t.from(`units`).select(`id,title,subject_id,estimated_minutes`).eq(`id`,e).maybeSingle()]);if(q(r.error),q(i.error),z.view!==`unit`||!z.unitView?.preview)return;let a=i.data||{id:e,title:`Unidad`},o=(z.dashboard?.subjects||[]).find(e=>e.id===a.subject_id);z.unitView={preview:!0,assignment:z.unitView.assignment,unit:{...a,subject_name:o?.name||`Materia`},version:r.data,progress:null,requirements:null,quizPolicy:null,loading:!1}}catch(e){if(z.view!==`unit`||!z.unitView?.preview)return;console.error(`unit_preview_error`,e?.message||e),H(`No se pudo abrir la vista previa. ${e?.message||``}`.trim()),z.unitView={...z.unitView,loading:!1}}Q()}}async function mr(){let e=z.unitView;if(!e||e.loading)return;let{data:n,error:r}=await t.rpc(`app_unit_requirements`,{p_assignment_id:e.assignment.id});r||z.view===`unit`&&z.unitView?.assignment.id===e.assignment.id&&(z.unitView={...z.unitView,requirements:n},Q())}async function hr(e){let n=e.currentTarget,r=z.unitView;if(!r||r.loading||n.disabled||r.preview)return;let i=n.dataset.answerKind,a=n.dataset.answerKey,o=n.dataset.answerPart||`reto`,s=i===`exercise`||i===`flashcard`?`exercise:${a}`:`quiz:${o}:${a}`;if(!a)return;if(i===`flashcard`){z.error=``,z.notice=``,n.disabled=!0;try{let{data:e,error:i}=await t.rpc(`app_record_exercise_attempt`,{p_assignment_id:r.assignment.id,p_exercise_key:a,p_answer:{text:n.dataset.answerText||`x`},p_duration_ms:null});if(i)throw i;if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;z.unitResults[s]=e,e.progress&&(z.unitView.progress=e.progress)}catch{if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;H(`No se pudo guardar tu respuesta. Revisa la conexión e intenta de nuevo.`)}Q();return}let c=Number(n.dataset.answerIndex);if(!Number.isNaN(c)){z.error=``,z.notice=``,n.disabled=!0;try{let{data:e,error:n}=i===`exercise`?await t.rpc(`app_record_exercise_attempt`,{p_assignment_id:r.assignment.id,p_exercise_key:a,p_answer:{index:c},p_duration_ms:null}):await t.rpc(`app_submit_quiz_answer`,{p_assignment_id:r.assignment.id,p_part:o,p_question_key:a,p_selected_index:c});if(n)throw n;if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;z.unitResults[s]={...e,selected_index:c},e.progress&&(z.unitView.progress=e.progress)}catch{if(z.view!==`unit`||z.unitView?.assignment.id!==r.assignment.id)return;H(`No se pudo guardar tu respuesta. Revisa la conexión e intenta de nuevo.`)}Q(),mr()}}async function gr(){let e=z.unitView;if(!e||e.loading||e.preview)return;let n=B.querySelector(`#complete-unit-btn`);n&&(n.disabled=!0,n.textContent=`Guardando…`),z.error=``,z.notice=``;let{data:r,error:i}=await t.rpc(`app_complete_unit`,{p_assignment_id:e.assignment.id});i?(H(i.message||`No se pudo completar la unidad. Revisa la conexión e intenta de nuevo.`),Q()):z.view===`unit`&&z.unitView?.assignment.id===e.assignment.id&&(z.unitView.progress=r,U(`Unidad marcada como completada.`),Q())}function _r(e,t){let n=(z.dashboard?.groups||[]).find(t=>t.id===e),r=new Set((t?.overrides||[]).filter(e=>e.status===`closed`).map(e=>e.student_id));return(n?.students||[]).map(e=>({id:e.id,full_name:e.full_name||`Alumno sin nombre`,student_code:e.student_code||``,selected:!r.has(e.id)}))}function vr({mode:e,unitId:t,versionId:n,groupId:r,assignmentId:i=null}){let a=z.dashboard,o=i?(a?.assignments||[]).find(e=>e.id===i):null,s=r||o?.group_id,c=t||o?.unit_id,l=n||o?.unit_version_id,u=(a?.groups||[]).find(e=>e.id===s);if(!u||!c){H(`No se pudo identificar la unidad o el grupo.`);return}let d=(a?.publishedUnits||[]).find(e=>e.id===c),f=_r(s,o);z.unitAssign={mode:e,unitId:c,versionId:l||$t(a,c),groupId:s,assignmentId:i,unitTitle:d?.title||`Unidad`,groupName:u.name,students:f,closesAt:o?.closes_at?String(o.closes_at).slice(0,10):``,saving:!1,escHandler:null},xr()}function yr(){let e=z.unitAssign;if(!e)return``;let t=e.students.filter(e=>e.selected).length,n=t===e.students.length,r=t===0;return`
     <div class="unit-assign-overlay" data-unit-assign-overlay>
       <section class="unit-assign-dialog" role="dialog" aria-modal="true" aria-labelledby="unit-assign-title">
         <button type="button" class="ficha-close" data-unit-assign-close aria-label="Cerrar">✕</button>
@@ -3545,7 +3430,7 @@ npm run dev</code></pre>
         </footer>
       </section>
     </div>
-  `}function xr(){let e=document.querySelector(`[data-unit-assign-overlay]`),t=z.unitAssign;if(!e||!t)return;let n=()=>Cr();e.querySelectorAll(`[data-unit-assign-close]`).forEach(e=>{e.addEventListener(`click`,n)}),e.addEventListener(`click`,t=>{t.target===e&&n()}),t.escHandler=Ue(e,n),e.querySelectorAll(`[data-unit-assign-student]`).forEach(e=>{e.addEventListener(`change`,()=>{let n=t.students.find(t=>t.id===e.dataset.unitAssignStudent);n&&(n.selected=e.checked),Sr()})}),e.querySelector(`[data-unit-assign-all]`)?.addEventListener(`click`,()=>{t.students.forEach(e=>{e.selected=!0}),Sr()}),e.querySelector(`[data-unit-assign-none]`)?.addEventListener(`click`,()=>{t.students.forEach(e=>{e.selected=!1}),Sr()});let r=e.querySelector(`[data-unit-assign-closes]`);r&&r.addEventListener(`change`,()=>{t.closesAt=r.value}),e.querySelector(`[data-unit-assign-save]`)?.addEventListener(`click`,e=>{wr(e.currentTarget)})}function Sr(){document.querySelectorAll(`[data-unit-assign-overlay]`).forEach(e=>e.remove()),z.unitAssign?.escHandler&&(z.unitAssign.escHandler(),z.unitAssign.escHandler=null);let e=br();e?(document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`),xr(),requestAnimationFrame(()=>{document.querySelector(`[data-unit-assign-close]`)?.focus()})):document.body.classList.remove(`unit-assign-open`)}function Cr(){z.unitAssign?.escHandler&&z.unitAssign.escHandler(),z.unitAssign=null,document.querySelectorAll(`[data-unit-assign-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function wr(e){let n=z.unitAssign;if(!n||n.saving)return;let r=n.students.filter(e=>e.selected);if(!r.length)return;let i=document.querySelector(`[data-unit-assign-error]`),a=()=>{n.saving=!1,e&&(e.disabled=!1,e.textContent=n.mode===`activate`?`Activar para ${r.length} ${r.length===1?`alumno`:`alumnos`}`:`Guardar cambios`)};i&&(i.hidden=!0,i.textContent=``),n.saving=!0,e&&(e.disabled=!0,e.textContent=`Guardando…`);let o=n.closesAt?`${n.closesAt}T23:59:59`:null;try{let e=n.assignmentId;if(n.mode===`activate`){if(!n.versionId)throw Error(`La unidad no tiene una versión publicada.`);let{data:r,error:i}=await t.from(`unit_assignments`).insert({group_id:n.groupId,unit_id:n.unitId,unit_version_id:n.versionId,status:`active`,visible:!0,opens_at:new Date().toISOString(),closes_at:o,created_by:z.profile?.id??null}).select(`id`).single();if(i)throw i;e=r.id}else{let{error:n}=await t.from(`unit_assignments`).update({closes_at:o}).eq(`id`,e);if(n)throw n}let i=n.students.filter(e=>!e.selected);if(i.length){let n=i.map(t=>({assignment_id:e,student_id:t.id,status:`closed`,created_by:z.profile?.id??null})),{error:r}=await t.from(`student_unit_overrides`).upsert(n,{onConflict:`assignment_id,student_id`});if(r)throw r}if(n.mode===`manage`&&r.length){let{error:n}=await t.from(`student_unit_overrides`).update({status:`active`}).eq(`assignment_id`,e).in(`student_id`,r.map(e=>e.id));if(n)throw n}let a=r.length;Cr(),U(n.mode===`activate`?`Unidad activada para ${a} ${a===1?`alumno`:`alumnos`}.`:`Alumnos de la unidad actualizados.`),await K(z.profile)}catch(e){a(),i&&(i.hidden=!1,i.textContent=e?.message||`No se pudo guardar la activación.`)}}function Tr(e){let[t,n]=String(e.dataset.activateUnit||``).split(`:`),r=e.dataset.unitGroup||e.closest(`[data-group-id]`)?.dataset.groupId||z.subjectsGroupId;!t||!n||!r||e.disabled?H(`No se pudo identificar la unidad o el grupo.`):(z.error=``,z.notice=``,yr({mode:`activate`,unitId:t,versionId:n,groupId:r}))}function Er(e){let t=e.dataset.manageAssignment,n=e.dataset.unitGroup;t&&!e.disabled&&(z.error=``,z.notice=``,yr({mode:`manage`,assignmentId:t,groupId:n}))}async function Dr(e,n){let r=e.dataset.closeAssignment||e.dataset.reopenAssignment;if(!r||e.disabled)return;let i=n===`active`;z.error=``,z.notice=``,e.disabled=!0,e.textContent=i?`Reabriendo…`:`Cerrando…`;try{let{error:e}=await t.from(`unit_assignments`).update({status:n,...i?{closes_at:null,opens_at:new Date().toISOString()}:{}}).eq(`id`,r);if(e)throw e;U(i?`Unidad reabierta. Los alumnos pueden continuar.`:`Unidad cerrada. El progreso de los alumnos se conserva.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo ${i?`reabrir`:`cerrar`} la unidad.`),e.disabled=!1,e.textContent=i?`Reabrir`:`Cerrar`}}function Or(e){return Array.isArray(e)?e.filter(Boolean).map(kr).join(`, `):``}function kr(e){return typeof e==`string`?e:e&&typeof e==`object`&&e.name?e.name:``}function Ar(e){let t=(Array.isArray(e)?e:[]).map(e=>({name:typeof e==`string`?e:e?.name,matches:Array.isArray(e?.matches)?e.matches.map(String):[]})).filter(e=>!!e.name),n={};for(let e of Ne)for(let t of e.tags)n[t]=(n[t]||0)+1;let r=t.map(e=>({...e,weight:e.matches.reduce((e,t)=>e+1/(n[t]||1),0)})).sort((e,t)=>t.weight-e.weight||e.name.localeCompare(t.name)),i=r[0]?.weight||1;return r.map(e=>({name:e.name,matches:e.matches,score:Math.round(e.weight/i*100)}))}function jr(e){return`<div class="ficha-loading"><span class="spinner" aria-hidden="true"></span><span>${V(e)}</span></div>`}function Mr(e,t,n,r,i){return`
+  `}function br(){let e=document.querySelector(`[data-unit-assign-overlay]`),t=z.unitAssign;if(!e||!t)return;let n=()=>Sr();e.querySelectorAll(`[data-unit-assign-close]`).forEach(e=>{e.addEventListener(`click`,n)}),e.addEventListener(`click`,t=>{t.target===e&&n()}),t.escHandler=Ue(e,n),e.querySelectorAll(`[data-unit-assign-student]`).forEach(e=>{e.addEventListener(`change`,()=>{let n=t.students.find(t=>t.id===e.dataset.unitAssignStudent);n&&(n.selected=e.checked),xr()})}),e.querySelector(`[data-unit-assign-all]`)?.addEventListener(`click`,()=>{t.students.forEach(e=>{e.selected=!0}),xr()}),e.querySelector(`[data-unit-assign-none]`)?.addEventListener(`click`,()=>{t.students.forEach(e=>{e.selected=!1}),xr()});let r=e.querySelector(`[data-unit-assign-closes]`);r&&r.addEventListener(`change`,()=>{t.closesAt=r.value}),e.querySelector(`[data-unit-assign-save]`)?.addEventListener(`click`,e=>{Cr(e.currentTarget)})}function xr(){document.querySelectorAll(`[data-unit-assign-overlay]`).forEach(e=>e.remove()),z.unitAssign?.escHandler&&(z.unitAssign.escHandler(),z.unitAssign.escHandler=null);let e=yr();e?(document.body.insertAdjacentHTML(`beforeend`,e),document.body.classList.add(`unit-assign-open`),br(),requestAnimationFrame(()=>{document.querySelector(`[data-unit-assign-close]`)?.focus()})):document.body.classList.remove(`unit-assign-open`)}function Sr(){z.unitAssign?.escHandler&&z.unitAssign.escHandler(),z.unitAssign=null,document.querySelectorAll(`[data-unit-assign-overlay]`).forEach(e=>e.remove()),document.body.classList.remove(`unit-assign-open`)}async function Cr(e){let n=z.unitAssign;if(!n||n.saving)return;let r=n.students.filter(e=>e.selected);if(!r.length)return;let i=document.querySelector(`[data-unit-assign-error]`),a=()=>{n.saving=!1,e&&(e.disabled=!1,e.textContent=n.mode===`activate`?`Activar para ${r.length} ${r.length===1?`alumno`:`alumnos`}`:`Guardar cambios`)};i&&(i.hidden=!0,i.textContent=``),n.saving=!0,e&&(e.disabled=!0,e.textContent=`Guardando…`);let o=n.closesAt?`${n.closesAt}T23:59:59`:null;try{let e=n.assignmentId;if(n.mode===`activate`){if(!n.versionId)throw Error(`La unidad no tiene una versión publicada.`);let{data:r,error:i}=await t.from(`unit_assignments`).insert({group_id:n.groupId,unit_id:n.unitId,unit_version_id:n.versionId,status:`active`,visible:!0,opens_at:new Date().toISOString(),closes_at:o,created_by:z.profile?.id??null}).select(`id`).single();if(i)throw i;e=r.id}else{let{error:n}=await t.from(`unit_assignments`).update({closes_at:o}).eq(`id`,e);if(n)throw n}let i=n.students.filter(e=>!e.selected);if(i.length){let n=i.map(t=>({assignment_id:e,student_id:t.id,status:`closed`,created_by:z.profile?.id??null})),{error:r}=await t.from(`student_unit_overrides`).upsert(n,{onConflict:`assignment_id,student_id`});if(r)throw r}if(n.mode===`manage`&&r.length){let{error:n}=await t.from(`student_unit_overrides`).update({status:`active`}).eq(`assignment_id`,e).in(`student_id`,r.map(e=>e.id));if(n)throw n}let a=r.length;Sr(),U(n.mode===`activate`?`Unidad activada para ${a} ${a===1?`alumno`:`alumnos`}.`:`Alumnos de la unidad actualizados.`),await K(z.profile)}catch(e){a(),i&&(i.hidden=!1,i.textContent=e?.message||`No se pudo guardar la activación.`)}}function wr(e){let[t,n]=String(e.dataset.activateUnit||``).split(`:`),r=e.dataset.unitGroup||e.closest(`[data-group-id]`)?.dataset.groupId||z.subjectsGroupId;!t||!n||!r||e.disabled?H(`No se pudo identificar la unidad o el grupo.`):(z.error=``,z.notice=``,vr({mode:`activate`,unitId:t,versionId:n,groupId:r}))}function Tr(e){let t=e.dataset.manageAssignment,n=e.dataset.unitGroup;t&&!e.disabled&&(z.error=``,z.notice=``,vr({mode:`manage`,assignmentId:t,groupId:n}))}async function Er(e,n){let r=e.dataset.closeAssignment||e.dataset.reopenAssignment;if(!r||e.disabled)return;let i=n===`active`;z.error=``,z.notice=``,e.disabled=!0,e.textContent=i?`Reabriendo…`:`Cerrando…`;try{let{error:e}=await t.from(`unit_assignments`).update({status:n,...i?{closes_at:null,opens_at:new Date().toISOString()}:{}}).eq(`id`,r);if(e)throw e;U(i?`Unidad reabierta. Los alumnos pueden continuar.`:`Unidad cerrada. El progreso de los alumnos se conserva.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo ${i?`reabrir`:`cerrar`} la unidad.`),e.disabled=!1,e.textContent=i?`Reabrir`:`Cerrar`}}function Dr(e){return Array.isArray(e)?e.filter(Boolean).map(Or).join(`, `):``}function Or(e){return typeof e==`string`?e:e&&typeof e==`object`&&e.name?e.name:``}function kr(e){let t=(Array.isArray(e)?e:[]).map(e=>({name:typeof e==`string`?e:e?.name,matches:Array.isArray(e?.matches)?e.matches.map(String):[]})).filter(e=>!!e.name),n={};for(let e of Ne)for(let t of e.tags)n[t]=(n[t]||0)+1;let r=t.map(e=>({...e,weight:e.matches.reduce((e,t)=>e+1/(n[t]||1),0)})).sort((e,t)=>t.weight-e.weight||e.name.localeCompare(t.name)),i=r[0]?.weight||1;return r.map(e=>({name:e.name,matches:e.matches,score:Math.round(e.weight/i*100)}))}function Ar(e){return`<div class="ficha-loading"><span class="spinner" aria-hidden="true"></span><span>${V(e)}</span></div>`}function jr(e,t,n,r,i){return`
     <div class="ficha-stat ${V(r||``)}">
       <span class="ficha-stat-icon" aria-hidden="true">${e}</span>
       <div class="ficha-stat-copy">
@@ -3553,7 +3438,7 @@ npm run dev</code></pre>
         <small data-ficha-stat-label="${V(i)}">${V(n)}</small>
       </div>
     </div>
-  `}function Nr(e,{mini:t=!1,hidden:n=!1}={}){let r=Math.max(0,Math.min(100,Math.round(Number(e)||0))),i=2*Math.PI*42,a=i*(1-r/100),o=t?`score-ring`:`ficha-ring`,s=t?`<strong>${r}</strong>`:`<div class="ficha-ring-center"><strong>${r}</strong><small>/100</small></div>`;return`
+  `}function Mr(e,{mini:t=!1,hidden:n=!1}={}){let r=Math.max(0,Math.min(100,Math.round(Number(e)||0))),i=2*Math.PI*42,a=i*(1-r/100),o=t?`score-ring`:`ficha-ring`,s=t?`<strong>${r}</strong>`:`<div class="ficha-ring-center"><strong>${r}</strong><small>/100</small></div>`;return`
     <div class="${o} ${Ut(r)}" ${n?`aria-hidden="true"`:`role="img" aria-label="Score general ${r} de 100"`}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle class="ring-track" cx="50" cy="50" r="42" />
@@ -3561,7 +3446,7 @@ npm run dev</code></pre>
       </svg>
       ${s}
     </div>
-  `}function Pr(e){return e.length?`
+  `}function Nr(e){return e.length?`
     <div class="ficha-subject-list">
       ${e.map(e=>{let t=e.total?Math.round(e.done/e.total*100):0;return`
           <div class="ficha-subject">
@@ -3579,7 +3464,7 @@ npm run dev</code></pre>
           </div>
         `}).join(``)}
     </div>
-  `:`<p class="ficha-empty">Sin avance registrado todavía. Cuando empiece una unidad aparecerá aquí.</p>`}function Fr(e){return e?`
+  `:`<p class="ficha-empty">Sin avance registrado todavía. Cuando empiece una unidad aparecerá aquí.</p>`}function Pr(e){return e?`
     <article class="ficha-card ficha-focus">
       <span class="card-label">Siguiente paso</span>
       <h3>⏭️ ${V(e)}</h3>
@@ -3592,7 +3477,7 @@ npm run dev</code></pre>
         <h3>🎉 ¡Al día!</h3>
         <p class="card-sub">No le falta ninguna unidad por empezar. Aprovecha para reforzar las materias con menor precisión.</p>
       </article>
-    `}function Ir(e){return new Map((e.board||[]).map(e=>[e.id,e.name]))}function Lr(e,t){let n=Array.isArray(t?.units)?t.units:[];if(!n.length)return null;let r=Ir(e),i=new Map((e.board||[]).map(e=>[e.id,e.color||`#5b8cff`])),a=new Map;for(let e of n){let t=e.subject||`unknown`,n=r.get(t)||String(t);a.has(t)||a.set(t,{subject:n,color:i.get(t)||`#5b8cff`,done:0,total:0,accuracySum:0,accuracyCount:0});let o=a.get(t);o.total+=1,(e.status===`completed`||e.status===`mastered`)&&(o.done+=1),e.accuracy!=null&&(o.accuracySum+=Number(e.accuracy),o.accuracyCount+=1)}return[...a.values()].map(e=>({subject:e.subject,color:e.color,done:e.done,total:e.total,accuracy:e.accuracyCount?Math.round(e.accuracySum/e.accuracyCount):null}))}function Rr(e,t){let n=Array.isArray(t?.units)?t.units:[],r=Ir(e);return n.length?`
+    `}function Fr(e){return new Map((e.board||[]).map(e=>[e.id,e.name]))}function Ir(e,t){let n=Array.isArray(t?.units)?t.units:[];if(!n.length)return null;let r=Fr(e),i=new Map((e.board||[]).map(e=>[e.id,e.color||`#5b8cff`])),a=new Map;for(let e of n){let t=e.subject||`unknown`,n=r.get(t)||String(t);a.has(t)||a.set(t,{subject:n,color:i.get(t)||`#5b8cff`,done:0,total:0,accuracySum:0,accuracyCount:0});let o=a.get(t);o.total+=1,(e.status===`completed`||e.status===`mastered`)&&(o.done+=1),e.accuracy!=null&&(o.accuracySum+=Number(e.accuracy),o.accuracyCount+=1)}return[...a.values()].map(e=>({subject:e.subject,color:e.color,done:e.done,total:e.total,accuracy:e.accuracyCount?Math.round(e.accuracySum/e.accuracyCount):null}))}function Lr(e,t){let n=Array.isArray(t?.units)?t.units:[],r=Fr(e);return n.length?`
     <div class="ficha-unit-list">
       ${n.map(e=>{let t=e.status||`not_started`,n=t===`completed`||t===`mastered`?`success`:t===`in_progress`?`pill-blue`:``;return`
           <div class="ficha-unit-row">
@@ -3605,7 +3490,7 @@ npm run dev</code></pre>
           </div>
         `}).join(``)}
     </div>
-  `:`<p class="ficha-empty">Este alumno no tiene unidades asignadas.</p>`}function zr(e,t,n){let r=Array.isArray(n?.recent)?n.recent:[],i=(e.overview?.recent||[]).filter(e=>e.student===t.student_code).map(e=>({ts:e.ts,kind:e.kind===`completed`?`unidad`:`ejercicio`,text:e.text,ok:e.ok})),a=[...r,...i].filter(e=>e.ts).sort((e,t)=>new Date(t.ts)-new Date(e.ts)).slice(0,10);return a.length?`
+  `:`<p class="ficha-empty">Este alumno no tiene unidades asignadas.</p>`}function Rr(e,t,n){let r=Array.isArray(n?.recent)?n.recent:[],i=(e.overview?.recent||[]).filter(e=>e.student===t.student_code).map(e=>({ts:e.ts,kind:e.kind===`completed`?`unidad`:`ejercicio`,text:e.text,ok:e.ok})),a=[...r,...i].filter(e=>e.ts).sort((e,t)=>new Date(t.ts)-new Date(e.ts)).slice(0,10);return a.length?`
     <div class="ficha-timeline">
       ${a.map(e=>{let t=e.kind===`quiz`?`🧠`:e.kind===`unidad`?`📚`:`✏️`;return`
           <div class="ficha-timeline-item">
@@ -3618,14 +3503,14 @@ npm run dev</code></pre>
           </div>
         `}).join(``)}
     </div>
-  `:`<p class="ficha-empty">Sin actividad registrada todavía.</p>`}function Br(e,t){let n=Array.isArray(t)?t.map(kr).filter(Boolean):[];return n.length?`
+  `:`<p class="ficha-empty">Sin actividad registrada todavía.</p>`}function zr(e,t){let n=Array.isArray(t)?t.map(Or).filter(Boolean):[];return n.length?`
     <div class="ficha-tag-group">
       <span class="card-label">${V(e)}</span>
       <div class="ficha-tags">
         ${n.map(e=>`<span class="ficha-tag">${V(e)}</span>`).join(``)}
       </div>
     </div>
-  `:``}function Vr(e){let t=e.personality&&typeof e.personality==`object`?e.personality:null,n=e.aptitude&&typeof e.aptitude==`object`?e.aptitude:null,r=!!t?.completed_at,i=!!n?.completed_at,a=t?.scores||{},o=Array.isArray(n?.career_suggestions)?n.career_suggestions:[],s=Array.isArray(n?.interests)?n.interests:[];return`
+  `:``}function Br(e){let t=e.personality&&typeof e.personality==`object`?e.personality:null,n=e.aptitude&&typeof e.aptitude==`object`?e.aptitude:null,r=!!t?.completed_at,i=!!n?.completed_at,a=t?.scores||{},o=Array.isArray(n?.career_suggestions)?n.career_suggestions:[],s=Array.isArray(n?.interests)?n.interests:[];return`
     <div class="ficha-test-results">
       <article class="ficha-card">
         <div class="ficha-card-head">
@@ -3663,7 +3548,7 @@ npm run dev</code></pre>
         ${i?`
           ${o.length?`
             <div class="test-career-results">
-              ${Ar(o).slice(0,6).map(e=>`
+              ${kr(o).slice(0,6).map(e=>`
                   <div class="test-career-row">
                     <div>
                       <strong>${V(e.name)}</strong>
@@ -3688,7 +3573,7 @@ npm run dev</code></pre>
         `:`<p class="ficha-empty">Cuando lo complete, aquí verás sus intereses y carreras sugeridas.</p>`}
       </article>
     </div>
-  `}function Hr(e,t){let n=[[`Carreras sugeridas`,t.career_suggestions],[`Intereses`,t.interests],[`Aptitudes`,t.aptitudes],[`Fortalezas`,t.strengths],[`Áreas a trabajar`,t.weaknesses]].map(([e,t])=>Br(e,t)).filter(Boolean).join(``);return`
+  `}function Vr(e,t){let n=[[`Carreras sugeridas`,t.career_suggestions],[`Intereses`,t.interests],[`Aptitudes`,t.aptitudes],[`Fortalezas`,t.strengths],[`Áreas a trabajar`,t.weaknesses]].map(([e,t])=>zr(e,t)).filter(Boolean).join(``);return`
     <div class="ficha-profile-summary">
       <div class="ficha-profile-career">
         <span class="card-label">Meta vocacional</span>
@@ -3698,12 +3583,12 @@ npm run dev</code></pre>
       ${n?`<div class="ficha-tag-groups">${n}</div>`:`<p class="ficha-empty">Todavía no hay intereses ni aptitudes registradas.</p>`}
     </div>
 
-    ${Vr(t)}
+    ${Br(t)}
 
     <form class="form ficha-profile-form" data-save-profile="${V(e.id)}">
       <div class="ficha-form-grid">
         <label class="field"><span>Carrera que quiere</span><input name="career_choice" value="${V(t.career_choice||``)}" placeholder="ej. Medicina"></label>
-        <label class="field"><span>Áreas a trabajar (separadas por coma)</span><input name="weaknesses" value="${V(Or(t.weaknesses))}" placeholder="organización, ansiedad…"></label>
+        <label class="field"><span>Áreas a trabajar (separadas por coma)</span><input name="weaknesses" value="${V(Dr(t.weaknesses))}" placeholder="organización, ansiedad…"></label>
         <label class="field wide"><span>Notas de orientación vocacional</span><textarea name="vocational_notes" placeholder="Acuerdos, seguimiento y observaciones de orientación…">${V(t.vocational_notes||``)}</textarea></label>
       </div>
       <p class="hint">🔒 Carreras sugeridas, intereses, aptitudes y fortalezas salen de los tests del alumno; no se editan a mano.</p>
@@ -3711,7 +3596,7 @@ npm run dev</code></pre>
         <button class="btn primary" type="submit">Guardar perfil profesional</button>
       </div>
     </form>
-  `}function Ur(e){return`
+  `}function Hr(e){return`
     <div class="ficha-observations-layout">
       <article class="ficha-card">
         <div class="ficha-card-head">
@@ -3749,10 +3634,10 @@ npm run dev</code></pre>
         <div class="ficha-card-head">
           <div><h3>📝 Historial</h3><p class="card-sub">Observaciones internas y compartidas con el tutor.</p></div>
         </div>
-        <div data-observations-list="${V(e.id)}">${jr(`Cargando observaciones…`)}</div>
+        <div data-observations-list="${V(e.id)}">${Ar(`Cargando observaciones…`)}</div>
       </article>
     </div>
-  `}function Wr(e,t,n=null){let r=e.studentProfiles?.get(t.id)||{},i=Wt(e,t.student_code),a=Gt(e,t.student_code),o=(e.overview?.scores?.students||[]).find(e=>e.code===t.student_code)||{},s=n?.stats||{},c=Number(o.score??0),l=Number(s.xp??o.xp??t.stats?.xp_total??0),u=Number(s.streak??t.stats?.current_streak??0),d=Number(s.best??t.stats?.best_streak??0),f=Number(s.units??o.units_done??t.stats?.units_completed??0),p=Number(o.units_total??e.overview?.published_units_total??0),m=s.accuracy??o.accuracy??null,h=Number(o.absences??0),g=s.last||t.stats?.last_activity_date||null,_=(t.full_name||`A`).trim().slice(0,1).toUpperCase(),v=t.status||`active`,y=v===`active`?`Activa`:v===`inactive`?`Inactiva`:v;return`
+  `}function Ur(e,t,n=null){let r=e.studentProfiles?.get(t.id)||{},i=Wt(e,t.student_code),a=Gt(e,t.student_code),o=(e.overview?.scores?.students||[]).find(e=>e.code===t.student_code)||{},s=n?.stats||{},c=Number(o.score??0),l=Number(s.xp??o.xp??t.stats?.xp_total??0),u=Number(s.streak??t.stats?.current_streak??0),d=Number(s.best??t.stats?.best_streak??0),f=Number(s.units??o.units_done??t.stats?.units_completed??0),p=Number(o.units_total??e.overview?.published_units_total??0),m=s.accuracy??o.accuracy??null,h=Number(o.absences??0),g=s.last||t.stats?.last_activity_date||null,_=(t.full_name||`A`).trim().slice(0,1).toUpperCase(),v=t.status||`active`,y=v===`active`?`Activa`:v===`inactive`?`Inactiva`:v;return`
     <div class="ficha-overlay" data-ficha-overlay>
       <section class="ficha-dialog" role="dialog" aria-modal="true" aria-labelledby="ficha-title" data-ficha-dialog="${V(t.id)}" data-detail-loaded="${n?`1`:`0`}">
         <button type="button" class="ficha-close" data-ficha-close aria-label="Cerrar ficha">✕</button>
@@ -3771,18 +3656,18 @@ npm run dev</code></pre>
             </div>
           </div>
           <div class="ficha-score">
-            ${Nr(c)}
+            ${Mr(c)}
             <span>Score general</span>
             <small data-ficha-last>${g?`Última actividad ${V(Y(g))}`:`Sin actividad registrada`}</small>
           </div>
         </header>
 
         <div class="ficha-stat-grid">
-          ${Mr(`⚡`,l.toLocaleString(`es-MX`),`XP acumulados`,`violet`,`xp`)}
-          ${Mr(`🔥`,u,d?`Racha actual · récord ${d}`:`Racha actual`,`amber`,`streak`)}
-          ${Mr(`📚`,p?`${f}/${p}`:f,`Unidades completadas`,`blue`,`units`)}
-          ${Mr(`🎯`,m==null?`—`:`${Math.round(m)}%`,`Precisión en ejercicios`,`green`,`accuracy`)}
-          ${Mr(`🗓️`,h,`Faltas registradas`,h?`red`:`green`,`absences`)}
+          ${jr(`⚡`,l.toLocaleString(`es-MX`),`XP acumulados`,`violet`,`xp`)}
+          ${jr(`🔥`,u,d?`Racha actual · récord ${d}`:`Racha actual`,`amber`,`streak`)}
+          ${jr(`📚`,p?`${f}/${p}`:f,`Unidades completadas`,`blue`,`units`)}
+          ${jr(`🎯`,m==null?`—`:`${Math.round(m)}%`,`Precisión en ejercicios`,`green`,`accuracy`)}
+          ${jr(`🗓️`,h,`Faltas registradas`,h?`red`:`green`,`absences`)}
         </div>
 
         <nav class="ficha-tabs" role="tablist" aria-label="Secciones de la ficha">
@@ -3798,38 +3683,38 @@ npm run dev</code></pre>
                 <div class="ficha-card-head">
                   <div><h3>📚 Cómo va por materia</h3><p class="card-sub">Avance sobre las unidades publicadas de cada materia.</p></div>
                 </div>
-                <div data-ficha-subjects>${Pr(i)}</div>
+                <div data-ficha-subjects>${Nr(i)}</div>
               </article>
 
-              ${Fr(a)}
+              ${Pr(a)}
 
               <article class="ficha-card ficha-span-2">
                 <div class="ficha-card-head">
                   <div><h3>🧩 Unidades asignadas</h3><p class="card-sub">Estatus, intentos y precisión por unidad.</p></div>
                 </div>
-                <div data-ficha-units>${n?Rr(e,n):jr(`Cargando unidades…`)}</div>
+                <div data-ficha-units>${n?Lr(e,n):Ar(`Cargando unidades…`)}</div>
               </article>
 
               <article class="ficha-card ficha-span-2">
                 <div class="ficha-card-head">
                   <div><h3>🕒 Actividad reciente</h3><p class="card-sub">Últimos ejercicios y quizzes registrados.</p></div>
                 </div>
-                <div data-ficha-activity>${n?zr(e,t,n):jr(`Cargando actividad…`)}</div>
+                <div data-ficha-activity>${n?Rr(e,t,n):Ar(`Cargando actividad…`)}</div>
               </article>
             </div>
           </section>
 
           <section class="ficha-panel hidden" data-ficha-panel="perfil" id="ficha-panel-perfil" role="tabpanel">
-            <div data-ficha-profile-panel>${Hr(t,r)}</div>
+            <div data-ficha-profile-panel>${Vr(t,r)}</div>
           </section>
 
           <section class="ficha-panel hidden" data-ficha-panel="observaciones" id="ficha-panel-observaciones" role="tabpanel">
-            ${Ur(t)}
+            ${Hr(t)}
           </section>
         </div>
       </section>
     </div>
-  `}function Gr(e,t=`ok`){if(!document.querySelector(`.ficha-dialog`)){t===`error`?H(e):U(e);return}let n=document.querySelector(`[data-ficha-toast]`);n||(n=document.createElement(`div`),n.dataset.fichaToast=``,document.body.appendChild(n)),n.className=`ficha-toast ${t}`,n.textContent=e,clearTimeout(n._hideTimer),n._hideTimer=setTimeout(()=>n.remove(),4200)}function Kr(e,t=document){let n=t.querySelector(`[data-save-profile="${e}"]`);n&&n.addEventListener(`submit`,t=>Qr(t,e))}function qr(e){let t=document.querySelector(`[data-ficha-overlay]`);if(!t)return;let n=()=>Jr();t.querySelectorAll(`[data-ficha-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),t.querySelectorAll(`[data-ficha-tab]`).forEach(e=>{e.addEventListener(`click`,()=>{let n=e.dataset.fichaTab;t.querySelectorAll(`[data-ficha-tab]`).forEach(t=>{let n=t===e;t.classList.toggle(`active`,n),t.setAttribute(`aria-selected`,String(n))}),t.querySelectorAll(`[data-ficha-panel]`).forEach(e=>{e.classList.toggle(`hidden`,e.dataset.fichaPanel!==n)})})}),Kr(e,t);let r=t.querySelector(`[data-add-observation="${e}"]`);r&&r.addEventListener(`submit`,t=>ei(t,e)),z.fichaEscHandler=Ue(t,n),$r(e)}function Jr({silent:e=!1}={}){let t=document.querySelector(`[data-ficha-overlay]`);t&&t.remove(),document.querySelectorAll(`[data-ficha-toast]`).forEach(e=>e.remove()),document.body.classList.remove(`ficha-open`),z.fichaEscHandler&&=(z.fichaEscHandler(),null);let n=z.fichaTrigger;z.fichaStudentId=null,z.fichaTrigger=null,!e&&n?.isConnected&&n.focus()}function Yr(e,t=null){let n=z.dashboard,r=(n?.students||[]).find(t=>t.id===e);r&&(Jr({silent:!0}),z.fichaStudentId=e,z.fichaTrigger=t,document.body.insertAdjacentHTML(`beforeend`,Wr(n,r)),document.body.classList.add(`ficha-open`),qr(e),Zr(e),requestAnimationFrame(()=>{document.querySelector(`[data-ficha-close]`)?.focus()}))}function Xr(e,t,n){let r=[...document.querySelectorAll(`[data-ficha-dialog]`)].find(e=>e.dataset.fichaDialog===t.id);if(!r)return;let i=n?.stats||{},a=(e.overview?.scores?.students||[]).find(e=>e.code===t.student_code)||{},o=Number(a.units_total??e.overview?.published_units_total??0),s=(e,t)=>{let n=r.querySelector(`[data-ficha-stat="${e}"]`);n&&(n.textContent=t)};s(`xp`,Number(i.xp??a.xp??0).toLocaleString(`es-MX`)),s(`streak`,String(i.streak??0)),i.best!=null&&((e,t)=>{let n=r.querySelector(`[data-ficha-stat-label="${e}"]`);n&&(n.textContent=t)})(`streak`,`Racha actual · récord ${i.best}`),s(`units`,o?`${i.units??0}/${o}`:String(i.units??0)),s(`accuracy`,i.accuracy==null?`—`:`${Math.round(i.accuracy)}%`);let c=r.querySelector(`[data-ficha-last]`);c&&(c.textContent=i.last?`Última actividad ${Y(i.last)}`:`Sin actividad registrada`);let l=r.querySelector(`[data-ficha-subjects]`);if(l){let t=Lr(e,n);t&&(l.innerHTML=Pr(t))}let u=r.querySelector(`[data-ficha-units]`);u&&(u.innerHTML=Rr(e,n));let d=r.querySelector(`[data-ficha-activity]`);d&&(d.innerHTML=zr(e,t,n)),r.dataset.detailLoaded=`1`}async function Zr(e){let{data:n,error:r}=await t.rpc(`app_student_detail`,{p_student_id:e}),i=[...document.querySelectorAll(`[data-ficha-dialog]`)].find(t=>t.dataset.fichaDialog===e);if(!i)return;if(r||!n){let e=`No se pudo cargar el detalle: ${r?.message||`error`}`,t=i.querySelector(`[data-ficha-units]`),n=i.querySelector(`[data-ficha-activity]`);t&&(t.innerHTML=`<p class="ficha-empty">${V(e)}</p>`),n&&(n.innerHTML=`<p class="ficha-empty">${V(e)}</p>`);return}let a=(z.dashboard?.students||[]).find(t=>t.id===e);a&&Xr(z.dashboard,a,n)}async function Qr(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=e=>String(e||``).split(`,`).map(e=>e.trim()).filter(Boolean),o=e=>{let t=String(e||``).trim();if(!t)return{};try{let e=JSON.parse(t);return e&&typeof e==`object`?e:{nota:t}}catch{return{nota:t}}},s={student_id:n,career_choice:String(i.get(`career_choice`)||``).trim()||null,weaknesses:a(i.get(`weaknesses`)),vocational_notes:String(i.get(`vocational_notes`)||``).trim()||null,updated_at:new Date().toISOString()};i.has(`career_suggestions`)&&(s.career_suggestions=a(i.get(`career_suggestions`))),i.has(`interests`)&&(s.interests=a(i.get(`interests`))),i.has(`aptitudes`)&&(s.aptitudes=a(i.get(`aptitudes`))),i.has(`strengths`)&&(s.strengths=a(i.get(`strengths`))),i.has(`personality`)&&(s.personality=o(i.get(`personality`))),i.has(`aptitude`)&&(s.aptitude=o(i.get(`aptitude`))),z.error=``,z.notice=``;let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0);let{error:l}=await t.from(`student_profiles`).upsert(s,{onConflict:`student_id`});if(c&&(c.disabled=!1),l){Gr(l?.message||`No se pudo guardar el perfil profesional.`,`error`);return}if(z.dashboard?.studentProfiles){let e=z.dashboard.studentProfiles.get(n)||{};z.dashboard.studentProfiles.set(n,{...e,...s})}let u=document.querySelector(`[data-ficha-profile-panel]`),d=(z.dashboard?.students||[]).find(e=>e.id===n);u&&d&&z.dashboard?.studentProfiles&&(u.innerHTML=Hr(d,z.dashboard.studentProfiles.get(n)||{}),Kr(n,u)),Gr(`Perfil profesional guardado.`,`ok`)}async function $r(e){let n=document.querySelector(`[data-observations-list="${e}"]`);if(!n)return;let{data:r,error:i}=await t.from(`observations`).select(`id,category,body,visibility,created_at,author_id`).eq(`student_id`,e).is(`deleted_at`,null).order(`created_at`,{ascending:!1});n.innerHTML=i||!r?.length?i?`<p class="ficha-empty">No se pudieron cargar las observaciones: ${V(i.message||`error`)}</p>`:`<p class="ficha-empty">Sin observaciones todavía. La primera que registres aparecerá aquí.</p>`:`
+  `}function Wr(e,t=`ok`){if(!document.querySelector(`.ficha-dialog`)){t===`error`?H(e):U(e);return}let n=document.querySelector(`[data-ficha-toast]`);n||(n=document.createElement(`div`),n.dataset.fichaToast=``,document.body.appendChild(n)),n.className=`ficha-toast ${t}`,n.textContent=e,clearTimeout(n._hideTimer),n._hideTimer=setTimeout(()=>n.remove(),4200)}function Gr(e,t=document){let n=t.querySelector(`[data-save-profile="${e}"]`);n&&n.addEventListener(`submit`,t=>Zr(t,e))}function Kr(e){let t=document.querySelector(`[data-ficha-overlay]`);if(!t)return;let n=()=>qr();t.querySelectorAll(`[data-ficha-close]`).forEach(e=>{e.addEventListener(`click`,n)}),t.addEventListener(`click`,e=>{e.target===t&&n()}),t.querySelectorAll(`[data-ficha-tab]`).forEach(e=>{e.addEventListener(`click`,()=>{let n=e.dataset.fichaTab;t.querySelectorAll(`[data-ficha-tab]`).forEach(t=>{let n=t===e;t.classList.toggle(`active`,n),t.setAttribute(`aria-selected`,String(n))}),t.querySelectorAll(`[data-ficha-panel]`).forEach(e=>{e.classList.toggle(`hidden`,e.dataset.fichaPanel!==n)})})}),Gr(e,t);let r=t.querySelector(`[data-add-observation="${e}"]`);r&&r.addEventListener(`submit`,t=>$r(t,e)),z.fichaEscHandler=Ue(t,n),Qr(e)}function qr({silent:e=!1}={}){let t=document.querySelector(`[data-ficha-overlay]`);t&&t.remove(),document.querySelectorAll(`[data-ficha-toast]`).forEach(e=>e.remove()),document.body.classList.remove(`ficha-open`),z.fichaEscHandler&&=(z.fichaEscHandler(),null);let n=z.fichaTrigger;z.fichaStudentId=null,z.fichaTrigger=null,!e&&n?.isConnected&&n.focus()}function Jr(e,t=null){let n=z.dashboard,r=(n?.students||[]).find(t=>t.id===e);r&&(qr({silent:!0}),z.fichaStudentId=e,z.fichaTrigger=t,document.body.insertAdjacentHTML(`beforeend`,Ur(n,r)),document.body.classList.add(`ficha-open`),Kr(e),Xr(e),requestAnimationFrame(()=>{document.querySelector(`[data-ficha-close]`)?.focus()}))}function Yr(e,t,n){let r=[...document.querySelectorAll(`[data-ficha-dialog]`)].find(e=>e.dataset.fichaDialog===t.id);if(!r)return;let i=n?.stats||{},a=(e.overview?.scores?.students||[]).find(e=>e.code===t.student_code)||{},o=Number(a.units_total??e.overview?.published_units_total??0),s=(e,t)=>{let n=r.querySelector(`[data-ficha-stat="${e}"]`);n&&(n.textContent=t)};s(`xp`,Number(i.xp??a.xp??0).toLocaleString(`es-MX`)),s(`streak`,String(i.streak??0)),i.best!=null&&((e,t)=>{let n=r.querySelector(`[data-ficha-stat-label="${e}"]`);n&&(n.textContent=t)})(`streak`,`Racha actual · récord ${i.best}`),s(`units`,o?`${i.units??0}/${o}`:String(i.units??0)),s(`accuracy`,i.accuracy==null?`—`:`${Math.round(i.accuracy)}%`);let c=r.querySelector(`[data-ficha-last]`);c&&(c.textContent=i.last?`Última actividad ${Y(i.last)}`:`Sin actividad registrada`);let l=r.querySelector(`[data-ficha-subjects]`);if(l){let t=Ir(e,n);t&&(l.innerHTML=Nr(t))}let u=r.querySelector(`[data-ficha-units]`);u&&(u.innerHTML=Lr(e,n));let d=r.querySelector(`[data-ficha-activity]`);d&&(d.innerHTML=Rr(e,t,n)),r.dataset.detailLoaded=`1`}async function Xr(e){let{data:n,error:r}=await t.rpc(`app_student_detail`,{p_student_id:e}),i=[...document.querySelectorAll(`[data-ficha-dialog]`)].find(t=>t.dataset.fichaDialog===e);if(!i)return;if(r||!n){let e=`No se pudo cargar el detalle: ${r?.message||`error`}`,t=i.querySelector(`[data-ficha-units]`),n=i.querySelector(`[data-ficha-activity]`);t&&(t.innerHTML=`<p class="ficha-empty">${V(e)}</p>`),n&&(n.innerHTML=`<p class="ficha-empty">${V(e)}</p>`);return}let a=(z.dashboard?.students||[]).find(t=>t.id===e);a&&Yr(z.dashboard,a,n)}async function Zr(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=e=>String(e||``).split(`,`).map(e=>e.trim()).filter(Boolean),o=e=>{let t=String(e||``).trim();if(!t)return{};try{let e=JSON.parse(t);return e&&typeof e==`object`?e:{nota:t}}catch{return{nota:t}}},s={student_id:n,career_choice:String(i.get(`career_choice`)||``).trim()||null,weaknesses:a(i.get(`weaknesses`)),vocational_notes:String(i.get(`vocational_notes`)||``).trim()||null,updated_at:new Date().toISOString()};i.has(`career_suggestions`)&&(s.career_suggestions=a(i.get(`career_suggestions`))),i.has(`interests`)&&(s.interests=a(i.get(`interests`))),i.has(`aptitudes`)&&(s.aptitudes=a(i.get(`aptitudes`))),i.has(`strengths`)&&(s.strengths=a(i.get(`strengths`))),i.has(`personality`)&&(s.personality=o(i.get(`personality`))),i.has(`aptitude`)&&(s.aptitude=o(i.get(`aptitude`))),z.error=``,z.notice=``;let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0);let{error:l}=await t.from(`student_profiles`).upsert(s,{onConflict:`student_id`});if(c&&(c.disabled=!1),l){Wr(l?.message||`No se pudo guardar el perfil profesional.`,`error`);return}if(z.dashboard?.studentProfiles){let e=z.dashboard.studentProfiles.get(n)||{};z.dashboard.studentProfiles.set(n,{...e,...s})}let u=document.querySelector(`[data-ficha-profile-panel]`),d=(z.dashboard?.students||[]).find(e=>e.id===n);u&&d&&z.dashboard?.studentProfiles&&(u.innerHTML=Vr(d,z.dashboard.studentProfiles.get(n)||{}),Gr(n,u)),Wr(`Perfil profesional guardado.`,`ok`)}async function Qr(e){let n=document.querySelector(`[data-observations-list="${e}"]`);if(!n)return;let{data:r,error:i}=await t.from(`observations`).select(`id,category,body,visibility,created_at,author_id`).eq(`student_id`,e).is(`deleted_at`,null).order(`created_at`,{ascending:!1});n.innerHTML=i||!r?.length?i?`<p class="ficha-empty">No se pudieron cargar las observaciones: ${V(i.message||`error`)}</p>`:`<p class="ficha-empty">Sin observaciones todavía. La primera que registres aparecerá aquí.</p>`:`
     <div class="ficha-observation-list">
       ${r.map(e=>`
         <article class="ficha-observation">
@@ -3842,7 +3727,7 @@ npm run dev</code></pre>
         </article>
       `).join(``)}
     </div>
-  `}async function ei(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`category`)||``).trim(),o=String(i.get(`body`)||``).trim(),s=String(i.get(`visibility`)||`internal`);if(!o)return;let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0),z.error=``,z.notice=``;let{error:l}=await t.from(`observations`).insert({student_id:n,author_id:z.profile?.id??null,category:a||null,body:o,visibility:s});l?(Gr(l?.message||`No se pudo guardar la observación.`,`error`),c&&(c.disabled=!1)):(r.reset(),c&&(c.disabled=!1),await $r(n),Gr(`Observación guardada.`,`ok`))}async function ti(e){let n=e.dataset.saveGrade,r=e.dataset.student,i=e.closest(`.assessment-box`)?.querySelector(`[data-grade-student="${r}"]`);if(!n||!r||!i||e.disabled)return;let a=i.value.trim(),o=a===``?null:Number(a);if(o!==null&&(Number.isNaN(o)||o<0)){H(`El puntaje debe ser un número válido.`);return}z.error=``,z.notice=``,e.disabled=!0,e.textContent=`…`;let{error:s}=await t.from(`grades`).upsert({assessment_id:n,student_id:r,score:o,status:o===null?`pending`:`recorded`,recorded_by:z.profile?.id??null,recorded_at:new Date().toISOString()},{onConflict:`assessment_id,student_id`});s?(H(s?.message||`No se pudo guardar la calificación.`),e.disabled=!1,e.textContent=`Guardar`):(U(`Calificación guardada.`),e.disabled=!1,e.textContent=`Guardar`)}async function ni(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=n.dataset.createAssessment,a=n.dataset.group,o=String(r.get(`name`)||``).trim(),s=String(r.get(`type`)||`other`),c=Number(r.get(`max_score`)||0),l=String(r.get(`assessment_date`)||``).trim()||null,u=String(r.get(`term_id`)||``);if(!o||!c||c<=0||!a){H(`Completa nombre, puntaje máximo y grupo.`);return}if(u||=z.dashboard?.terms?.[0]?.id,!u){H(`No hay un trimestre configurado para esta evaluación.`);return}let d=n.querySelector(`button[type="submit"]`);d&&(d.disabled=!0),z.error=``,z.notice=``;let{error:f}=await t.from(`assessments`).insert({group_id:a,subject_id:i,term_id:u,name:o,type:s,max_score:c,assessment_date:l,created_by:z.profile?.id??null});f?(H(f?.message?.includes(`duplicate`)||f?.code===`23505`?`Ya existe una evaluación con ese nombre en la materia.`:f?.message||`No se pudo crear la evaluación.`),d&&(d.disabled=!1)):(U(`Evaluación creada. Ahora puedes calificar a cada alumno.`),await K(z.profile))}async function ri(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`group_id`)||``),a=String(r.get(`subject_id`)||``),o=String(r.get(`unit_id`)||``).trim(),s=String(r.get(`title`)||``).trim(),c=String(r.get(`instructions`)||``).trim(),l=String(r.get(`task_type`)||`project`),u=Number(r.get(`max_score`)||0),d=String(r.get(`due_at`)||``).trim();if(!i||!a||!s||!u||u<=0){H(`Completa grupo, materia, título y puntaje máximo.`);return}let f=n.querySelector(`button[type="submit"]`);f&&(f.disabled=!0,f.textContent=`Creando…`),z.error=``,z.notice=``;let{error:p}=await t.from(`tasks`).insert({group_id:i,subject_id:a,unit_id:o||null,title:s,instructions:c||null,task_type:l,due_at:d?new Date(d).toISOString():null,max_score:u,created_by:z.profile?.id??null});p?(H(p?.message||`No se pudo crear la tarea.`),f&&(f.disabled=!1,f.textContent=`Crear tarea`)):(U(`Tarea creada. Ya puedes registrar entregas y calificaciones.`),await ii(),await ai().catch(()=>{}),$())}async function ii(){let{data:e,error:n}=await t.rpc(`app_staff_tasks`);if(n)throw n;z.dashboard&&(z.dashboard.tasks=(e||{}).tasks||[])}async function ai(){let{data:e,error:n}=await t.rpc(`app_activity_log`,{p_limit:80});if(n)throw n;z.dashboard&&(z.dashboard.activity=(e||{}).entries||[])}async function oi(e){let n=e.closest(`[data-task-row]`);if(!n)return;let r=n.dataset.taskId,i=n.dataset.studentId,a=n.dataset.status||`pending`,o=n.querySelector(`[data-task-score]`),s=String(o?.value||``).trim(),c=s===``?null:Number(s),l=Number(o?.max||0);if(c!==null&&Number.isNaN(c)){H(`El puntaje debe ser un número.`);return}if(c!==null&&l&&c>l){H(`El puntaje no puede superar ${l}.`);return}e.disabled=!0;let u=e.textContent;e.textContent=`…`,z.error=``,z.notice=``;let d=a===`pending`?null:new Date().toISOString(),{error:f}=await t.from(`task_submissions`).upsert({task_id:r,student_id:i,status:a,score:c,submitted_at:d,recorded_by:z.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`task_id,student_id`});if(f){H(f?.message||`No se pudo guardar la entrega.`),e.disabled=!1,e.textContent=u;return}let p=(z.dashboard?.tasks||[]).find(e=>e.id===r);if(p){let e=(p.submissions||[]).find(e=>e.student_id===i);e&&(e.status=a,e.score=c,e.submitted_at=d,e.updated_at=new Date().toISOString());let t=(p.submissions||[]).filter(e=>e.status===`submitted`||e.status===`late`).length,n=B.querySelector(`[data-task-count="${r}"]`);n&&(n.textContent=`${t}/${(p.submissions||[]).length} entregadas`)}await ai().catch(()=>{}),e.disabled=!1,e.textContent=`✓ Guardado`,window.setTimeout(()=>{e.textContent=u},1600)}function si(e){let t=z.dashboard;if(!t)return[];let n=(t.groups||[]).find(t=>t.id===e);return Array.isArray(n?.students)&&n.students.length?n.students:(t.students||[]).filter(t=>t.group_id===e)}async function ci(e,n){let r=B.querySelector(`[data-history-box="${e}"]`);if(!r)return;if(!r.classList.contains(`hidden`)){r.classList.add(`hidden`),n.textContent=`Ver historial`;return}r.classList.remove(`hidden`),n.textContent=`Ocultar historial`,r.innerHTML=`<div class="spinner" aria-hidden="true"></div>`;let i=si(e),{data:a,error:o}=await t.from(`attendance_sessions`).select(`id,session_date`).eq(`group_id`,e).order(`session_date`,{ascending:!1}).limit(12);if(o||!a?.length){r.innerHTML=`<p class="empty-state">Todavía no hay sesiones de asistencia registradas.</p>`;return}let s=a.map(e=>e.id),{data:c,error:l}=await t.from(`attendance`).select(`session_id,student_id,status`).in(`session_id`,s);if(l){r.innerHTML=`<p class="empty-state">No se pudo cargar el historial.</p>`;return}let u={present:`✅`,late:`⏰`,excused:`✳️`,absent:`❌`},d=new Map;for(let e of i)d.set(e.id,{name:e.full_name,code:e.student_code,cells:new Map,absences:0});for(let e of c||[]){let t=d.get(e.student_id);t&&(t.cells.set(e.session_id,e.status),e.status===`absent`&&(t.absences+=1))}r.innerHTML=`
+  `}async function $r(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`category`)||``).trim(),o=String(i.get(`body`)||``).trim(),s=String(i.get(`visibility`)||`internal`);if(!o)return;let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0),z.error=``,z.notice=``;let{error:l}=await t.from(`observations`).insert({student_id:n,author_id:z.profile?.id??null,category:a||null,body:o,visibility:s});l?(Wr(l?.message||`No se pudo guardar la observación.`,`error`),c&&(c.disabled=!1)):(r.reset(),c&&(c.disabled=!1),await Qr(n),Wr(`Observación guardada.`,`ok`))}async function ei(e){let n=e.dataset.saveGrade,r=e.dataset.student,i=e.closest(`.assessment-box`)?.querySelector(`[data-grade-student="${r}"]`);if(!n||!r||!i||e.disabled)return;let a=i.value.trim(),o=a===``?null:Number(a);if(o!==null&&(Number.isNaN(o)||o<0)){H(`El puntaje debe ser un número válido.`);return}z.error=``,z.notice=``,e.disabled=!0,e.textContent=`…`;let{error:s}=await t.from(`grades`).upsert({assessment_id:n,student_id:r,score:o,status:o===null?`pending`:`recorded`,recorded_by:z.profile?.id??null,recorded_at:new Date().toISOString()},{onConflict:`assessment_id,student_id`});s?(H(s?.message||`No se pudo guardar la calificación.`),e.disabled=!1,e.textContent=`Guardar`):(U(`Calificación guardada.`),e.disabled=!1,e.textContent=`Guardar`)}async function ti(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=n.dataset.createAssessment,a=n.dataset.group,o=String(r.get(`name`)||``).trim(),s=String(r.get(`type`)||`other`),c=Number(r.get(`max_score`)||0),l=String(r.get(`assessment_date`)||``).trim()||null,u=String(r.get(`term_id`)||``);if(!o||!c||c<=0||!a){H(`Completa nombre, puntaje máximo y grupo.`);return}if(u||=z.dashboard?.terms?.[0]?.id,!u){H(`No hay un trimestre configurado para esta evaluación.`);return}let d=n.querySelector(`button[type="submit"]`);d&&(d.disabled=!0),z.error=``,z.notice=``;let{error:f}=await t.from(`assessments`).insert({group_id:a,subject_id:i,term_id:u,name:o,type:s,max_score:c,assessment_date:l,created_by:z.profile?.id??null});f?(H(f?.message?.includes(`duplicate`)||f?.code===`23505`?`Ya existe una evaluación con ese nombre en la materia.`:f?.message||`No se pudo crear la evaluación.`),d&&(d.disabled=!1)):(U(`Evaluación creada. Ahora puedes calificar a cada alumno.`),await K(z.profile))}async function ni(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`group_id`)||``),a=String(r.get(`subject_id`)||``),o=String(r.get(`unit_id`)||``).trim(),s=String(r.get(`title`)||``).trim(),c=String(r.get(`instructions`)||``).trim(),l=String(r.get(`task_type`)||`project`),u=Number(r.get(`max_score`)||0),d=String(r.get(`due_at`)||``).trim();if(!i||!a||!s||!u||u<=0){H(`Completa grupo, materia, título y puntaje máximo.`);return}let f=n.querySelector(`button[type="submit"]`);f&&(f.disabled=!0,f.textContent=`Creando…`),z.error=``,z.notice=``;let{error:p}=await t.from(`tasks`).insert({group_id:i,subject_id:a,unit_id:o||null,title:s,instructions:c||null,task_type:l,due_at:d?new Date(d).toISOString():null,max_score:u,created_by:z.profile?.id??null});p?(H(p?.message||`No se pudo crear la tarea.`),f&&(f.disabled=!1,f.textContent=`Crear tarea`)):(U(`Tarea creada. Ya puedes registrar entregas y calificaciones.`),await ri(),await ii().catch(()=>{}),$())}async function ri(){let{data:e,error:n}=await t.rpc(`app_staff_tasks`);if(n)throw n;z.dashboard&&(z.dashboard.tasks=(e||{}).tasks||[])}async function ii(){let{data:e,error:n}=await t.rpc(`app_activity_log`,{p_limit:80});if(n)throw n;z.dashboard&&(z.dashboard.activity=(e||{}).entries||[])}async function ai(e){let n=e.closest(`[data-task-row]`);if(!n)return;let r=n.dataset.taskId,i=n.dataset.studentId,a=n.dataset.status||`pending`,o=n.querySelector(`[data-task-score]`),s=String(o?.value||``).trim(),c=s===``?null:Number(s),l=Number(o?.max||0);if(c!==null&&Number.isNaN(c)){H(`El puntaje debe ser un número.`);return}if(c!==null&&l&&c>l){H(`El puntaje no puede superar ${l}.`);return}e.disabled=!0;let u=e.textContent;e.textContent=`…`,z.error=``,z.notice=``;let d=a===`pending`?null:new Date().toISOString(),{error:f}=await t.from(`task_submissions`).upsert({task_id:r,student_id:i,status:a,score:c,submitted_at:d,recorded_by:z.profile?.id??null,updated_at:new Date().toISOString()},{onConflict:`task_id,student_id`});if(f){H(f?.message||`No se pudo guardar la entrega.`),e.disabled=!1,e.textContent=u;return}let p=(z.dashboard?.tasks||[]).find(e=>e.id===r);if(p){let e=(p.submissions||[]).find(e=>e.student_id===i);e&&(e.status=a,e.score=c,e.submitted_at=d,e.updated_at=new Date().toISOString());let t=(p.submissions||[]).filter(e=>e.status===`submitted`||e.status===`late`).length,n=B.querySelector(`[data-task-count="${r}"]`);n&&(n.textContent=`${t}/${(p.submissions||[]).length} entregadas`)}await ii().catch(()=>{}),e.disabled=!1,e.textContent=`✓ Guardado`,window.setTimeout(()=>{e.textContent=u},1600)}function oi(e){let t=z.dashboard;if(!t)return[];let n=(t.groups||[]).find(t=>t.id===e);return Array.isArray(n?.students)&&n.students.length?n.students:(t.students||[]).filter(t=>t.group_id===e)}async function si(e,n){let r=B.querySelector(`[data-history-box="${e}"]`);if(!r)return;if(!r.classList.contains(`hidden`)){r.classList.add(`hidden`),n.textContent=`Ver historial`;return}r.classList.remove(`hidden`),n.textContent=`Ocultar historial`,r.innerHTML=`<div class="spinner" aria-hidden="true"></div>`;let i=oi(e),{data:a,error:o}=await t.from(`attendance_sessions`).select(`id,session_date`).eq(`group_id`,e).order(`session_date`,{ascending:!1}).limit(12);if(o||!a?.length){r.innerHTML=`<p class="empty-state">Todavía no hay sesiones de asistencia registradas.</p>`;return}let s=a.map(e=>e.id),{data:c,error:l}=await t.from(`attendance`).select(`session_id,student_id,status`).in(`session_id`,s);if(l){r.innerHTML=`<p class="empty-state">No se pudo cargar el historial.</p>`;return}let u={present:`✅`,late:`⏰`,excused:`✳️`,absent:`❌`},d=new Map;for(let e of i)d.set(e.id,{name:e.full_name,code:e.student_code,cells:new Map,absences:0});for(let e of c||[]){let t=d.get(e.student_id);t&&(t.cells.set(e.session_id,e.status),e.status===`absent`&&(t.absences+=1))}r.innerHTML=`
     <table class="attendance-history-table">
       <thead>
         <tr>
@@ -3862,14 +3747,14 @@ npm run dev</code></pre>
       </tbody>
     </table>
     <p class="muted"><small>✅ presente · ⏰ tarde · ✳️ justificado · ❌ falta · · sin registro</small></p>
-  `}function $(){Jr({silent:!0}),Gn({silent:!0}),Cr(),_n(),B.innerHTML=Qn(z.profile),B.querySelector(`#logout-btn`).addEventListener(`click`,Pi);let e=(e={})=>k(B,{onClose:()=>{$(),K(z.profile)},...e});B.querySelectorAll(`[data-open-final-exam]`).forEach(t=>{t.addEventListener(`click`,()=>e())}),B.querySelectorAll(`[data-resume-final-exam]`).forEach(t=>{t.addEventListener(`click`,()=>e({resume:!0}))}),B.querySelectorAll(`[data-preview-final-exam]`).forEach(e=>{e.addEventListener(`click`,()=>{k(B,{preview:!0,onClose:$})})}),B.querySelectorAll(`[data-exam-passing]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=Number(e.dataset.examPassing);Number.isFinite(t)&&(z.examPassingScore=t,$())})}),B.querySelectorAll(`[data-open-unit]`).forEach(e=>{e.addEventListener(`click`,()=>pr(e.dataset.openUnit))}),B.querySelectorAll(`[data-preview-unit]`).forEach(e=>{e.addEventListener(`click`,()=>{let[t,n]=String(e.dataset.previewUnit).split(`:`);mr(t,n)})}),B.querySelectorAll(`[data-subject-filter]`).forEach(e=>{e.addEventListener(`click`,()=>{z.subjectFilter=e.dataset.subjectFilter||`all`,$()})}),B.querySelectorAll(`[data-consent-ack]`).forEach(e=>{e.addEventListener(`change`,()=>{B.querySelectorAll(`[data-consent-student]`).forEach(t=>{t.disabled=!e.checked})})}),B.querySelectorAll(`[data-consent-student]`).forEach(e=>{e.addEventListener(`click`,()=>Mi(e.dataset.consentStudent,e))}),B.querySelectorAll(`[data-revoke-consent]`).forEach(e=>{e.addEventListener(`click`,()=>{Ni(e.dataset.revokeConsent,e.dataset.revokeName||``,e)})}),B.querySelectorAll(`[data-invite-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-invite-form="${e.dataset.inviteToggle}"]`);t&&t.classList.toggle(`hidden`)})}),B.querySelectorAll(`[data-invite-cancel]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-invite-form="${e.dataset.inviteCancel}"]`);t&&t.classList.add(`hidden`)})}),B.querySelectorAll(`[data-invite-form]`).forEach(e=>{e.addEventListener(`submit`,ji)}),B.querySelectorAll(`[data-staff-tab]`).forEach(e=>{e.addEventListener(`click`,()=>{z.staffTab=e.dataset.staffTab,z.error=``,z.notice=``,$(),z.staffTab===`examen`&&yt().then(()=>{z.staffTab===`examen`&&$()})})}),B.querySelectorAll(`[data-pagination]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=Number(e.dataset.page);!Number.isFinite(t)||t<1||(e.dataset.pagination===`payments`&&(z.paymentsPage=t),$(),B.querySelector(`[data-pagination]`)?.scrollIntoView({block:`nearest`}))})}),B.querySelectorAll(`[data-ficha-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>Yr(e.dataset.fichaToggle,e))}),B.querySelectorAll(`[data-toggle-grades]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-grades-editor="${e.dataset.toggleGrades}"]`);t&&t.classList.toggle(`hidden`)})}),B.querySelectorAll(`[data-save-grade]`).forEach(e=>{e.addEventListener(`click`,()=>ti(e))}),B.querySelectorAll(`[data-create-assessment]`).forEach(e=>{e.addEventListener(`submit`,ni)}),B.querySelectorAll(`[data-history-open]`).forEach(e=>{e.addEventListener(`click`,()=>ci(e.dataset.historyOpen,e))});let t=B.querySelector(`#create-teacher-form`);t&&t.addEventListener(`submit`,mi);let n=B.querySelector(`#create-group-form`);n&&n.addEventListener(`submit`,li),B.querySelectorAll(`[data-group-schedule-form]`).forEach(e=>{e.addEventListener(`submit`,t=>ui(t,e.dataset.groupScheduleForm))}),B.querySelectorAll(`[data-toggle-group-exam]`).forEach(e=>{e.addEventListener(`click`,()=>di(e))}),B.querySelectorAll(`[data-save-group-attempts]`).forEach(e=>{e.addEventListener(`click`,()=>pi(e))}),B.querySelector(`[data-save-global-attempts]`)?.addEventListener(`click`,e=>{fi(e.currentTarget)}),B.querySelectorAll(`[data-invite-student-form]`).forEach(e=>{e.addEventListener(`submit`,t=>{Si(t,e.querySelector(`[data-invite-groups]`)?.value||e.dataset.inviteGroupDefault||``)})}),B.querySelectorAll(`[data-copy-invitation]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`[data-student-invitation]`)?.querySelector(`[data-invitation-url]`);if(t)try{await navigator.clipboard.writeText(t.value),e.textContent=`Copiado ✓`,setTimeout(()=>{e.textContent=`Copiar enlace`},2e3)}catch{t.select(),e.textContent=`Copia manual`}})}),B.querySelectorAll(`[data-dismiss-invitation]`).forEach(e=>{e.addEventListener(`click`,()=>{z.studentInvitation=null,$()})}),B.querySelectorAll(`[data-reset-student]`).forEach(e=>{e.addEventListener(`click`,()=>hi(e.dataset.resetStudent,e))}),B.querySelectorAll(`[data-reissue-invite]`).forEach(e=>{e.addEventListener(`click`,()=>Ci(e.dataset.reissueInvite,e))}),B.querySelectorAll(`[data-toggle-user]`).forEach(e=>{e.addEventListener(`click`,()=>gi(e))}),B.querySelectorAll(`[data-ban-account]`).forEach(e=>{e.addEventListener(`click`,()=>_i(e))}),B.querySelectorAll(`[data-save-setting]`).forEach(e=>{e.addEventListener(`click`,()=>vi(e.dataset.saveSetting,e))}),B.querySelectorAll(`[data-resolve-request]`).forEach(e=>{e.addEventListener(`click`,()=>jt(e))}),B.querySelectorAll(`[data-create-student-group]`).forEach(e=>{e.addEventListener(`submit`,t=>yi(t,e.dataset.createStudentGroup))});let r=B.querySelector(`#admin-create-student-form`);r&&r.addEventListener(`submit`,e=>{yi(e,r.querySelector(`[data-admin-groups]`)?.value)}),B.querySelectorAll(`[data-advise-student]`).forEach(e=>{e.addEventListener(`click`,()=>wi(e.dataset.adviseStudent))}),B.querySelectorAll(`[data-attendance-open]`).forEach(e=>{e.addEventListener(`click`,()=>Ei(e.dataset.attendanceOpen))}),B.querySelectorAll(`[data-attendance-close]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-attendance-area="${e.dataset.attendanceClose}"]`);t&&t.classList.add(`hidden`),e.style.display=`none`;let n=B.querySelector(`[data-attendance-open="${e.dataset.attendanceClose}"]`);n&&(n.style.display=``)})}),B.querySelectorAll(`[data-student-detail]`).forEach(e=>{e.addEventListener(`click`,()=>Yr(e.dataset.studentDetail,e))}),B.querySelectorAll(`[data-start-test]`).forEach(e=>{e.addEventListener(`click`,()=>Wn(e.dataset.startTest))}),B.querySelectorAll(`[data-activate-unit]`).forEach(e=>{e.addEventListener(`click`,()=>Tr(e))}),B.querySelectorAll(`[data-manage-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Er(e))}),B.querySelectorAll(`[data-open-pay-dialog]`).forEach(e=>{e.addEventListener(`click`,()=>hn(e.dataset.openPayDialog,e.dataset.payMode||`payment`))}),B.querySelectorAll(`[data-void-payment]`).forEach(e=>{e.addEventListener(`click`,()=>vn(e))}),B.querySelectorAll(`[data-receipt-payment]`).forEach(e=>{e.addEventListener(`click`,()=>yn(e.dataset.receiptPayment))});let i=B.querySelector(`[data-subjects-group]`);i&&i.addEventListener(`change`,()=>{z.subjectsGroupId=i.value,$()}),B.querySelectorAll(`[data-close-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Dr(e,`closed`))}),B.querySelectorAll(`[data-reopen-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Dr(e,`active`))});let a=B.querySelector(`#sidebar-toggle`);a&&a.addEventListener(`click`,()=>{z.sidebarCollapsed=!z.sidebarCollapsed,localStorage.setItem(`ecoems_sidebar`,z.sidebarCollapsed?`collapsed`:`open`);let e=B.querySelector(`.staff-app`);e&&e.classList.toggle(`collapsed`,z.sidebarCollapsed);let t=!z.sidebarCollapsed;a.setAttribute(`aria-expanded`,String(t)),a.title=t?`Ocultar menú`:`Mostrar menú`;let n=a.querySelector(`.nav-emoji`),r=a.querySelector(`.nav-text`);n&&(n.textContent=t?`«`:`»`),r&&(r.textContent=t?`Ocultar menú`:`Mostrar menú`)}),B.querySelectorAll(`[data-subject-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.subjectToggle;ze(t);let n=e.closest(`.board-subject`);if(!n)return;let r=z.collapsedSubjects.has(t);n.classList.toggle(`collapsed`,r),e.setAttribute(`aria-expanded`,String(!r))})}),B.querySelectorAll(`[data-activity-filter]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.activityFilter;B.querySelectorAll(`[data-activity-filter]`).forEach(t=>{t.classList.toggle(`active`,t===e)}),B.querySelectorAll(`[data-activity-kind]`).forEach(e=>{e.classList.toggle(`hidden`,t!==`todo`&&e.dataset.activityKind!==t)})})});let o=B.querySelector(`#create-task-form`);o&&o.addEventListener(`submit`,ri),B.querySelectorAll(`[data-task-status]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.closest(`[data-task-row]`);t&&(t.dataset.status=e.dataset.taskStatus,t.querySelectorAll(`[data-task-status]`).forEach(t=>{t.classList.toggle(`active`,t===e)}))})}),B.querySelectorAll(`[data-save-task-submission]`).forEach(e=>{e.addEventListener(`click`,()=>oi(e))}),Je(),z.staffTab===`asistencia`&&rn()}async function li(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`name`)||``).trim(),a=String(r.get(`level`)||``).trim(),o=String(r.get(`teacher_id`)||``).trim(),s=z.dashboard?.activeYear?.id||z.dashboard?.year?.id;if(!i||!o||!s){H(`Completa el nombre, el profesor y asegúrate de tener un año escolar activo.`);return}let c=n.querySelector(`button[type="submit"]`);c&&(c.disabled=!0,c.textContent=`Creando…`),z.error=``,z.notice=``;try{let{error:e}=await t.from(`groups`).insert({academic_year_id:s,name:i,level:a||null,teacher_id:o,active:!0});if(e)throw e;U(`Grupo ${i} creado. Ahora puedes configurar su horario y examen.`),n.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo crear el grupo.`),c&&(c.disabled=!1,c.textContent=`Crear grupo`)}}async function ui(e,n){e.preventDefault();let r=e.currentTarget,i=[...r.querySelectorAll(`input[name="days"]:checked`)].map(e=>Number(e.value)).sort((e,t)=>e-t),a=r.querySelector(`input[name="start"]`)?.value||null,o=r.querySelector(`input[name="end"]`)?.value||null,s=r.querySelector(`button[type="submit"]`);s&&(s.disabled=!0,s.textContent=`Guardando…`),z.error=``,z.notice=``;try{let{error:e}=await t.rpc(`app_set_group_schedule`,{p_group_id:n,p_schedule_days:i,p_schedule_start:a,p_schedule_end:o});if(e)throw e;U(`Horario del grupo guardado.`),await K(z.profile)}catch(e){H(e?.message||`No se pudo guardar el horario.`),s&&(s.disabled=!1,s.textContent=`Guardar horario`)}}async function di(e){let n=e.dataset.toggleGroupExam,r=e.dataset.enabled!==`1`;if(n&&!e.disabled){z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_upsert_group_exam_config`,{p_group_id:n,p_exam_enabled:r});if(e)throw e;U(r?`Examen activado para este grupo.`:`Examen desactivado para este grupo.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar el examen del grupo.`),e.disabled=!1,e.textContent=r?`Activar para este grupo`:`Desactivar para este grupo`}}}async function fi(e){let n=B.querySelector(`[data-global-attempts-value]`);if(!n||e.disabled)return;let r=Number(n.value);if(!Number.isInteger(r)||r<0||r>999)H(`Los intentos deben ser un número entero entre 0 (ilimitado) y 999.`);else{z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_set_final_exam_max_attempts`,{p_max_attempts:r});if(e)throw e;U(r?`Límite global guardado: ${r} intentos.`:`Límite global guardado: ilimitado.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo guardar el límite global de intentos.`),e.disabled=!1,e.textContent=`Guardar límite global`}}}async function pi(e){let n=e.dataset.saveGroupAttempts,r=B.querySelector(`[data-group-attempts-value="${n}"]`);if(!n||!r||e.disabled)return;let i=Number(r.value);if(!Number.isInteger(i)||i<0||i>999)H(`Los intentos deben ser un número entero entre 0 (ilimitado) y 999.`);else{z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_set_group_exam_attempts`,{p_group_id:n,p_max_attempts:i});if(e)throw e;U(i?`Intentos del grupo guardados: ${i}.`:`Intentos del grupo guardados: ilimitados.`),await K(z.profile)}catch(t){H(t?.message||`No se pudieron guardar los intentos del grupo.`),e.disabled=!1,e.textContent=`Guardar intentos`}}}async function mi(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`full_name`)||``).trim(),a=String(r.get(`email`)||``).trim().toLowerCase(),o=String(r.get(`password`)||``);if(!i||!a||o.length<12||!/[a-z]/.test(o)||!/[A-Z]/.test(o)||!/\d/.test(o)){H(`Completa los datos: nombre, correo y contraseña de al menos 12 caracteres con mayúscula, minúscula y número.`);return}let s=n.querySelector(`button[type="submit"]`);s.disabled=!0,s.textContent=`Creando…`,z.error=``,z.notice=``;try{let{data:e,error:r}=await t.functions.invoke(`admin-create-teacher`,{body:{full_name:i,email:a,password:o}});if(r)throw r;if(!e?.ok)throw Error(e?.error||`No se pudo crear el profesor`);U(`Profesor ${e.profile.full_name} creado. Entrégale el correo y la contraseña.`),n.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo crear el profesor.`),s.disabled=!1,s.textContent=`Crear profesor`}}async function hi(e,n){if(e&&!n.disabled){z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Generando…`;try{let{data:r,error:i}=await t.functions.invoke(`admin-reset-student-password`,{body:{student_id:e}});if(i)throw i;if(!r?.temporary_password)throw Error(r?.error||`No se pudo restablecer la contraseña`);U(`Contraseña temporal de ${n.dataset.studentName||r.username||`el alumno`} (${r.username}): ${r.temporary_password}. Entrégala una sola vez.`),n.disabled=!1,n.textContent=`Nueva contraseña`}catch(e){H(e?.message||`No se pudo restablecer la contraseña.`),n.disabled=!1,n.textContent=`Nueva contraseña`}}}async function gi(e){let n=e.dataset.toggleUser,r=e.dataset.active===`1`;if(!n||e.disabled)return;let i=e.closest(`li`)?.querySelector(`strong`)?.textContent||`usuario`;if((r||window.confirm(`¿Activar la cuenta de ${i}?`))&&(!r||window.confirm(`¿Desactivar la cuenta de ${i}? Perderá el acceso de inmediato.`))){z.error=``,z.notice=``,e.disabled=!0;try{let{data:e,error:a}=await t.functions.invoke(`deactivate-user`,{body:{user_id:n,active:!r}});if(a)throw a;if(!e?.ok)throw Error(e?.error||`No se pudo actualizar la cuenta`);U(`Cuenta de ${i} ${e.active?`activada`:`desactivada`}.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar la cuenta.`),e.disabled=!1}}}async function _i(e){let n=e.dataset.banAccount,r=e.dataset.ban===`1`;if(!n||e.disabled)return;let i=e.closest(`li`)?.querySelector(`strong`)?.textContent||`la cuenta`;if(window.confirm(r?`¿Bloquear ${i}? No podrá iniciar sesión con esa cuenta.`:`¿Desbloquear ${i}? Volverá a poder iniciar sesión (seguirá sin ver contenido hasta que se vincule).`)){z.error=``,z.notice=``,e.disabled=!0;try{let{data:e,error:a}=await t.rpc(`app_ban_account`,{p_user_id:n,p_ban:r});if(a)throw a;if(!e?.ok)throw Error(e?.error||`No se pudo actualizar la cuenta`);U(`Cuenta ${i} ${r?`bloqueada`:`desbloqueada`}.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar la cuenta.`),e.disabled=!1}}}async function vi(e,n){let r=B.querySelector(`[data-setting-value="${e}"]`);if(!r||n.disabled)return;let i;try{i=JSON.parse(r.value)}catch{H(`El valor de ${e} debe ser JSON válido.`);return}z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Guardando…`;try{let{error:r}=await t.from(`settings`).upsert({key:e,value:i,updated_by:z.profile?.id??null});if(r)throw r;U(`Configuración ${e} guardada.`),n.disabled=!1,n.textContent=`Guardar`}catch(t){H(t?.message||`No se pudo guardar ${e}.`),n.disabled=!1,n.textContent=`Guardar`}}async function yi(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`full_name`)||``).trim(),o=String(i.get(`username`)||``).trim().toLowerCase(),s=String(i.get(`password`)||``),c=String(i.get(`student_code`)||``).trim().toUpperCase();if(!n){H(`Selecciona un grupo para el alumno.`);return}if(!a){H(`Escribe el nombre completo del alumno.`);return}if(s.length<12||!/[a-z]/.test(s)||!/[A-Z]/.test(s)||!/\d/.test(s)){H(`Completa los datos: nombre y contraseña temporal (12+ caracteres, con mayúscula, minúscula y número). El usuario se genera del nombre si lo dejas vacío.`);return}let l=r.querySelector(`button[type="submit"]`);l&&(l.disabled=!0,l.textContent=`Dando de alta…`),z.error=``,z.notice=``;try{let e=r.querySelector(`[data-create-result]`),{data:i,error:l}=await t.functions.invoke(`admin-create-student`,{body:{full_name:a,username:o||null,password:s,group_id:n,student_code:c||null}});if(l)throw l;if(!i?.ok)throw Error(i?.error||`No se pudo dar de alta al alumno`);e&&(e.innerHTML=`
+  `}function $(){qr({silent:!0}),Wn({silent:!0}),Sr(),gn(),B.innerHTML=Zn(z.profile),B.querySelector(`#logout-btn`).addEventListener(`click`,Ni);let e=(e={})=>k(B,{onClose:()=>{$(),K(z.profile)},...e});B.querySelectorAll(`[data-open-final-exam]`).forEach(t=>{t.addEventListener(`click`,()=>e())}),B.querySelectorAll(`[data-resume-final-exam]`).forEach(t=>{t.addEventListener(`click`,()=>e({resume:!0}))}),B.querySelectorAll(`[data-preview-final-exam]`).forEach(e=>{e.addEventListener(`click`,()=>{k(B,{preview:!0,onClose:$})})}),B.querySelectorAll(`[data-exam-passing]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=Number(e.dataset.examPassing);Number.isFinite(t)&&(z.examPassingScore=t,$())})}),B.querySelectorAll(`[data-exam-subject-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{z.examSubjectOpen=z.examSubjectOpen===e.dataset.examSubjectToggle?``:e.dataset.examSubjectToggle,$()})}),B.querySelectorAll(`[data-exam-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.examToggle;z.examOpen=z.examOpen===t?``:t,$()})}),B.querySelectorAll(`[data-exam-rules-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.examRulesToggle;z.examRulesOpen=z.examRulesOpen===t?``:t,$()})}),B.querySelectorAll(`[data-open-unit]`).forEach(e=>{e.addEventListener(`click`,()=>fr(e.dataset.openUnit))}),B.querySelectorAll(`[data-preview-unit]`).forEach(e=>{e.addEventListener(`click`,()=>{let[t,n]=String(e.dataset.previewUnit).split(`:`);pr(t,n)})}),B.querySelectorAll(`[data-subject-filter]`).forEach(e=>{e.addEventListener(`click`,()=>{z.subjectFilter=e.dataset.subjectFilter||`all`,$()})}),B.querySelectorAll(`[data-consent-ack]`).forEach(e=>{e.addEventListener(`change`,()=>{B.querySelectorAll(`[data-consent-student]`).forEach(t=>{t.disabled=!e.checked})})}),B.querySelectorAll(`[data-consent-student]`).forEach(e=>{e.addEventListener(`click`,()=>ji(e.dataset.consentStudent,e))}),B.querySelectorAll(`[data-revoke-consent]`).forEach(e=>{e.addEventListener(`click`,()=>{Mi(e.dataset.revokeConsent,e.dataset.revokeName||``,e)})}),B.querySelectorAll(`[data-invite-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-invite-form="${e.dataset.inviteToggle}"]`);t&&t.classList.toggle(`hidden`)})}),B.querySelectorAll(`[data-invite-cancel]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-invite-form="${e.dataset.inviteCancel}"]`);t&&t.classList.add(`hidden`)})}),B.querySelectorAll(`[data-invite-form]`).forEach(e=>{e.addEventListener(`submit`,Ai)}),B.querySelectorAll(`[data-staff-tab]`).forEach(e=>{e.addEventListener(`click`,()=>{z.staffTab=e.dataset.staffTab,z.error=``,z.notice=``,$(),z.staffTab===`examen`&&yt().then(()=>{z.staffTab===`examen`&&$()})})}),B.querySelectorAll(`[data-pagination]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=Number(e.dataset.page);!Number.isFinite(t)||t<1||(e.dataset.pagination===`payments`&&(z.paymentsPage=t),$(),B.querySelector(`[data-pagination]`)?.scrollIntoView({block:`nearest`}))})}),B.querySelectorAll(`[data-ficha-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>Jr(e.dataset.fichaToggle,e))}),B.querySelectorAll(`[data-toggle-grades]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-grades-editor="${e.dataset.toggleGrades}"]`);t&&t.classList.toggle(`hidden`)})}),B.querySelectorAll(`[data-save-grade]`).forEach(e=>{e.addEventListener(`click`,()=>ei(e))}),B.querySelectorAll(`[data-create-assessment]`).forEach(e=>{e.addEventListener(`submit`,ti)}),B.querySelectorAll(`[data-history-open]`).forEach(e=>{e.addEventListener(`click`,()=>si(e.dataset.historyOpen,e))});let t=B.querySelector(`#create-teacher-form`);t&&t.addEventListener(`submit`,pi);let n=B.querySelector(`#create-group-form`);n&&n.addEventListener(`submit`,ci),B.querySelectorAll(`[data-group-schedule-form]`).forEach(e=>{e.addEventListener(`submit`,t=>li(t,e.dataset.groupScheduleForm))}),B.querySelectorAll(`[data-toggle-group-exam]`).forEach(e=>{e.addEventListener(`click`,()=>ui(e))}),B.querySelectorAll(`[data-save-group-attempts]`).forEach(e=>{e.addEventListener(`click`,()=>fi(e))}),B.querySelector(`[data-save-global-attempts]`)?.addEventListener(`click`,e=>{di(e.currentTarget)}),B.querySelectorAll(`[data-invite-student-form]`).forEach(e=>{e.addEventListener(`submit`,t=>{xi(t,e.querySelector(`[data-invite-groups]`)?.value||e.dataset.inviteGroupDefault||``)})}),B.querySelectorAll(`[data-copy-invitation]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.closest(`[data-student-invitation]`)?.querySelector(`[data-invitation-url]`);if(t)try{await navigator.clipboard.writeText(t.value),e.textContent=`Copiado ✓`,setTimeout(()=>{e.textContent=`Copiar enlace`},2e3)}catch{t.select(),e.textContent=`Copia manual`}})}),B.querySelectorAll(`[data-dismiss-invitation]`).forEach(e=>{e.addEventListener(`click`,()=>{z.studentInvitation=null,$()})}),B.querySelectorAll(`[data-reset-student]`).forEach(e=>{e.addEventListener(`click`,()=>mi(e.dataset.resetStudent,e))}),B.querySelectorAll(`[data-reissue-invite]`).forEach(e=>{e.addEventListener(`click`,()=>Si(e.dataset.reissueInvite,e))}),B.querySelectorAll(`[data-toggle-user]`).forEach(e=>{e.addEventListener(`click`,()=>hi(e))}),B.querySelectorAll(`[data-ban-account]`).forEach(e=>{e.addEventListener(`click`,()=>gi(e))}),B.querySelectorAll(`[data-save-setting]`).forEach(e=>{e.addEventListener(`click`,()=>_i(e.dataset.saveSetting,e))}),B.querySelectorAll(`[data-resolve-request]`).forEach(e=>{e.addEventListener(`click`,()=>jt(e))}),B.querySelectorAll(`[data-create-student-group]`).forEach(e=>{e.addEventListener(`submit`,t=>vi(t,e.dataset.createStudentGroup))});let r=B.querySelector(`#admin-create-student-form`);r&&r.addEventListener(`submit`,e=>{vi(e,r.querySelector(`[data-admin-groups]`)?.value)}),B.querySelectorAll(`[data-advise-student]`).forEach(e=>{e.addEventListener(`click`,()=>Ci(e.dataset.adviseStudent))}),B.querySelectorAll(`[data-attendance-open]`).forEach(e=>{e.addEventListener(`click`,()=>Ti(e.dataset.attendanceOpen))}),B.querySelectorAll(`[data-attendance-close]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=B.querySelector(`[data-attendance-area="${e.dataset.attendanceClose}"]`);t&&t.classList.add(`hidden`),e.style.display=`none`;let n=B.querySelector(`[data-attendance-open="${e.dataset.attendanceClose}"]`);n&&(n.style.display=``)})}),B.querySelectorAll(`[data-student-detail]`).forEach(e=>{e.addEventListener(`click`,()=>Jr(e.dataset.studentDetail,e))}),B.querySelectorAll(`[data-start-test]`).forEach(e=>{e.addEventListener(`click`,()=>Un(e.dataset.startTest))}),B.querySelectorAll(`[data-activate-unit]`).forEach(e=>{e.addEventListener(`click`,()=>wr(e))}),B.querySelectorAll(`[data-manage-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Tr(e))}),B.querySelectorAll(`[data-open-pay-dialog]`).forEach(e=>{e.addEventListener(`click`,()=>mn(e.dataset.openPayDialog,e.dataset.payMode||`payment`))}),B.querySelectorAll(`[data-void-payment]`).forEach(e=>{e.addEventListener(`click`,()=>_n(e))}),B.querySelectorAll(`[data-receipt-payment]`).forEach(e=>{e.addEventListener(`click`,()=>vn(e.dataset.receiptPayment))});let i=B.querySelector(`[data-subjects-group]`);i&&i.addEventListener(`change`,()=>{z.subjectsGroupId=i.value,$()}),B.querySelectorAll(`[data-close-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Er(e,`closed`))}),B.querySelectorAll(`[data-reopen-assignment]`).forEach(e=>{e.addEventListener(`click`,()=>Er(e,`active`))});let a=B.querySelector(`#sidebar-toggle`);a&&a.addEventListener(`click`,()=>{z.sidebarCollapsed=!z.sidebarCollapsed,localStorage.setItem(`ecoems_sidebar`,z.sidebarCollapsed?`collapsed`:`open`);let e=B.querySelector(`.staff-app`);e&&e.classList.toggle(`collapsed`,z.sidebarCollapsed);let t=!z.sidebarCollapsed;a.setAttribute(`aria-expanded`,String(t)),a.title=t?`Ocultar menú`:`Mostrar menú`;let n=a.querySelector(`.nav-emoji`),r=a.querySelector(`.nav-text`);n&&(n.textContent=t?`«`:`»`),r&&(r.textContent=t?`Ocultar menú`:`Mostrar menú`)}),B.querySelectorAll(`[data-subject-toggle]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.subjectToggle;ze(t);let n=e.closest(`.board-subject`);if(!n)return;let r=z.collapsedSubjects.has(t);n.classList.toggle(`collapsed`,r),e.setAttribute(`aria-expanded`,String(!r))})}),B.querySelectorAll(`[data-activity-filter]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.activityFilter;B.querySelectorAll(`[data-activity-filter]`).forEach(t=>{t.classList.toggle(`active`,t===e)}),B.querySelectorAll(`[data-activity-kind]`).forEach(e=>{e.classList.toggle(`hidden`,t!==`todo`&&e.dataset.activityKind!==t)})})});let o=B.querySelector(`#create-task-form`);o&&o.addEventListener(`submit`,ni),B.querySelectorAll(`[data-task-status]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.closest(`[data-task-row]`);t&&(t.dataset.status=e.dataset.taskStatus,t.querySelectorAll(`[data-task-status]`).forEach(t=>{t.classList.toggle(`active`,t===e)}))})}),B.querySelectorAll(`[data-save-task-submission]`).forEach(e=>{e.addEventListener(`click`,()=>ai(e))}),Je(),z.staffTab===`asistencia`&&nn()}async function ci(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`name`)||``).trim(),a=String(r.get(`level`)||``).trim(),o=String(r.get(`teacher_id`)||``).trim(),s=z.dashboard?.activeYear?.id||z.dashboard?.year?.id;if(!i||!o||!s){H(`Completa el nombre, el profesor y asegúrate de tener un año escolar activo.`);return}let c=n.querySelector(`button[type="submit"]`);c&&(c.disabled=!0,c.textContent=`Creando…`),z.error=``,z.notice=``;try{let{error:e}=await t.from(`groups`).insert({academic_year_id:s,name:i,level:a||null,teacher_id:o,active:!0});if(e)throw e;U(`Grupo ${i} creado. Ahora puedes configurar su horario y examen.`),n.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo crear el grupo.`),c&&(c.disabled=!1,c.textContent=`Crear grupo`)}}async function li(e,n){e.preventDefault();let r=e.currentTarget,i=[...r.querySelectorAll(`input[name="days"]:checked`)].map(e=>Number(e.value)).sort((e,t)=>e-t),a=r.querySelector(`input[name="start"]`)?.value||null,o=r.querySelector(`input[name="end"]`)?.value||null,s=r.querySelector(`button[type="submit"]`);s&&(s.disabled=!0,s.textContent=`Guardando…`),z.error=``,z.notice=``;try{let{error:e}=await t.rpc(`app_set_group_schedule`,{p_group_id:n,p_schedule_days:i,p_schedule_start:a,p_schedule_end:o});if(e)throw e;U(`Horario del grupo guardado.`),await K(z.profile)}catch(e){H(e?.message||`No se pudo guardar el horario.`),s&&(s.disabled=!1,s.textContent=`Guardar horario`)}}async function ui(e){let n=e.dataset.toggleGroupExam,r=e.dataset.enabled!==`1`;if(n&&!e.disabled){z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_upsert_group_exam_config`,{p_group_id:n,p_exam_enabled:r});if(e)throw e;U(r?`Examen activado para este grupo.`:`Examen desactivado para este grupo.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar el examen del grupo.`),e.disabled=!1,e.textContent=r?`Activar para este grupo`:`Desactivar para este grupo`}}}async function di(e){let n=B.querySelector(`[data-global-attempts-value]`);if(!n||e.disabled)return;let r=Number(n.value);if(!Number.isInteger(r)||r<0||r>999)H(`Los intentos deben ser un número entero entre 0 (ilimitado) y 999.`);else{z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_set_final_exam_max_attempts`,{p_max_attempts:r});if(e)throw e;U(r?`Límite global guardado: ${r} intentos.`:`Límite global guardado: ilimitado.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo guardar el límite global de intentos.`),e.disabled=!1,e.textContent=`Guardar límite global`}}}async function fi(e){let n=e.dataset.saveGroupAttempts,r=B.querySelector(`[data-group-attempts-value="${n}"]`);if(!n||!r||e.disabled)return;let i=Number(r.value);if(!Number.isInteger(i)||i<0||i>999)H(`Los intentos deben ser un número entero entre 0 (ilimitado) y 999.`);else{z.error=``,z.notice=``,e.disabled=!0,e.textContent=`Guardando…`;try{let{error:e}=await t.rpc(`app_set_group_exam_attempts`,{p_group_id:n,p_max_attempts:i});if(e)throw e;U(i?`Intentos del grupo guardados: ${i}.`:`Intentos del grupo guardados: ilimitados.`),await K(z.profile)}catch(t){H(t?.message||`No se pudieron guardar los intentos del grupo.`),e.disabled=!1,e.textContent=`Guardar intentos`}}}async function pi(e){e.preventDefault();let n=e.currentTarget,r=new FormData(n),i=String(r.get(`full_name`)||``).trim(),a=String(r.get(`email`)||``).trim().toLowerCase(),o=String(r.get(`password`)||``);if(!i||!a||o.length<12||!/[a-z]/.test(o)||!/[A-Z]/.test(o)||!/\d/.test(o)){H(`Completa los datos: nombre, correo y contraseña de al menos 12 caracteres con mayúscula, minúscula y número.`);return}let s=n.querySelector(`button[type="submit"]`);s.disabled=!0,s.textContent=`Creando…`,z.error=``,z.notice=``;try{let{data:e,error:r}=await t.functions.invoke(`admin-create-teacher`,{body:{full_name:i,email:a,password:o}});if(r)throw r;if(!e?.ok)throw Error(e?.error||`No se pudo crear el profesor`);U(`Profesor ${e.profile.full_name} creado. Entrégale el correo y la contraseña.`),n.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo crear el profesor.`),s.disabled=!1,s.textContent=`Crear profesor`}}async function mi(e,n){if(e&&!n.disabled){z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Generando…`;try{let{data:r,error:i}=await t.functions.invoke(`admin-reset-student-password`,{body:{student_id:e}});if(i)throw i;if(!r?.temporary_password)throw Error(r?.error||`No se pudo restablecer la contraseña`);U(`Contraseña temporal de ${n.dataset.studentName||r.username||`el alumno`} (${r.username}): ${r.temporary_password}. Entrégala una sola vez.`),n.disabled=!1,n.textContent=`Nueva contraseña`}catch(e){H(e?.message||`No se pudo restablecer la contraseña.`),n.disabled=!1,n.textContent=`Nueva contraseña`}}}async function hi(e){let n=e.dataset.toggleUser,r=e.dataset.active===`1`;if(!n||e.disabled)return;let i=e.closest(`li`)?.querySelector(`strong`)?.textContent||`usuario`;if((r||window.confirm(`¿Activar la cuenta de ${i}?`))&&(!r||window.confirm(`¿Desactivar la cuenta de ${i}? Perderá el acceso de inmediato.`))){z.error=``,z.notice=``,e.disabled=!0;try{let{data:e,error:a}=await t.functions.invoke(`deactivate-user`,{body:{user_id:n,active:!r}});if(a)throw a;if(!e?.ok)throw Error(e?.error||`No se pudo actualizar la cuenta`);U(`Cuenta de ${i} ${e.active?`activada`:`desactivada`}.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar la cuenta.`),e.disabled=!1}}}async function gi(e){let n=e.dataset.banAccount,r=e.dataset.ban===`1`;if(!n||e.disabled)return;let i=e.closest(`li`)?.querySelector(`strong`)?.textContent||`la cuenta`;if(window.confirm(r?`¿Bloquear ${i}? No podrá iniciar sesión con esa cuenta.`:`¿Desbloquear ${i}? Volverá a poder iniciar sesión (seguirá sin ver contenido hasta que se vincule).`)){z.error=``,z.notice=``,e.disabled=!0;try{let{data:e,error:a}=await t.rpc(`app_ban_account`,{p_user_id:n,p_ban:r});if(a)throw a;if(!e?.ok)throw Error(e?.error||`No se pudo actualizar la cuenta`);U(`Cuenta ${i} ${r?`bloqueada`:`desbloqueada`}.`),await K(z.profile)}catch(t){H(t?.message||`No se pudo actualizar la cuenta.`),e.disabled=!1}}}async function _i(e,n){let r=B.querySelector(`[data-setting-value="${e}"]`);if(!r||n.disabled)return;let i;try{i=JSON.parse(r.value)}catch{H(`El valor de ${e} debe ser JSON válido.`);return}z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Guardando…`;try{let{error:r}=await t.from(`settings`).upsert({key:e,value:i,updated_by:z.profile?.id??null});if(r)throw r;U(`Configuración ${e} guardada.`),n.disabled=!1,n.textContent=`Guardar`}catch(t){H(t?.message||`No se pudo guardar ${e}.`),n.disabled=!1,n.textContent=`Guardar`}}async function vi(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`full_name`)||``).trim(),o=String(i.get(`username`)||``).trim().toLowerCase(),s=String(i.get(`password`)||``),c=String(i.get(`student_code`)||``).trim().toUpperCase();if(!n){H(`Selecciona un grupo para el alumno.`);return}if(!a){H(`Escribe el nombre completo del alumno.`);return}if(s.length<12||!/[a-z]/.test(s)||!/[A-Z]/.test(s)||!/\d/.test(s)){H(`Completa los datos: nombre y contraseña temporal (12+ caracteres, con mayúscula, minúscula y número). El usuario se genera del nombre si lo dejas vacío.`);return}let l=r.querySelector(`button[type="submit"]`);l&&(l.disabled=!0,l.textContent=`Dando de alta…`),z.error=``,z.notice=``;try{let e=r.querySelector(`[data-create-result]`),{data:i,error:l}=await t.functions.invoke(`admin-create-student`,{body:{full_name:a,username:o||null,password:s,group_id:n,student_code:c||null}});if(l)throw l;if(!i?.ok)throw Error(i?.error||`No se pudo dar de alta al alumno`);e&&(e.innerHTML=`
         <div class="answer-box correct">
           <strong>Alumno dado de alta</strong>
           <p>Usuario: <b>${V(i.access.username)}</b><br>
           Contraseña temporal: <b>${V(s)}</b><br>
           <small>Entrégaselas una vez. En su primer ingreso, el alumno deberá crear su propia contraseña.</small></p>
         </div>
-      `),U(`Alumno ${i.student?.student_code||o} dado de alta en el grupo.`),r.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo dar de alta al alumno.`),l&&(l.disabled=!1,l.textContent=`Dar de alta`)}}function bi(e){let t=new URL(window.location.href);return t.search=``,t.hash=``,t.searchParams.set(`link_token`,e),t.toString()}function xi(e){let t=new Date(e||``);return Number.isNaN(t.getTime())?``:t.toLocaleString(`es-MX`,{dateStyle:`medium`,timeStyle:`short`})}async function Si(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`full_name`)||``).trim(),o=String(i.get(`username`)||``).trim().toLowerCase(),s=String(i.get(`student_code`)||``).trim().toUpperCase();if(!n){H(`Selecciona un grupo para el alumno.`);return}if(!a){H(`Escribe el nombre completo del alumno.`);return}let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0,c.textContent=`Generando…`),z.error=``,z.notice=``,z.studentInvitation=null;try{let{data:e,error:r}=await t.functions.invoke(`issue-student-link-token`,{body:{full_name:a,username:o||null,group_id:n,student_code:s||null}});if(r)throw r;if(!e?.ok)throw Error(e?.error||`No se pudo generar la invitación`);let i=e.invitation?.token;if(!i)throw Error(`La invitación llegó sin token.`);let c=bi(i);z.studentInvitation={fullName:a,username:e.access?.username||``,studentCode:e.student?.student_code||s||``,redeemUrl:c,expiresAtLabel:xi(e.invitation?.expires_at)},U(`Invitación generada para ${a}. Comparte el enlace; vence en 72 h.`),await K(z.profile)}catch(e){H(await ft(e,`No se pudo generar la invitación.`)),$()}}async function Ci(e,n){if(e&&!n.disabled){z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Generando…`;try{let{data:r,error:i}=await t.functions.invoke(`issue-student-link-token`,{body:{student_id:e}});if(i)throw i;if(!r?.ok)throw Error(r?.error||`No se pudo generar el enlace`);let a=r.invitation?.token;if(!a)throw Error(`La invitación llegó sin token.`);let o=bi(a),s=r.access?.full_name||n.dataset.studentName||`el alumno`;z.studentInvitation={fullName:s,username:r.access?.username||``,studentCode:r.student?.student_code||``,redeemUrl:o,expiresAtLabel:xi(r.invitation?.expires_at)},z.staffTab=`alumnos`,U(`Enlace de acceso generado para ${s}. Compártelo; vence en 72 h.`),await K(z.profile)}catch(e){H(await ft(e,`No se pudo generar el enlace de acceso.`)),n.disabled=!1,n.textContent=`Enlace de acceso`}}}function wi(e){let t=B.querySelector(`[data-advise-form="${e}"]`);if(!t)return;let n=(z.dashboard?.groups||[]).find(t=>t.students.some(t=>t.id===e))?.students.find(t=>t.id===e),r=n?.guardians||[];t.classList.toggle(`hidden`),t.classList.contains(`hidden`)||(r.length?(t.innerHTML=`
+      `),U(`Alumno ${i.student?.student_code||o} dado de alta en el grupo.`),r.reset(),await K(z.profile)}catch(e){H(e?.message||`No se pudo dar de alta al alumno.`),l&&(l.disabled=!1,l.textContent=`Dar de alta`)}}function yi(e){let t=new URL(window.location.href);return t.search=``,t.hash=``,t.searchParams.set(`link_token`,e),t.toString()}function bi(e){let t=new Date(e||``);return Number.isNaN(t.getTime())?``:t.toLocaleString(`es-MX`,{dateStyle:`medium`,timeStyle:`short`})}async function xi(e,n){e.preventDefault();let r=e.currentTarget,i=new FormData(r),a=String(i.get(`full_name`)||``).trim(),o=String(i.get(`username`)||``).trim().toLowerCase(),s=String(i.get(`student_code`)||``).trim().toUpperCase();if(!n){H(`Selecciona un grupo para el alumno.`);return}if(!a){H(`Escribe el nombre completo del alumno.`);return}let c=r.querySelector(`button[type="submit"]`);c&&(c.disabled=!0,c.textContent=`Generando…`),z.error=``,z.notice=``,z.studentInvitation=null;try{let{data:e,error:r}=await t.functions.invoke(`issue-student-link-token`,{body:{full_name:a,username:o||null,group_id:n,student_code:s||null}});if(r)throw r;if(!e?.ok)throw Error(e?.error||`No se pudo generar la invitación`);let i=e.invitation?.token;if(!i)throw Error(`La invitación llegó sin token.`);let c=yi(i);z.studentInvitation={fullName:a,username:e.access?.username||``,studentCode:e.student?.student_code||s||``,redeemUrl:c,expiresAtLabel:bi(e.invitation?.expires_at)},U(`Invitación generada para ${a}. Comparte el enlace; vence en 72 h.`),await K(z.profile)}catch(e){H(await ft(e,`No se pudo generar la invitación.`)),$()}}async function Si(e,n){if(e&&!n.disabled){z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Generando…`;try{let{data:r,error:i}=await t.functions.invoke(`issue-student-link-token`,{body:{student_id:e}});if(i)throw i;if(!r?.ok)throw Error(r?.error||`No se pudo generar el enlace`);let a=r.invitation?.token;if(!a)throw Error(`La invitación llegó sin token.`);let o=yi(a),s=r.access?.full_name||n.dataset.studentName||`el alumno`;z.studentInvitation={fullName:s,username:r.access?.username||``,studentCode:r.student?.student_code||``,redeemUrl:o,expiresAtLabel:bi(r.invitation?.expires_at)},z.staffTab=`alumnos`,U(`Enlace de acceso generado para ${s}. Compártelo; vence en 72 h.`),await K(z.profile)}catch(e){H(await ft(e,`No se pudo generar el enlace de acceso.`)),n.disabled=!1,n.textContent=`Enlace de acceso`}}}function Ci(e){let t=B.querySelector(`[data-advise-form="${e}"]`);if(!t)return;let n=(z.dashboard?.groups||[]).find(t=>t.students.some(t=>t.id===e))?.students.find(t=>t.id===e),r=n?.guardians||[];t.classList.toggle(`hidden`),t.classList.contains(`hidden`)||(r.length?(t.innerHTML=`
     <span class="card-label">Aviso para ${V(n?.full_name||`el alumno`)}</span>
     <select data-advise-guardian>
       ${r.map(e=>`
@@ -3883,8 +3768,8 @@ npm run dev</code></pre>
       <button class="btn primary" data-advise-send="${V(e)}">Enviar por WhatsApp</button>
       <button class="btn ghost" data-advise-close="${V(e)}">Cerrar</button>
     </div>
-  `,t.querySelector(`[data-advise-send]`).addEventListener(`click`,()=>Ti(e,n)),t.querySelector(`[data-advise-close]`).addEventListener(`click`,()=>t.classList.add(`hidden`))):t.innerHTML=`<p class="empty-state">Este alumno no tiene tutores vinculados. Usa "Invitar tutor" primero.</p>`)}async function Ti(e,n){let r=B.querySelector(`[data-advise-form="${e}"]`);if(!r)return;let i=r.querySelector(`[data-advise-guardian]`),a=r.querySelector(`[data-advise-body]`),o=i?.selectedOptions?.[0],s=i?.value,c=o?.dataset?.phone||``,l=o?.textContent?.trim()||`el tutor`,u=String(a?.value||``).trim();if(!u){H(`Escribe el aviso que quieres enviar.`);return}if(!c){H(`El tutor no tiene teléfono registrado. Edita su ficha o comparte el aviso por otro medio.`);return}let d=`Aviso sobre ${n?.full_name||`el alumno`}`;try{let{error:n}=await t.from(`guardian_messages`).insert({student_id:e,guardian_id:s,channel:`whatsapp`,subject:d,body:u,status:`sent`,sent_at:new Date().toISOString()});if(n)throw n;let i=[`Hola ${l} 👋`,d+`:`,u].join(`
-`);window.open(`https://wa.me/${c.replace(/[^\d]/g,``)}?text=${encodeURIComponent(i)}`,`_blank`,`noopener`),U(`Aviso registrado. Se abrió WhatsApp para enviarlo.`),r.classList.add(`hidden`),await K(z.profile)}catch(e){H(e?.message||`No se pudo registrar el aviso.`)}}async function Ei(e,t){let n=B.querySelector(`[data-attendance-area="${e}"]`);if(!n)return;let r=B.querySelector(`[data-attendance-open="${e}"]`);if(!n.classList.contains(`hidden`)&&!t){n.classList.add(`hidden`),n.innerHTML=``,r&&(r.style.display=``);return}let i=si(e);if(!i.length){H(`El grupo no tiene alumnos.`);return}n.classList.remove(`hidden`),n.innerHTML=`<div class="spinner" aria-hidden="true"></div>`,r&&(r.style.display=`none`),z.error=``,z.notice=``;let a=new Date().toISOString().slice(0,10);await Di(e,i,n,t||a)}async function Di(e,n,r,i){try{let{data:a,error:o}=await t.from(`attendance_sessions`).select(`id,session_date`).eq(`group_id`,e).eq(`session_date`,i).order(`created_at`,{ascending:!0}).limit(1).maybeSingle();if(o)throw o;if(!a){let n=await t.from(`attendance_sessions`).insert({group_id:e,session_date:i,created_by:z.profile?.id??null}).select(`id,session_date`).single();if(n.error)throw n.error;a=n.data}let s=await t.from(`attendance`).select(`student_id,status`).eq(`session_id`,a.id);if(s.error)throw s.error;let c=new Map((s.data||[]).map(e=>[e.student_id,e.status])),l=new Date().toISOString().slice(0,10);r.innerHTML=`
+  `,t.querySelector(`[data-advise-send]`).addEventListener(`click`,()=>wi(e,n)),t.querySelector(`[data-advise-close]`).addEventListener(`click`,()=>t.classList.add(`hidden`))):t.innerHTML=`<p class="empty-state">Este alumno no tiene tutores vinculados. Usa "Invitar tutor" primero.</p>`)}async function wi(e,n){let r=B.querySelector(`[data-advise-form="${e}"]`);if(!r)return;let i=r.querySelector(`[data-advise-guardian]`),a=r.querySelector(`[data-advise-body]`),o=i?.selectedOptions?.[0],s=i?.value,c=o?.dataset?.phone||``,l=o?.textContent?.trim()||`el tutor`,u=String(a?.value||``).trim();if(!u){H(`Escribe el aviso que quieres enviar.`);return}if(!c){H(`El tutor no tiene teléfono registrado. Edita su ficha o comparte el aviso por otro medio.`);return}let d=`Aviso sobre ${n?.full_name||`el alumno`}`;try{let{error:n}=await t.from(`guardian_messages`).insert({student_id:e,guardian_id:s,channel:`whatsapp`,subject:d,body:u,status:`sent`,sent_at:new Date().toISOString()});if(n)throw n;let i=[`Hola ${l} 👋`,d+`:`,u].join(`
+`);window.open(`https://wa.me/${c.replace(/[^\d]/g,``)}?text=${encodeURIComponent(i)}`,`_blank`,`noopener`),U(`Aviso registrado. Se abrió WhatsApp para enviarlo.`),r.classList.add(`hidden`),await K(z.profile)}catch(e){H(e?.message||`No se pudo registrar el aviso.`)}}async function Ti(e,t){let n=B.querySelector(`[data-attendance-area="${e}"]`);if(!n)return;let r=B.querySelector(`[data-attendance-open="${e}"]`);if(!n.classList.contains(`hidden`)&&!t){n.classList.add(`hidden`),n.innerHTML=``,r&&(r.style.display=``);return}let i=oi(e);if(!i.length){H(`El grupo no tiene alumnos.`);return}n.classList.remove(`hidden`),n.innerHTML=`<div class="spinner" aria-hidden="true"></div>`,r&&(r.style.display=`none`),z.error=``,z.notice=``;let a=new Date().toISOString().slice(0,10);await Ei(e,i,n,t||a)}async function Ei(e,n,r,i){try{let{data:a,error:o}=await t.from(`attendance_sessions`).select(`id,session_date`).eq(`group_id`,e).eq(`session_date`,i).order(`created_at`,{ascending:!0}).limit(1).maybeSingle();if(o)throw o;if(!a){let n=await t.from(`attendance_sessions`).insert({group_id:e,session_date:i,created_by:z.profile?.id??null}).select(`id,session_date`).single();if(n.error)throw n.error;a=n.data}let s=await t.from(`attendance`).select(`student_id,status`).eq(`session_id`,a.id);if(s.error)throw s.error;let c=new Map((s.data||[]).map(e=>[e.student_id,e.status])),l=new Date().toISOString().slice(0,10);r.innerHTML=`
       <div class="attendance-toolbar">
         <label class="attendance-date">
           <span>Fecha</span>
@@ -3919,14 +3804,14 @@ npm run dev</code></pre>
         <span class="muted" data-attendance-save-note><small>Los cambios se guardan por fecha.</small></span>
         <button class="btn primary" data-attendance-save="${V(a.id)}" data-attendance-group="${V(e)}">Guardar asistencia</button>
       </div>
-    `,Oi(r,e,n),ki(r)}catch(e){r.innerHTML=`<p class="empty-state">No se pudo cargar la asistencia: ${V(e?.message||`error`)}</p>`}}function Oi(e,t,n){let r=e.querySelector(`[data-attendance-date]`);r&&r.addEventListener(`change`,()=>{let i=r.value||new Date().toISOString().slice(0,10);e.innerHTML=`<div class="spinner" aria-hidden="true"></div>`,Di(t,n,e,i)}),e.querySelectorAll(`[data-att-status]`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.closest(`[data-attendance-row]`);n&&(n.dataset.status=t.dataset.attStatus,n.querySelectorAll(`[data-att-status]`).forEach(e=>{e.classList.toggle(`active`,e===t)}),ki(e))})}),e.querySelectorAll(`[data-attendance-all]`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.dataset.attendanceAll;e.querySelectorAll(`[data-attendance-row]`).forEach(e=>{e.dataset.status=n,e.querySelectorAll(`[data-att-status]`).forEach(e=>{e.classList.toggle(`active`,e.dataset.attStatus===n)})}),ki(e)})});let i=e.querySelector(`[data-attendance-dismiss]`);i&&i.addEventListener(`click`,()=>{e.classList.add(`hidden`),e.innerHTML=``;let n=B.querySelector(`[data-attendance-open="${t}"]`);n&&(n.style.display=``)});let a=e.querySelector(`[data-attendance-save]`);a&&a.addEventListener(`click`,()=>Ai(a.dataset.attendanceSave,t,a,e))}function ki(e){let t=e.querySelector(`[data-attendance-summary]`);if(!t)return;let n={present:0,late:0,excused:0,absent:0};e.querySelectorAll(`[data-attendance-row]`).forEach(e=>{let t=e.dataset.status||`present`;n[t]!=null&&(n[t]+=1)});let r=Object.values(n).reduce((e,t)=>e+t,0);t.innerHTML=`
+    `,Di(r,e,n),Oi(r)}catch(e){r.innerHTML=`<p class="empty-state">No se pudo cargar la asistencia: ${V(e?.message||`error`)}</p>`}}function Di(e,t,n){let r=e.querySelector(`[data-attendance-date]`);r&&r.addEventListener(`change`,()=>{let i=r.value||new Date().toISOString().slice(0,10);e.innerHTML=`<div class="spinner" aria-hidden="true"></div>`,Ei(t,n,e,i)}),e.querySelectorAll(`[data-att-status]`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.closest(`[data-attendance-row]`);n&&(n.dataset.status=t.dataset.attStatus,n.querySelectorAll(`[data-att-status]`).forEach(e=>{e.classList.toggle(`active`,e===t)}),Oi(e))})}),e.querySelectorAll(`[data-attendance-all]`).forEach(t=>{t.addEventListener(`click`,()=>{let n=t.dataset.attendanceAll;e.querySelectorAll(`[data-attendance-row]`).forEach(e=>{e.dataset.status=n,e.querySelectorAll(`[data-att-status]`).forEach(e=>{e.classList.toggle(`active`,e.dataset.attStatus===n)})}),Oi(e)})});let i=e.querySelector(`[data-attendance-dismiss]`);i&&i.addEventListener(`click`,()=>{e.classList.add(`hidden`),e.innerHTML=``;let n=B.querySelector(`[data-attendance-open="${t}"]`);n&&(n.style.display=``)});let a=e.querySelector(`[data-attendance-save]`);a&&a.addEventListener(`click`,()=>ki(a.dataset.attendanceSave,t,a,e))}function Oi(e){let t=e.querySelector(`[data-attendance-summary]`);if(!t)return;let n={present:0,late:0,excused:0,absent:0};e.querySelectorAll(`[data-attendance-row]`).forEach(e=>{let t=e.dataset.status||`present`;n[t]!=null&&(n[t]+=1)});let r=Object.values(n).reduce((e,t)=>e+t,0);t.innerHTML=`
     <span class="pill pill-green">${n.present} presentes</span>
     <span class="pill pill-amber">${n.late} tarde</span>
     <span class="pill">${n.excused} justificados</span>
     <span class="pill pill-red">${n.absent} faltas</span>
     <span class="pill pill-blue">${r} alumnos</span>
-  `}async function Ai(e,n,r,i){if(i){r.disabled=!0,r.textContent=`Guardando…`,z.error=``,z.notice=``;try{let n=[...i.querySelectorAll(`[data-attendance-row]`)],a=n.map(n=>t.from(`attendance`).upsert({session_id:e,student_id:n.dataset.studentId,status:n.dataset.status||`present`,recorded_by:z.profile?.id??null},{onConflict:`session_id,student_id`})),o=(await Promise.all(a)).find(e=>e.error)?.error;if(o)throw o;let s=i.querySelector(`[data-attendance-save-note]`);s&&(s.innerHTML=`<small>Guardado a las ${V(new Date().toLocaleTimeString(`es-MX`,{hour:`2-digit`,minute:`2-digit`}))} · ${n.length} alumnos.</small>`),r.disabled=!1,r.textContent=`Guardar asistencia`}catch(e){H(e?.message||`No se pudo guardar la asistencia.`),r.disabled=!1,r.textContent=`Guardar asistencia`}}}async function ji(e){e.preventDefault();let n=e.currentTarget,r=n.dataset.inviteForm,i=String(n.dataset.studentCode||`alumno`).toLowerCase(),a=new FormData(n),o=String(a.get(`full_name`)||``).trim(),s=String(a.get(`phone`)||``).trim(),c=String(a.get(`relationship`)||``).trim(),l=String(a.get(`email`)||``).trim().toLowerCase()||`tutor.${i}@tutores.ecoems.mx`;if(!o)return;let u=n.querySelector(`button[type="submit"]`);u&&(u.disabled=!0,u.textContent=`Creando…`),z.error=``,z.notice=``;try{let{data:e,error:i}=await t.functions.invoke(`invite-guardian`,{body:{student_id:r,full_name:o,phone:s||null,relationship:c||null,email:l}});if(i)throw i;if(!e?.ok)throw Error(e?.error||`No se pudo crear la invitación`);n.classList.add(`hidden`);let a=B.querySelector(`[data-invite-result="${r}"]`);a&&(a.classList.remove(`hidden`),a.innerHTML=`
+  `}async function ki(e,n,r,i){if(i){r.disabled=!0,r.textContent=`Guardando…`,z.error=``,z.notice=``;try{let n=[...i.querySelectorAll(`[data-attendance-row]`)],a=n.map(n=>t.from(`attendance`).upsert({session_id:e,student_id:n.dataset.studentId,status:n.dataset.status||`present`,recorded_by:z.profile?.id??null},{onConflict:`session_id,student_id`})),o=(await Promise.all(a)).find(e=>e.error)?.error;if(o)throw o;let s=i.querySelector(`[data-attendance-save-note]`);s&&(s.innerHTML=`<small>Guardado a las ${V(new Date().toLocaleTimeString(`es-MX`,{hour:`2-digit`,minute:`2-digit`}))} · ${n.length} alumnos.</small>`),r.disabled=!1,r.textContent=`Guardar asistencia`}catch(e){H(e?.message||`No se pudo guardar la asistencia.`),r.disabled=!1,r.textContent=`Guardar asistencia`}}}async function Ai(e){e.preventDefault();let n=e.currentTarget,r=n.dataset.inviteForm,i=String(n.dataset.studentCode||`alumno`).toLowerCase(),a=new FormData(n),o=String(a.get(`full_name`)||``).trim(),s=String(a.get(`phone`)||``).trim(),c=String(a.get(`relationship`)||``).trim(),l=String(a.get(`email`)||``).trim().toLowerCase()||`tutor.${i}@tutores.ecoems.mx`;if(!o)return;let u=n.querySelector(`button[type="submit"]`);u&&(u.disabled=!0,u.textContent=`Creando…`),z.error=``,z.notice=``;try{let{data:e,error:i}=await t.functions.invoke(`invite-guardian`,{body:{student_id:r,full_name:o,phone:s||null,relationship:c||null,email:l}});if(i)throw i;if(!e?.ok)throw Error(e?.error||`No se pudo crear la invitación`);n.classList.add(`hidden`);let a=B.querySelector(`[data-invite-result="${r}"]`);a&&(a.classList.remove(`hidden`),a.innerHTML=`
         <span class="card-label">Invitación enviada · ${V(o)}</span>
         <p>${V(e.message||`Correo encolado para ${e.email||`el tutor`}.`)}</p>
         <p class="hint">El enlace de acceso viaja en el correo, no en esta pantalla ni en un chat. Si caduca, vuelve a generarlo con el mismo botón.</p>
-      `)}catch(e){H(e?.message||`No se pudo crear la invitación. Revisa la conexión.`),u&&(u.disabled=!1,u.textContent=`Crear invitación`)}}async function Mi(e,n){if(!e||n.disabled)return;if(!B.querySelector(`[data-consent-ack]`)?.checked){H(`Marca la casilla “He leído y entiendo” antes de aceptar el aviso de privacidad.`);return}z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Enviando…`;let r=z.dashboard?.privacy?.version||Se;try{let{data:n,error:i}=await t.functions.invoke(`guardian-consent`,{body:{student_id:e,document_version:r,accepted:!0,acknowledged:!0}});if(i)throw i;if(n?.status!==`accepted`)throw Error(n?.error||`No se pudo registrar el consentimiento`);z.notice=`Consentimiento registrado. Gracias por confiar en nosotros.`,await K(z.profile)}catch(e){H(await ft(e,`No se pudo registrar el consentimiento. Revisa la conexión e intenta de nuevo.`)),n.disabled=!1,n.textContent=`Aceptar y ver datos`}}async function Ni(e,n,r){if(!e||r.disabled)return;let i=n?`a ${n}`:`a este alumno`;if(typeof window.confirm==`function`&&window.confirm(`¿Revocar el consentimiento ${i}? Dejarás de ver su información hasta que vuelvas a aceptar el aviso de privacidad.`)){z.error=``,z.notice=``,r.disabled=!0,r.textContent=`Revocando…`;try{let{data:n,error:r}=await t.functions.invoke(`guardian-consent`,{body:{student_id:e,revoke:!0,confirm:!0}});if(r)throw r;if(n?.status!==`revoked`)throw Error(n?.error||`No se pudo revocar el consentimiento`);z.notice=`Consentimiento revocado. La información del alumno ya no se muestra.`,await K(z.profile)}catch(e){H(await ft(e,`No se pudo revocar el consentimiento. Intenta de nuevo.`)),r.disabled=!1,r.textContent=`Revocar consentimiento`}}}async function Pi(){await t.auth.signOut(),He(),Ke(),z.session=null,z.profile=null,z.dashboard=null,z.dashboardError=``,z.error=``,z.notice=``,z.mode=`student`,Pe=null,G()}function Fi(e){if(!e)return;if(B=e,Ke(),!n){Xe();return}let r=new URLSearchParams(window.location.search).get(`link_token`);r?(t.auth.signOut().catch(()=>{}),ut(r)):(Ye(),document.addEventListener(`click`,e=>{e.target.closest(`#data-request-btn`)&&it()}),window.addEventListener(`hashchange`,ht),t.auth.getSession().then(({data:e})=>{e.session?mt(e.session):G()}),t.auth.onAuthStateChange((e,t)=>{e===`SIGNED_OUT`?(He(),Ke(),z.session=null,z.profile=null,z.dashboard=null,z.dashboardError=``,z.view=`dashboard`,z.unitView=null,z.unitResults={},Pe=null,G()):e===`PASSWORD_RECOVERY`&&t?(async()=>{await mt(t),z.profile&&(z.passwordRecovery=!0,z.view=`change-password`,st())})():t&&(e===`SIGNED_IN`||e===`TOKEN_REFRESHED`)&&mt(t)}))}Fi(document.querySelector(`#app`));
+      `)}catch(e){H(e?.message||`No se pudo crear la invitación. Revisa la conexión.`),u&&(u.disabled=!1,u.textContent=`Crear invitación`)}}async function ji(e,n){if(!e||n.disabled)return;if(!B.querySelector(`[data-consent-ack]`)?.checked){H(`Marca la casilla “He leído y entiendo” antes de aceptar el aviso de privacidad.`);return}z.error=``,z.notice=``,n.disabled=!0,n.textContent=`Enviando…`;let r=z.dashboard?.privacy?.version||Se;try{let{data:n,error:i}=await t.functions.invoke(`guardian-consent`,{body:{student_id:e,document_version:r,accepted:!0,acknowledged:!0}});if(i)throw i;if(n?.status!==`accepted`)throw Error(n?.error||`No se pudo registrar el consentimiento`);z.notice=`Consentimiento registrado. Gracias por confiar en nosotros.`,await K(z.profile)}catch(e){H(await ft(e,`No se pudo registrar el consentimiento. Revisa la conexión e intenta de nuevo.`)),n.disabled=!1,n.textContent=`Aceptar y ver datos`}}async function Mi(e,n,r){if(!e||r.disabled)return;let i=n?`a ${n}`:`a este alumno`;if(typeof window.confirm==`function`&&window.confirm(`¿Revocar el consentimiento ${i}? Dejarás de ver su información hasta que vuelvas a aceptar el aviso de privacidad.`)){z.error=``,z.notice=``,r.disabled=!0,r.textContent=`Revocando…`;try{let{data:n,error:r}=await t.functions.invoke(`guardian-consent`,{body:{student_id:e,revoke:!0,confirm:!0}});if(r)throw r;if(n?.status!==`revoked`)throw Error(n?.error||`No se pudo revocar el consentimiento`);z.notice=`Consentimiento revocado. La información del alumno ya no se muestra.`,await K(z.profile)}catch(e){H(await ft(e,`No se pudo revocar el consentimiento. Intenta de nuevo.`)),r.disabled=!1,r.textContent=`Revocar consentimiento`}}}async function Ni(){await t.auth.signOut(),He(),Ke(),z.session=null,z.profile=null,z.dashboard=null,z.dashboardError=``,z.error=``,z.notice=``,z.mode=`student`,Pe=null,G()}function Pi(e){if(!e)return;if(B=e,Ke(),!n){Xe();return}let r=new URLSearchParams(window.location.search).get(`link_token`);r?(t.auth.signOut().catch(()=>{}),ut(r)):(Ye(),document.addEventListener(`click`,e=>{e.target.closest(`#data-request-btn`)&&it()}),window.addEventListener(`hashchange`,ht),t.auth.getSession().then(({data:e})=>{e.session?mt(e.session):G()}),t.auth.onAuthStateChange((e,t)=>{e===`SIGNED_OUT`?(He(),Ke(),z.session=null,z.profile=null,z.dashboard=null,z.dashboardError=``,z.view=`dashboard`,z.unitView=null,z.unitResults={},Pe=null,G()):e===`PASSWORD_RECOVERY`&&t?(async()=>{await mt(t),z.profile&&(z.passwordRecovery=!0,z.view=`change-password`,st())})():t&&(e===`SIGNED_IN`||e===`TOKEN_REFRESHED`)&&mt(t)}))}Pi(document.querySelector(`#app`));
