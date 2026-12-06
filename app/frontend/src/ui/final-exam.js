@@ -127,13 +127,7 @@ export function examDashboardCard(summary) {
     lastCompleted
       ? {
           tone: toneFor(lastCompleted.score),
-          html: `Último resultado: <strong>${Number(lastCompleted.score).toFixed(2)}%</strong> · ${lastCompleted.correct_answers}/${lastCompleted.total_questions} aciertos <small>${esc(formatDate(lastCompleted.finished_at))}</small>`
-        }
-      : null,
-    best && best !== lastCompleted
-      ? {
-          tone: toneFor(best.score),
-          html: `Mejor resultado: <strong>${Number(best.score).toFixed(2)}%</strong> · ${best.correct_answers}/${best.total_questions} aciertos <small>${esc(formatDate(best.finished_at))}</small>`
+          html: `Último resultado: <strong>${Number(lastCompleted.score).toFixed(2)}%</strong> · ${lastCompleted.correct_answers}/${lastCompleted.total_questions} aciertos`
         }
       : null
   ].filter(Boolean);
@@ -181,7 +175,7 @@ export function examDashboardCard(summary) {
             ${maxAttempts > 0
               ? `<strong>${attemptsUsed} de ${maxAttempts} ${maxAttempts === 1 ? 'intento usado' : 'intentos usados'}</strong>`
               : '<strong>Intentos ilimitados</strong>'}
-            <small>Pantalla completa al contestar · Aviso si sales de la pantalla</small>
+            <small>Aviso al salir de pantalla completa · Pantalla completa al contestar</small>
           </div>
           <div class="exam-card-buttons">
             ${inProgress
