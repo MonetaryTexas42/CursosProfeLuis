@@ -3848,7 +3848,7 @@ function staffExamTabMarkup(data) {
     <div class="section-title">
       <div>
         <span class="card-label">Evaluación</span>
-        <h2>Examen final de Español</h2>
+        <h2>Exámenes</h2>
       </div>
       <div class="section-title-actions">
         <span class="pill ${completed.length ? 'success' : ''}">${completed.length} ${completed.length === 1 ? 'resultado' : 'resultados'}</span>
@@ -5623,7 +5623,7 @@ function studentDashboardMarkup(data) {
           </div>
           <div class="student-hero-actions">
             <a class="btn primary" href="#mis-unidades">📚 Continuar curso</a>
-            <a class="btn ghost" href="#examenes-finales">🎓 Ver exámenes</a>
+            <a class="btn ghost" href="#examenes">🎓 Ver exámenes</a>
             <a class="btn ghost" href="./curso/">📖 Abrir curso completo</a>
           </div>
         </div>
@@ -5696,7 +5696,15 @@ function studentDashboardMarkup(data) {
         </article>`}
     </section>
 
-    <section id="examenes-finales" class="scroll-mt">
+    <section id="examenes" class="scroll-mt" style="margin-top:28px">
+      <div class="section-title">
+        <div>
+          <span class="card-label">Evaluación</span>
+          <h2>Exámenes</h2>
+          <p class="muted" style="margin-top:4px">Cada examen tiene sus propias instrucciones y reglas.</p>
+        </div>
+        <span class="pill violet">Modo supervisado</span>
+      </div>
       ${examDashboardCard(data.exam)}
       ${lecturaExamStudentCard()}
     </section>
