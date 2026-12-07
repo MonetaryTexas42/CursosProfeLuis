@@ -4185,7 +4185,10 @@ function staffExamTabMarkup(data) {
 
       <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar</h2></div>
+          <div class="exam-section-title">
+            <span class="exam-section-icon" aria-hidden="true">📈</span>
+            <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar</h2></div>
+          </div>
           <div class="exam-seg" role="group" aria-label="Cohorte del diagnóstico">
             ${[['all', 'Todos'], ['failed', 'Reprobados'], ['passed', 'Aprobados']].map(([key, label]) => `
               <button type="button" class="${cohort === key ? 'active' : ''}" data-exam-cohort="${key}">${label}</button>
@@ -4262,7 +4265,7 @@ function staffExamTabMarkup(data) {
                         <strong>${escapeHtml(row.studentName || 'Alumno')}</strong>
                         ${scope === 'all' ? `<span class="exam-student-badge">${escapeHtml(row.groupName || 'Sin grupo')}</span>` : ''}
                       </span>
-                      <small>${escapeHtml(row.studentCode || '—')} · ${sessionInfo}</small>
+                      <small><span class="exam-student-code">${escapeHtml(row.studentCode || '—')}</span> · ${sessionInfo}</small>
                     </span>
                     <span class="exam-student-side">
                       <span class="pill ${meta.tone}">${meta.label}${scoreText ? ` · ${scoreText}` : ''}</span>
