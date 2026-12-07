@@ -9241,6 +9241,9 @@ body.unit-assign-open {
 .exam-kpis .stat-info .stat-num { color: var(--info); }
 .exam-kpis .stat-info .stat-icon { background: var(--info-soft); }
 
+.exam-kpis .stat-gray .stat-num { color: var(--muted); }
+.exam-kpis .stat-gray .stat-icon { background: var(--surface3, #e8e8ee); color: var(--muted); }
+
 .exam-passing-control { display: inline-flex; gap: 2px; background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
 .exam-passing-btn { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
 .exam-passing-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.12)); }
@@ -9258,9 +9261,8 @@ body.unit-assign-open {
 .exam-topic-meta { margin-top: 8px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
 
 .exam-student-list { margin-top: 14px; display: grid; gap: 8px; }
-.exam-student-row { border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); overflow: hidden; }
-.exam-student-row summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
-.exam-student-row summary::-webkit-details-marker { display: none; }
+.exam-student-row { border: 1px solid var(--line); border-radius: 14px; background: var(--surface2); padding: 12px 14px; }
+.exam-student-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .exam-student-status { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; flex: none; background: var(--surface3, #eee); }
 .exam-student-status.success { background: var(--success-soft); color: var(--good); }
 .exam-student-status.danger { background: rgba(229,72,77,.12); color: var(--danger, #e5484d); }
@@ -9269,11 +9271,37 @@ body.unit-assign-open {
 .exam-student-main { display: grid; gap: 2px; min-width: 0; flex: 1; text-align: left; }
 .exam-student-main strong { font-size: 13.5px; }
 .exam-student-main small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.exam-student-topics { padding: 0 14px 14px 60px; }
+.exam-student-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exam-student-badge { display: inline-block; font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--surface3, #e8e8ee); border-radius: 6px; padding: 2px 7px; }
+.exam-student-side { display: flex; align-items: center; gap: 8px; flex: none; flex-wrap: wrap; margin-left: auto; }
+.exam-student-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding-left: 46px; }
+.chips-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+.chips-more { font-size: 11px; color: var(--muted); }
 .exam-topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .exam-topic-chip { font-size: 11px; font-weight: 600; border-radius: 8px; padding: 4px 9px; border: 1px solid var(--line); }
 .exam-topic-chip.danger { background: rgba(229,72,77,.1); color: var(--danger, #e5484d); border-color: rgba(229,72,77,.3); }
 .exam-topic-chip.warning { background: var(--warning-soft); color: var(--amber); border-color: rgba(245,158,11,.3); }
+
+.exam-expand-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.exam-expand-btn:hover { background: var(--surface3, #eee); }
+.exam-expand-btn .chev { font-size: 10px; transition: transform .15s ease; }
+.exam-expand-btn.open .chev { transform: rotate(180deg); }
+
+.exam-student-expand { margin-top: 12px; margin-left: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface3, #f1f1f6); padding: 14px; }
+.exam-advice { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); }
+.exam-advice p { margin: 0; line-height: 1.55; }
+.exam-advice strong { color: var(--text); }
+.exam-topic-mini-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .exam-topic-mini-grid { grid-template-columns: 1fr; } }
+.exam-topic-mini { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px; }
+.exam-topic-mini-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.exam-topic-mini-head strong { font-size: 12px; line-height: 1.35; }
+.exam-mini-bar { margin-top: 8px; height: 6px; border-radius: 999px; background: var(--surface3, #e4e4ec); overflow: hidden; }
+.exam-mini-bar div { height: 100%; border-radius: 999px; transition: width .3s ease; }
+.exam-mini-bar div.danger { background: var(--danger, #e5484d); }
+.exam-mini-bar div.warning { background: var(--amber); }
+.exam-mini-bar div.success { background: var(--good); }
+.exam-topic-mini-meta { margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
 
 /* ===== Excepciones individuales (exámenes, panel profesor) ===== */
 .exam-per-student-list { margin-top: 14px; display: grid; gap: 8px; }
@@ -9315,5 +9343,20 @@ body.unit-assign-open {
 .exam-rules-switch.on { background: var(--brand); }
 .exam-rules-switch.on span { left: 23px; }
 
-.exam-student-detail { padding: 0 2px 4px 46px; display: grid; gap: 10px; }
 .exam-topic-chip.info { background: var(--info-soft); color: var(--info); border-color: rgba(59,130,246,.3); }
+
+/* ===== Barra de alcance y filtros de la analítica de exámenes ===== */
+.exam-scope-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface2); padding: 10px 12px; }
+.exam-scope-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exam-seg { display: inline-flex; gap: 2px; background: var(--surface3, #e8e8ee); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.exam-seg button { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+.exam-seg button:hover { color: var(--text); }
+.exam-seg button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.12)); }
+.exam-seg-mono button { font-family: var(--font-mono, monospace); font-weight: 700; }
+.exam-scope-select { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 8px; max-width: 220px; }
+
+.exam-status-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.exam-status-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; padding: 5px 12px; cursor: pointer; }
+.exam-status-pill:hover { color: var(--text); border-color: var(--brand); }
+.exam-status-pill.active { border-color: var(--brand); background: var(--brand); color: #fff; }
+.exam-status-count { font-family: var(--font-mono, monospace); font-weight: 700; opacity: .85; }

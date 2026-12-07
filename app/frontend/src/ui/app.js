@@ -423,6 +423,11 @@ const state = {
   passwordRecovery: false,
   examAnalytics: null,
   examPassingScore: 70,
+  examScope: 'all',
+  examScopeGroup: '',
+  examTopicCohort: 'all',
+  examStatusFilter: 'all',
+  examExpandedStudent: '',
   examSubjectOpen: 'espanol',
   examOpen: 'espanol:final',
   examRulesOpen: ''
@@ -4020,14 +4025,22 @@ function staffExamTabMarkup(data) {
   `;
 
   const examAnalyticsMarkup = (exam) => {
-    const rows = analyticsByKind(exam.id);
+    const rowsAll = analyticsByKind(exam.id);
     const passing = Number(state.examPassingScore) || 70;
+    const scope = state.examScope === 'group' ? 'group' : 'all';
+    const scopeGroupId = scope === 'group' ? (state.examScopeGroup || groups[0]?.id) : null;
+    const scopeGroup = scope === 'group' ? groups.find((group) => group.id === scopeGroupId) : null;
+    const rows = scope === 'group' && scopeGroup
+      ? rowsAll.filter((row) => row.groupId === scopeGroup.id)
+      : rowsAll;
+
     const outcomeOf = (row) => {
       if (!row?.sessionId) return 'not_started';
       if (row.status === 'in_progress') return 'in_progress';
       if (row.score == null) return 'cancelled';
       return Number(row.score) >= passing ? 'passed' : 'failed';
     };
+    const outcomeOrder = { failed: 0, in_progress: 1, cancelled: 2, passed: 3, not_started: 4 };
     const count = (outcome) => rows.filter((row) => outcomeOf(row) === outcome).length;
     const graded = rows.filter((row) => ['passed', 'failed'].includes(outcomeOf(row)) && row.score != null);
     const average = graded.length
@@ -4042,11 +4055,37 @@ function staffExamTabMarkup(data) {
       not_started: { label: 'Sin presentar', tone: '', icon: '—' }
     };
 
-    // temas por reforzar agregados
+    // Desglose por alumno: un renglón = último intento del alumno, con temas calificados.
+    const topicOf = (row) => (row.topics || []).map((topic) => {
+      const total = Number(topic.total) || 0;
+      const correct = Number(topic.correct) || 0;
+      const accuracy = total ? Math.round((correct / total) * 100) : 0;
+      const priority = accuracy < passing ? 'critical' : accuracy < 85 ? 'reinforce' : 'strong';
+      return { ...topic, correct, total, accuracy, priority };
+    });
+    const details = [...rows]
+      .sort((a, b) => {
+        const oa = outcomeOrder[outcomeOf(a)] ?? 4;
+        const ob = outcomeOrder[outcomeOf(b)] ?? 4;
+        if (oa !== ob) return oa - ob;
+        return (a.score ?? 101) - (b.score ?? 101);
+      })
+      .map((row) => {
+        const outcome = outcomeOf(row);
+        const topics = ['passed', 'failed'].includes(outcome) ? topicOf(row) : [];
+        return { row, outcome, topics, toReinforce: topics.filter((topic) => topic.priority !== 'strong') };
+      });
+
+    // Temas por reforzar agregados por cohorte (todos / reprobados / aprobados).
+    const cohort = state.examTopicCohort === 'failed' || state.examTopicCohort === 'passed' ? state.examTopicCohort : 'all';
+    const cohortDetails = details.filter((detail) => {
+      if (cohort === 'failed') return detail.outcome === 'failed';
+      if (cohort === 'passed') return detail.outcome === 'passed';
+      return detail.outcome === 'passed' || detail.outcome === 'failed';
+    });
     const topicBuckets = new Map();
-    for (const row of rows) {
-      if (!['passed', 'failed'].includes(outcomeOf(row))) continue;
-      for (const topic of row.topics || []) {
+    for (const detail of cohortDetails) {
+      for (const topic of detail.topics) {
         const entry = topicBuckets.get(topic.sectionKey) || {
           sectionKey: topic.sectionKey,
           sectionTitle: topic.sectionTitle,
@@ -4055,25 +4094,59 @@ function staffExamTabMarkup(data) {
           students: 0,
           need: 0
         };
-        entry.correct += Number(topic.correct) || 0;
-        entry.total += Number(topic.total) || 0;
+        entry.correct += topic.correct;
+        entry.total += topic.total;
         entry.students += 1;
-        const accuracy = entry.total ? Math.round((entry.correct / entry.total) * 100) : 0;
-        if (accuracy < passing) entry.need += 1;
+        if (topic.priority !== 'strong') entry.need += 1;
         topicBuckets.set(topic.sectionKey, entry);
       }
     }
     const topics = [...topicBuckets.values()]
       .map((entry) => ({ ...entry, accuracy: entry.total ? Math.round((entry.correct / entry.total) * 100) : 0 }))
-      .sort((a, b) => a.accuracy - b.accuracy);
+      .sort((a, b) => a.accuracy - b.accuracy || b.need - a.need);
+
+    // Filtro de estado en el detalle por alumno.
+    const statusFilter = state.examStatusFilter || 'all';
+    const filteredDetails = statusFilter === 'all'
+      ? details
+      : details.filter((detail) => detail.outcome === statusFilter);
+
+    const statusTabs = [
+      { key: 'all', label: 'Todos', count: rows.length },
+      { key: 'passed', label: 'Aprobados', count: count('passed') },
+      { key: 'failed', label: 'Reprobados', count: count('failed') },
+      { key: 'in_progress', label: 'En curso', count: count('in_progress') },
+      { key: 'cancelled', label: 'Cancelados', count: count('cancelled') },
+      { key: 'not_started', label: 'Sin presentar', count: count('not_started') }
+    ];
+
+    const cohortEmptyText = cohort === 'failed'
+      ? 'No hay alumnos reprobados con desglose en esta vista.'
+      : cohort === 'passed'
+        ? 'Todavía no hay alumnos aprobados con desglose en esta vista.'
+        : 'Aún no hay exámenes calificados con desglose por tema.';
 
     return `
-      <div class="exam-detail-head">
-        <div class="exam-passing-control" role="group" aria-label="Mínimo aprobatorio">
-          <span class="muted" style="margin-right:6px">Mínimo aprobatorio:</span>
-          ${[60, 70, 80].map((threshold) => `
-            <button type="button" class="exam-passing-btn ${passing === threshold ? 'active' : ''}" data-exam-passing="${threshold}">${threshold}%</button>
-          `).join('')}
+      <div class="exam-scope-bar">
+        <div class="exam-scope-group">
+          <span class="muted">Alcance del reporte:</span>
+          <div class="exam-seg" role="group" aria-label="Alcance del reporte">
+            <button type="button" class="${scope === 'all' ? 'active' : ''}" data-exam-scope="all">Todos los grupos</button>
+            <button type="button" class="${scope === 'group' ? 'active' : ''}" data-exam-scope="group">Solo un grupo</button>
+          </div>
+          ${scope === 'group' ? `
+            <select class="exam-scope-select" data-exam-group-scope aria-label="Grupo del reporte">
+              ${groups.map((group) => `<option value="${escapeHtml(group.id)}" ${group.id === scopeGroupId ? 'selected' : ''}>${escapeHtml(group.name)}</option>`).join('')}
+            </select>
+          ` : ''}
+        </div>
+        <div class="exam-scope-group">
+          <span class="muted">Mínimo aprobatorio:</span>
+          <div class="exam-seg exam-seg-mono" role="group" aria-label="Mínimo aprobatorio">
+            ${[60, 70, 80].map((threshold) => `
+              <button type="button" class="${passing === threshold ? 'active' : ''}" data-exam-passing="${threshold}">${threshold}%</button>
+            `).join('')}
+          </div>
         </div>
       </div>
 
@@ -4094,6 +4167,11 @@ function staffExamTabMarkup(data) {
           <p class="stat-note">Contestando</p>
         </article>
         <article class="stat-card stat-amber">
+          <div class="stat-top"><span class="stat-label">Cancelados</span><span class="stat-icon" aria-hidden="true">⚠️</span></div>
+          <div class="stat-num">${count('cancelled')}</div>
+          <p class="stat-note">Por salida / límite</p>
+        </article>
+        <article class="stat-card stat-gray">
           <div class="stat-top"><span class="stat-label">Sin presentar</span><span class="stat-icon" aria-hidden="true">—</span></div>
           <div class="stat-num">${count('not_started')}</div>
           <p class="stat-note">De ${rows.length} alumnos</p>
@@ -4103,99 +4181,144 @@ function staffExamTabMarkup(data) {
           <div class="stat-num">${average === '—' ? '—' : `${average}%`}</div>
           <p class="stat-note">${graded.length} calificados</p>
         </article>
-        <article class="stat-card stat-info">
-          <div class="stat-top"><span class="stat-label">Cancelados</span><span class="stat-icon" aria-hidden="true">⚠️</span></div>
-          <div class="stat-num">${count('cancelled')}</div>
-          <p class="stat-note">Por salida / límite</p>
-        </article>
       </div>
 
-      ${topics.length ? `
       <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
           <div><span class="card-label">Diagnóstico temático</span><h2>Temas por reforzar</h2></div>
-          <span class="pill info">Ordenados del dominio más bajo al más alto</span>
+          <div class="exam-seg" role="group" aria-label="Cohorte del diagnóstico">
+            ${[['all', 'Todos'], ['failed', 'Reprobados'], ['passed', 'Aprobados']].map(([key, label]) => `
+              <button type="button" class="${cohort === key ? 'active' : ''}" data-exam-cohort="${key}">${label}</button>
+            `).join('')}
+          </div>
         </div>
-        <div class="exam-topic-grid">
-          ${topics.map((topic) => {
-            const tone = topic.accuracy < passing ? 'danger' : topic.accuracy < 85 ? 'warning' : 'success';
-            return `
-              <div class="exam-topic-card">
-                <div class="exam-topic-head">
-                  <strong>${escapeHtml(topic.sectionTitle)}</strong>
-                  <span class="pill ${tone}">${topic.accuracy < passing ? 'Reforzar urgente' : topic.accuracy < 85 ? 'Por mejorar' : 'Dominado'}</span>
+        <p class="muted" style="font-size:12px;margin-top:6px">Ordenados del dominio más bajo al más alto para detectar qué repasar con reprobados y con aprobados.</p>
+        ${topics.length ? `
+          <div class="exam-topic-grid">
+            ${topics.map((topic) => {
+              const tone = topic.accuracy < passing ? 'danger' : topic.accuracy < 85 ? 'warning' : 'success';
+              return `
+                <div class="exam-topic-card">
+                  <div class="exam-topic-head">
+                    <strong>${escapeHtml(topic.sectionTitle)}</strong>
+                    <span class="pill ${tone}">${topic.accuracy < passing ? 'Reforzar urgente' : topic.accuracy < 85 ? 'Por mejorar' : 'Dominado'}</span>
+                  </div>
+                  <div class="exam-topic-bar" aria-hidden="true"><div class="${tone}" style="width:${topic.accuracy}%"></div></div>
+                  <div class="exam-topic-meta">
+                    <span><strong>${topic.accuracy}%</strong> · ${topic.correct}/${topic.total} aciertos</span>
+                    <span>${topic.need} de ${topic.students} ${topic.students === 1 ? 'alumno' : 'alumnos'} por reforzar</span>
+                  </div>
                 </div>
-                <div class="exam-topic-bar" aria-hidden="true"><div class="${tone}" style="width:${topic.accuracy}%"></div></div>
-                <div class="exam-topic-meta">
-                  <span><strong>${topic.accuracy}%</strong> · ${topic.correct}/${topic.total} aciertos</span>
-                  <span>${topic.need} de ${topic.students} ${topic.students === 1 ? 'alumno' : 'alumnos'} por reforzar</span>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `<p class="empty-state">${cohortEmptyText}</p>`}
       </div>
-      ` : '<div class="card wide" style="margin-top:14px"><p class="empty-state">Aún no hay exámenes calificados con desglose por tema.</p></div>'}
 
       <div class="card wide" style="margin-top:14px">
         <div class="card-heading">
-          <div><span class="card-label">Detalle por alumno</span><h2>Calificaciones, tiempos y reforzamiento</h2></div>
+          <div><span class="card-label">Detalle por alumno</span><h2>Estado y temas a reforzar</h2></div>
         </div>
-        ${rows.length ? `
+        <p class="muted" style="font-size:12px;margin-top:6px">Abre cualquier examen calificado para ver qué temas falló y cómo mejorar su calificación.</p>
+        <div class="exam-status-pills">
+          ${statusTabs.map((tab) => `
+            <button type="button" class="exam-status-pill ${statusFilter === tab.key ? 'active' : ''}" data-exam-status="${tab.key}">
+              ${tab.label}<span class="exam-status-count">${tab.count}</span>
+            </button>
+          `).join('')}
+        </div>
+        ${filteredDetails.length ? `
           <div class="exam-student-list">
-            ${rows.map((row) => {
-              const outcome = outcomeOf(row);
+            ${filteredDetails.map((detail) => {
+              const { row, outcome, topics: rowTopics, toReinforce } = detail;
               const meta = outcomeMeta[outcome];
-              const topicsToReinforce = (row.topics || [])
-                .map((topic) => ({ ...topic, accuracy: topic.total ? Math.round((Number(topic.correct) / Number(topic.total)) * 100) : 0 }))
-                .filter((topic) => topic.accuracy < passing)
-                .sort((a, b) => a.accuracy - b.accuracy);
+              const expanded = state.examExpandedStudent === row.studentId;
               const slowest = [...(row.sectionTimes || [])]
                 .filter((section) => Number(section.durationMs) > 0)
                 .sort((a, b) => Number(b.durationMs) - Number(a.durationMs))
                 .slice(0, 2);
               const scoreText = row.score != null ? `${Number(row.score).toFixed(1)}%` : '';
+              const sessionInfo = row.sessionId
+                ? ['passed', 'failed'].includes(outcome)
+                  ? `${row.correctAnswers}/${row.totalQuestions} aciertos · ⏱ ${fmtDuration(row.durationMs)}`
+                  : outcome === 'in_progress'
+                    ? `${row.answeredQuestions ?? 0}/${row.totalQuestions ?? '—'} respondidas`
+                    : `⏱ ${fmtDuration(row.durationMs)}`
+                : 'Aún no inicia un intento';
+              const pointsNeeded = outcome === 'failed' && row.score != null
+                ? Math.max(0.1, Math.round((passing - Number(row.score)) * 10) / 10)
+                : null;
+              const adviceText = outcome === 'failed' && pointsNeeded !== null
+                ? `Le faltan <strong>${pointsNeeded} puntos</strong> para aprobar (mínimo ${passing}%). Conviene repasar primero los temas marcados en rojo.`
+                : toReinforce.length
+                  ? `Examen aprobado. Para subir su calificación, puede reforzar <strong>${toReinforce.length} ${toReinforce.length === 1 ? 'tema' : 'temas'}</strong> donde perdió aciertos.`
+                  : 'Dominio sobresaliente en todos los temas evaluados.';
               return `
-                <details class="exam-student-row">
-                  <summary>
+                <div class="exam-student-row">
+                  <div class="exam-student-head">
                     <span class="exam-student-status ${meta.tone}" aria-hidden="true">${meta.icon}</span>
                     <span class="exam-student-main">
-                      <strong>${escapeHtml(row.studentName || 'Alumno')}</strong>
-                      <small>${escapeHtml(row.studentCode || '—')} · ${escapeHtml(row.groupName || 'Sin grupo')}${row.status === 'completed' && row.score != null ? ` · ${row.correctAnswers}/${row.totalQuestions} aciertos · ⏱ ${fmtDuration(row.durationMs)}` : row.status === 'in_progress' ? ` · ${row.answeredQuestions ?? 0}/${row.totalQuestions ?? '—'} respondidas` : ''}</small>
+                      <span class="exam-student-name">
+                        <strong>${escapeHtml(row.studentName || 'Alumno')}</strong>
+                        ${scope === 'all' ? `<span class="exam-student-badge">${escapeHtml(row.groupName || 'Sin grupo')}</span>` : ''}
+                      </span>
+                      <small>${escapeHtml(row.studentCode || '—')} · ${sessionInfo}</small>
                     </span>
-                    <span class="pill ${meta.tone}">${meta.label}${scoreText ? ` · ${scoreText}` : ''}</span>
-                  </summary>
-                  <div class="exam-student-detail">
-                    ${topicsToReinforce.length ? `
-                      <div class="exam-student-topics">
-                        <span class="card-label">Temas a reforzar</span>
-                        <div class="exam-topic-chips">
-                          ${topicsToReinforce.map((topic) => `
-                            <span class="exam-topic-chip ${topic.accuracy < 70 ? 'danger' : 'warning'}">
-                              ${escapeHtml(topic.sectionTitle)} (${topic.accuracy}%)
-                            </span>
-                          `).join('')}
-                        </div>
-                      </div>
-                    ` : '<div class="exam-student-topics"><span class="card-label">Sin temas por reforzar</span></div>'}
-                    ${slowest.length ? `
-                      <div class="exam-student-topics">
-                        <span class="card-label">⏱ Dónde se tardó más</span>
-                        <div class="exam-topic-chips">
-                          ${slowest.map((section) => `
-                            <span class="exam-topic-chip info">
-                              ${escapeHtml(section.sectionTitle)} (${fmtDuration(section.durationMs)})
-                            </span>
-                          `).join('')}
-                        </div>
-                      </div>
-                    ` : ''}
+                    <span class="exam-student-side">
+                      <span class="pill ${meta.tone}">${meta.label}${scoreText ? ` · ${scoreText}` : ''}</span>
+                      ${rowTopics.length ? `
+                        <button type="button" class="exam-expand-btn ${expanded ? 'open' : ''}" data-exam-student-toggle="${escapeHtml(row.studentId)}" aria-expanded="${expanded ? 'true' : 'false'}">
+                          ${expanded ? 'Ocultar temas' : 'Ver temas'}<span class="chev" aria-hidden="true">▾</span>
+                        </button>
+                      ` : ''}
+                    </span>
                   </div>
-                </details>
+                  ${toReinforce.length ? `
+                    <div class="exam-student-chips">
+                      <span class="chips-label">Reforzar:</span>
+                      ${toReinforce.slice(0, 2).map((topic) => `
+                        <span class="exam-topic-chip ${topic.priority === 'critical' ? 'danger' : 'warning'}">${escapeHtml(topic.sectionTitle)} (${topic.accuracy}%)</span>
+                      `).join('')}
+                      ${toReinforce.length > 2 ? `<span class="chips-more">+${toReinforce.length - 2} más</span>` : ''}
+                    </div>
+                  ` : ''}
+                  ${expanded && rowTopics.length ? `
+                    <div class="exam-student-expand">
+                      <div class="exam-advice"><span aria-hidden="true">📖</span><p>${adviceText}</p></div>
+                      <div class="exam-topic-mini-grid">
+                        ${rowTopics.map((topic) => {
+                          const tone = topic.priority === 'critical' ? 'danger' : topic.priority === 'reinforce' ? 'warning' : 'success';
+                          const missed = topic.total - topic.correct;
+                          return `
+                            <div class="exam-topic-mini">
+                              <div class="exam-topic-mini-head">
+                                <strong>${escapeHtml(topic.sectionTitle)}</strong>
+                                <span class="pill ${tone}">${topic.accuracy}%</span>
+                              </div>
+                              <div class="exam-mini-bar" aria-hidden="true"><div class="${tone}" style="width:${topic.accuracy}%"></div></div>
+                              <div class="exam-topic-mini-meta">
+                                <span>${topic.correct}/${topic.total} aciertos</span>
+                                <span>${missed > 0 ? `${missed} ${missed === 1 ? 'error' : 'errores'}` : 'Sin errores'}</span>
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${slowest.length ? `
+                        <div class="exam-student-chips" style="padding-left:0">
+                          <span class="chips-label">⏱ Dónde se tardó más:</span>
+                          ${slowest.map((section) => `
+                            <span class="exam-topic-chip info">${escapeHtml(section.sectionTitle)} (${fmtDuration(section.durationMs)})</span>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+                </div>
               `;
             }).join('')}
           </div>
-        ` : '<p class="empty-state">No hay alumnos en tus grupos todavía.</p>'}
+        ` : '<p class="empty-state">No hay alumnos en esta categoría para el filtro seleccionado.</p>'}
       </div>
     `;
   };
@@ -9488,6 +9611,43 @@ function renderDashboard() {
       const value = Number(button.dataset.examPassing);
       if (!Number.isFinite(value)) return;
       state.examPassingScore = value;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-scope]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.examScope = button.dataset.examScope === 'group' ? 'group' : 'all';
+      if (state.examScope === 'all') state.examScopeGroup = '';
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-group-scope]').forEach((select) => {
+    select.addEventListener('change', () => {
+      state.examScopeGroup = select.value;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-cohort]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.examTopicCohort = button.dataset.examCohort;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-status]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.examStatusFilter = button.dataset.examStatus;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-exam-student-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.examStudentToggle;
+      state.examExpandedStudent = state.examExpandedStudent === key ? '' : key;
       renderDashboard();
     });
   });
