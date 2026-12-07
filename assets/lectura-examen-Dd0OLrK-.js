@@ -1,4 +1,4 @@
-import{i as e}from"./supabase-DA_YtgCM.js";var t=[{id:`lec-1`,tipo:`Texto literario · Cuento`,titulo:`La llave de madera`,autor:`Anónimo`,texto:`El abuelo Simón pasaba las tardes en su taller, rodeado de serrín y de herramientas que brillaban por el uso. Un día, su nieto Emiliano, de doce años, le preguntó por qué seguía tallando figuras si ya casi nadie se las compraba.
+import{i as e}from"./supabase-91hIoBUs.js";var t=[{id:`lec-1`,tipo:`Texto literario · Cuento`,titulo:`La llave de madera`,autor:`Anónimo`,texto:`El abuelo Simón pasaba las tardes en su taller, rodeado de serrín y de herramientas que brillaban por el uso. Un día, su nieto Emiliano, de doce años, le preguntó por qué seguía tallando figuras si ya casi nadie se las compraba.
 
 —No tallo para vender —respondió el abuelo sin levantar la vista—. Tallo para no olvidar cómo se hace.
 
