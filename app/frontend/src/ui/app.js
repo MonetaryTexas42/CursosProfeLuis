@@ -3357,6 +3357,7 @@ function teacherGroupMarkup(group, data) {
             <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
             <input name="password" type="text" autocomplete="off">
           </label>
+          ${passwordChecklistMarkup()}
           <label class="field">
             <span>Matrícula (opcional; si no, se usa el usuario)</span>
             <input name="student_code" autocomplete="off" placeholder="ECO-2027-001">
@@ -4505,6 +4506,7 @@ function staffCreateStudentMarkup(data) {
           <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
           <input name="password" type="text" autocomplete="off">
         </label>
+        ${passwordChecklistMarkup()}
         <div class="row form-grid-actions">
           <button class="btn primary" type="submit">Dar de alta</button>
         </div>
@@ -9876,6 +9878,27 @@ function renderDashboard() {
     form.addEventListener('submit', (event) => createStudent(event, form.dataset.createStudentGroup));
   });
 
+  // Checklist de contraseña en vivo (qué cumple y qué falta).
+  appRoot.querySelectorAll('[data-password-checklist]').forEach((list) => {
+    const form = list.closest('form');
+    const input = form?.querySelector('input[name="password"]');
+    if (!input) return;
+    const update = () => {
+      const value = String(input.value || '');
+      const checks = {
+        length: value.length >= 12,
+        upper: /[A-Z]/.test(value),
+        lower: /[a-z]/.test(value),
+        number: /\d/.test(value)
+      };
+      list.querySelectorAll('[data-req]').forEach((item) => {
+        item.classList.toggle('ok', Boolean(checks[item.dataset.req]));
+      });
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+
   const adminCreateStudentForm = appRoot.querySelector('#admin-create-student-form');
   if (adminCreateStudentForm) {
     adminCreateStudentForm.addEventListener('submit', (event) => {
@@ -10364,6 +10387,17 @@ async function saveSetting(key, button) {
     button.disabled = false;
     button.textContent = 'Guardar';
   }
+}
+
+function passwordChecklistMarkup() {
+  return `
+    <ul class="password-checklist" data-password-checklist aria-label="Requisitos de la contraseña">
+      <li data-req="length">Mínimo 12 caracteres</li>
+      <li data-req="upper">Una mayúscula</li>
+      <li data-req="lower">Una minúscula</li>
+      <li data-req="number">Un número</li>
+    </ul>
+  `;
 }
 
 function showCreateFormError(form, message) {
