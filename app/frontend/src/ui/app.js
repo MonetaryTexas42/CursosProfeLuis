@@ -3355,7 +3355,7 @@ function teacherGroupMarkup(group, data) {
           </label>
           <label class="field">
             <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
-            <input name="password" type="text" autocomplete="off" minlength="12" required>
+            <input name="password" type="text" autocomplete="off">
           </label>
           <label class="field">
             <span>Matrícula (opcional; si no, se usa el usuario)</span>
@@ -4475,7 +4475,20 @@ function staffCreateStudentMarkup(data) {
               `).join('')}
             </select>
           </label>
-        ` : ''}
+        ` : groups.length > 1 ? `
+          <label class="field">
+            <span>Grupo</span>
+            <select name="group_id" data-create-student-group-select required>
+              ${groups.map((group) => `
+                <option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}</option>
+              `).join('')}
+            </select>
+          </label>
+        ` : groups.length === 1 ? `
+          <p class="dash-hint" style="margin:0"><strong>Grupo:</strong> ${escapeHtml(groups[0].name)} — el alumno quedará inscrito ahí.</p>
+        ` : `
+          <p class="dash-hint" style="margin:0">Todavía no tienes grupos. Crea uno en la pestaña Grupos antes de dar de alta alumnos.</p>
+        `}
         <label class="field">
           <span>Nombre completo</span>
           <input name="full_name" autocomplete="off" placeholder="Nombre y apellidos" required>
@@ -4490,7 +4503,7 @@ function staffCreateStudentMarkup(data) {
         </label>
         <label class="field field-wide">
           <span>Contraseña temporal (mín. 12, con mayúscula, minúscula y número)</span>
-          <input name="password" type="text" autocomplete="off" minlength="12" required>
+          <input name="password" type="text" autocomplete="off">
         </label>
         <div class="row form-grid-actions">
           <button class="btn primary" type="submit">Dar de alta</button>
@@ -10353,6 +10366,19 @@ async function saveSetting(key, button) {
   }
 }
 
+function showCreateFormError(form, message) {
+  const box = form.querySelector('[data-create-result]');
+  if (box) {
+    box.innerHTML = `
+      <div class="answer-box incorrect">
+        <strong>No se pudo dar de alta</strong>
+        <p>${escapeHtml(message)}</p>
+      </div>
+    `;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
 async function createStudent(event, groupId) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -10363,13 +10389,21 @@ async function createStudent(event, groupId) {
   const password = String(data.get('password') || '');
   const studentCode = String(data.get('student_code') || '').trim().toUpperCase();
 
-  if (!groupId) {
-    setError('Selecciona un grupo para el alumno.');
+  // El profesor puede elegir grupo si tiene más de uno; si no, usa el fijo.
+  const groupSelect = form.querySelector('[data-create-student-group-select]');
+  const finalGroupId = groupSelect?.value || groupId;
+
+  if (!finalGroupId) {
+    const message = 'Selecciona un grupo para el alumno. Si no tienes grupos, crea uno primero.';
+    showCreateFormError(form, message);
+    setError(message);
     return;
   }
 
   if (!fullName) {
-    setError('Escribe el nombre completo del alumno.');
+    const message = 'Escribe el nombre completo del alumno.';
+    showCreateFormError(form, message);
+    setError(message);
     return;
   }
 
@@ -10379,7 +10413,9 @@ async function createStudent(event, groupId) {
     !/[A-Z]/.test(password) ||
     !/\d/.test(password)
   ) {
-    setError('Completa los datos: nombre y contraseña temporal (12+ caracteres, con mayúscula, minúscula y número). El usuario se genera del nombre si lo dejas vacío.');
+    const message = 'La contraseña temporal debe tener 12+ caracteres con mayúscula, minúscula y número. El usuario se genera del nombre si lo dejas vacío.';
+    showCreateFormError(form, message);
+    setError(message);
     return;
   }
 
@@ -10399,7 +10435,7 @@ async function createStudent(event, groupId) {
         full_name: fullName,
         username: username || null,
         password,
-        group_id: groupId,
+        group_id: finalGroupId,
         student_code: studentCode || null
       }
     });
@@ -10422,7 +10458,9 @@ async function createStudent(event, groupId) {
     form.reset();
     await loadDashboard(state.profile);
   } catch (error) {
-    setError(error?.message || 'No se pudo dar de alta al alumno.');
+    const message = error?.message || 'No se pudo dar de alta al alumno.';
+    showCreateFormError(form, message);
+    setError(message);
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = 'Dar de alta';
