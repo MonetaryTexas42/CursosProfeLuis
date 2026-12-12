@@ -1,6 +1,6 @@
 import { supabase, isConfigured, toStudentEmail, studentEmailDomain, appEnv } from '../lib/supabase.js';
 import { downloadReceiptPdf } from './receipt-pdf.js';
-import { fetchExamSummary, examDashboardCard, lecturaExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
+import { fetchExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
 import { vocationalDashboardCard } from './vocational.js';
 
 const roleLabels = {
@@ -1984,9 +1984,14 @@ async function fetchTeacherDashboard(teacherId) {
 
 async function fetchExamAnalytics() {
   try {
-    const { data, error } = await supabase.rpc('app_teacher_exam_analytics', { p_subject_id: 'espanol' });
-    if (error) throw error;
-    state.examAnalytics = Array.isArray(data) ? data : [];
+    const [espRes, hvRes] = await Promise.all([
+      supabase.rpc('app_teacher_exam_analytics', { p_subject_id: 'espanol' }),
+      supabase.rpc('app_teacher_exam_analytics', { p_subject_id: 'habilidad-verbal' })
+    ]);
+    const rows = [];
+    if (!espRes.error) rows.push(...(Array.isArray(espRes.data) ? espRes.data : []));
+    if (!hvRes.error) rows.push(...(Array.isArray(hvRes.data) ? hvRes.data : []));
+    state.examAnalytics = rows;
   } catch (err) {
     console.error('exam_analytics_error', err?.message || err);
     state.examAnalytics = [];
@@ -3971,6 +3976,31 @@ function staffExamTabMarkup(data) {
           cta: 'Contestar examen'
         }
       ]
+    },
+    {
+      subjectId: 'habilidad-verbal',
+      subjectName: 'Habilidad Verbal',
+      exams: [
+        {
+          id: 'habilidad',
+          label: 'Examen final',
+          title: 'Habilidad Verbal',
+          color: '#0d9488',
+          icon: 'H',
+          enabled: true,
+          enabledLabel: 'Disponible',
+          description: 'Comprensión de lectura y reactivos tipo ECOEMS: analogías, sinónimos y antónimos.',
+          stats: [
+            { value: '4', label: 'secciones' },
+            { value: '30', label: 'preguntas' },
+            { value: '40', label: 'minutos' }
+          ],
+          link: './habilidad-examen.html',
+          cta: 'Contestar examen',
+          config: false,
+          rules: false
+        }
+      ]
     }
   ];
 
@@ -4401,6 +4431,7 @@ function staffExamTabMarkup(data) {
                     ${exam.guide ? `<a class="btn ghost" href="${EXAM_GUIDE_URL}" target="_blank" rel="noopener">Guía de estudio</a>` : ''}
                   </div>
 
+                  ${exam.config !== false ? `
                   <div class="exam-unit-section">
                     <div class="exam-unit-section-head">
                       <span class="card-label">Configuración</span>
@@ -4408,7 +4439,9 @@ function staffExamTabMarkup(data) {
                     </div>
                     ${examConfigMarkup(exam)}
                   </div>
+                  ` : ''}
 
+                  ${exam.rules !== false ? `
                   <div class="exam-unit-section">
                     <button class="exam-unit-section-head toggle" type="button" data-exam-rules-toggle="${escapeHtml(subject.subjectId)}:${escapeHtml(exam.id)}" aria-expanded="${rulesOpen ? 'true' : 'false'}">
                       <span>
@@ -4419,6 +4452,7 @@ function staffExamTabMarkup(data) {
                     </button>
                     ${rulesOpen ? `<div style="margin-top:12px">${perStudentRulesMarkup(exam)}</div>` : '<p class="muted" style="margin-top:8px"><small>Desactivado: todos los alumnos heredan las reglas del grupo. Actívalo para ajustar alumnos en lo individual.</small></p>'}
                   </div>
+                  ` : ''}
 
                   <div class="exam-unit-section">
                     <div class="exam-unit-section-head">
@@ -6117,6 +6151,7 @@ function studentDashboardMarkup(data) {
       <div class="exam-cards-grid">
         ${examDashboardCard(data.exam)}
         ${lecturaExamStudentCard()}
+        ${hvExamStudentCard()}
       </div>
     </section>
     ${vocationalDashboardCard()}

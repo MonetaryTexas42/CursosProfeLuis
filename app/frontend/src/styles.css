@@ -6825,6 +6825,22 @@ body.unit-assign-open {
   white-space: pre-line;
 }
 
+/* Texto breve de apoyo en preguntas de comprensión (Habilidad Verbal) */
+.hv-texto {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid #0d9488;
+  border-radius: 12px;
+  background: var(--panel-2, var(--surface2, #f4f6fa));
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.hv-section-head { margin-top: 28px; }
+.hv-section-head:first-of-type { margin-top: 18px; }
+
 .lec-question {
   display: grid;
   gap: 14px;

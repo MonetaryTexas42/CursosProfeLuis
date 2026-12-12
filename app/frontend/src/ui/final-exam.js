@@ -224,6 +224,41 @@ export function lecturaExamStudentCard() {
   `;
 }
 
+export function hvExamStudentCard() {
+  return `
+    <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+      <div style="height:6px;background:#0d9488"></div>
+      <div style="padding:22px 22px 20px">
+        <div class="exam-ref-head">
+          <div class="exam-ref-identity">
+            <span class="exam-ref-icon" style="background:#0d9488">H</span>
+            <div>
+              <span class="card-label">Examen final</span>
+              <h3 class="exam-ref-title">Habilidad Verbal</h3>
+            </div>
+          </div>
+          <span class="pill success">Disponible</span>
+        </div>
+        <p class="muted" style="margin-top:16px">Comprensión de lectura con textos breves y reactivos tipo ECOEMS: analogías, sinónimos y antónimos. 30 preguntas con puntaje y explicación de cada respuesta.</p>
+        <div class="exam-ref-stats">
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">4</div><div class="exam-ref-stat-label">secciones</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
+          <div class="exam-ref-stat"><div class="exam-ref-stat-value">40</div><div class="exam-ref-stat-label">minutos</div></div>
+        </div>
+        <div class="exam-ref-footer">
+          <div class="exam-attempts-note">
+            <strong>Intentos ilimitados</strong>
+            <small>Formato ECOEMS · 16 reactivos tipo examen · Se guarda tu resultado</small>
+          </div>
+          <div class="exam-card-buttons">
+            <a class="btn primary" href="./habilidad-examen.html">Contestar examen</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 let exam = null;
 
 export function openFinalExam(root, { onClose, preview = false, resume = false } = {}) {
