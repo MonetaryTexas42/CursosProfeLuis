@@ -237,9 +237,7 @@ begin
   if v_group_id is not null then
     select coalesce(gec.max_attempts, 0) into v_group_max
       from public.group_exam_config gec
-     where gec.group_id = v_group_id
-       and gec.subject_id = 'habilidad-verbal'
-     limit 1;
+     where gec.group_id = v_group_id;
   end if;
   v_group_max := greatest(0, coalesce(v_group_max, 0));
 
@@ -337,11 +335,7 @@ begin
 
   v_global_max := greatest(0, coalesce((select (value #>> '{}')::int from public.settings where key = 'hv_exam_max_attempts'), 0));
   if v_group_id is not null then
-    select coalesce(gec.max_attempts, 0) into v_group_max
-      from public.group_exam_config gec
-     where gec.group_id = v_group_id
-       and gec.subject_id = 'habilidad-verbal'
-     limit 1;
+    select coalesce(gec.max_attempts, 0) into v_group_max from public.group_exam_config gec where gec.group_id = v_group_id;
   end if;
   v_group_max := greatest(0, coalesce(v_group_max, 0));
   if v_global_max > 0 and v_group_max > 0 then v_effective := least(v_global_max, v_group_max);
