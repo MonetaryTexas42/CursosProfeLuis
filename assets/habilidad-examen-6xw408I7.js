@@ -112,6 +112,11 @@ import{i as e}from"./supabase-cwymH1-3.js";var t={titulo:`Examen de Habilidad Ve
                 ${u.official.inProgress?`<button class="btn primary" id="hv-resume-official">Continuar examen →</button>`:`<button class="btn primary" id="hv-start-official">Iniciar examen oficial →</button>`}
                 <span class="muted"><small>También puedes practicar abajo sin guardar (modo práctica).</small></span>
               </div>
+              ${!u.official.inProgress&&u.official.status?.lastScore!=null?`
+                <div class="exam-result-banner tone-${Number(u.official.status.lastScore)>=70?`success`:Number(u.official.status.lastScore)>=60?`warning`:`danger`}" style="margin-top:12px">
+                  ${Number(u.official.status.lastScore)>=70?`🏅`:`⏱`} Tu último resultado: <strong>${Number(u.official.status.lastScore).toFixed(2)}%</strong> (${u.official.status.lastCorrectAnswers}/${u.official.status.lastTotalQuestions} aciertos).
+                </div>
+              `:``}
               ${u.official.error?`<p class="notice" style="margin-top:8px">${d(u.official.error)}</p>`:``}
             </article>
           `:``}
