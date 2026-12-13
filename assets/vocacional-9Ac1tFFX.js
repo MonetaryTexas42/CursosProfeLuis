@@ -1,4 +1,4 @@
-import{i as e}from"./supabase-BX5CCrxl.js";import{t}from"./vocational-DeeQSnZz.js";var n=`/CursosProfeLuis/`,r=document.querySelector(`#app`);function i(e){r.innerHTML=`
+import{i as e}from"./supabase-7ZEGS8Ys.js";import{t}from"./vocational-DeeQSnZz.js";var n=`/CursosProfeLuis/`,r=document.querySelector(`#app`);function i(e){r.innerHTML=`
     <div class="shell">
       <header class="top">
         <a class="brand" href="${n}" aria-label="ECOEMS inicio">
