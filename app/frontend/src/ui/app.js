@@ -25,9 +25,9 @@ const progressLabels = {
 };
 
 const quizPartLabels = {
-  tipo: 'Práctica',
-  reto: 'Reto',
-  capitulo: 'Capítulo'
+  tipo: 'Preguntas tipo examen',
+  reto: 'Reto final',
+  capitulo: 'Repaso por conceptos'
 };
 
 const assignmentStatusLabels = {
@@ -7644,133 +7644,296 @@ function flashcardMarkup(exercise, result) {
   `;
 }
 
-function lessonCard(label, title, body, { number = null } = {}) {
+function unitSectionHead(icon, label, title) {
   return `
-    <article class="card wide unit-section">
-      <div class="unit-section-head">
-        <div>
-          <span class="card-label">${escapeHtml(label)}</span>
-          <h2>${escapeHtml(title)}</h2>
-        </div>
-        ${number != null ? `<span class="unit-step-chip mono" aria-hidden="true">PASO ${String(number).padStart(2, '0')}</span>` : ''}
+    <div class="unit-ref-head">
+      <span class="unit-ref-icon" aria-hidden="true">${icon}</span>
+      <div>
+        <span class="card-label">${escapeHtml(label)}</span>
+        <h2>${escapeHtml(title)}</h2>
       </div>
-      <p class="unit-body">${textBlock(body)}</p>
-    </article>
+    </div>
   `;
 }
 
-function exampleMarkup(example, index) {
-  return `
-    <article class="card wide unit-section">
-      <span class="card-label">Ejemplo ${index + 1}</span>
-      <h2>${escapeHtml(example.prompt || 'Ejemplo')}</h2>
-      ${(example.steps || []).length ? `
-        <ol class="steps">
-          ${example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
-        </ol>
-      ` : ''}
-      ${example.result ? `<p class="unit-body"><strong>Resultado:</strong> ${escapeHtml(example.result)}</p>` : ''}
-    </article>
-  `;
-}
-
-function chapterMarkup(chapter) {
-  if (!chapter || typeof chapter !== 'object') return '';
-
-  const intro = chapter.intro;
-  const bloques = Array.isArray(chapter.bloques) ? chapter.bloques : [];
-
-  const introCard = intro ? `
-    <article class="card wide unit-section">
-      <span class="card-label">Capítulo</span>
-      <h2>${escapeHtml(intro.t || 'Antes de empezar')}</h2>
-      ${intro.p1 ? `<p class="unit-body">${textBlock(intro.p1)}</p>` : ''}
-      ${intro.p2 ? `<p class="unit-body">${textBlock(intro.p2)}</p>` : ''}
-      ${(intro.items || []).length ? `
-        <ul class="steps">
-          ${intro.items.map((item) => `<li>${escapeHtml(String(item))}</li>`).join('')}
-        </ul>
-      ` : ''}
-    </article>
-  ` : '';
-
-  const blockCards = bloques.map((bloque) => `
-    <article class="card wide unit-section">
-      <span class="card-label">${escapeHtml(bloque.rotulo || 'Bloque')}</span>
-      <h2>${escapeHtml(bloque.nombre || 'Sección del capítulo')}</h2>
-      ${bloque.intro ? `<p class="unit-body">${textBlock(bloque.intro)}</p>` : ''}
-      ${(bloque.cards || []).map((card) => `
-        <div class="chapter-card">
-          <strong>${escapeHtml(card.titulo || '')}</strong>
-          ${card.pill ? `<span class="pill">${escapeHtml(card.pill)}</span>` : ''}
-          ${card.hace ? `<p class="unit-body">${textBlock(card.hace)}</p>` : ''}
-        </div>
-      `).join('')}
-    </article>
-  `).join('');
-
-  return introCard + blockCards;
-}
-
-function realContentMarkup(content) {
+// Secciones de contenido estilo campus-compass (UnitLesson).
+function unitContentSections(content) {
   const theory = Array.isArray(content.theory) ? content.theory : [];
   const guides = Array.isArray(content.guides) ? content.guides : [];
   const examples = Array.isArray(content.examples) ? content.examples : [];
   const mistakes = Array.isArray(content.commonMistakes) ? content.commonMistakes : [];
   const exercises = Array.isArray(content.exercises) ? content.exercises : [];
+  const chapter = content.chapter && typeof content.chapter === 'object' ? content.chapter : null;
   const hook = content.unit?.hook || '';
   const truco = content.unit?.truco || '';
+  const sections = [];
 
-  return [
-    hook ? lessonCard('Para empezar', '¿De qué trata?', hook) : '',
-    theory.map((item, index) => {
-      const theoryItem = typeof item === 'string'
-        ? { title: `Idea ${index + 1}`, body: item }
-        : { title: item.title || `Idea ${index + 1}`, body: item.body || item.text || '' };
-      return lessonCard('Teoría esencial', theoryItem.title, theoryItem.body, { number: index + 1 });
-    }).join(''),
-    truco ? lessonCard('Truco', 'Recuerda', truco) : '',
-    guides.map((item, index) => {
-      const guideItem = typeof item === 'string'
-        ? { title: `Actividad ${index + 1}`, body: item }
-        : { title: item.title || `Actividad ${index + 1}`, body: item.body || item.text || '' };
-      return lessonCard('Guía práctica', guideItem.title, guideItem.body);
-    }).join(''),
-    examples.map(exampleMarkup).join(''),
-    mistakes.map((mistake) => `
-      <article class="card wide unit-section mistake-card">
-        <span class="card-label">Error común</span>
-        <h2>${escapeHtml(mistake.title || 'Cuidado')}</h2>
-        <p class="unit-body">${textBlock(mistake.detail || '')}</p>
-      </article>
-    `).join(''),
-    chapterMarkup(content.chapter),
-    exercises.map((exercise) => flashcardMarkup(exercise, state.unitResults[`exercise:${exercise.key}`])).join('')
-  ].join('');
+  const intro = chapter?.intro;
+  const llave = chapter?.llave;
+  if (hook || intro || llave) {
+    sections.push({
+      id: 'unit-empezar',
+      icon: '💡',
+      label: 'Para empezar',
+      title: intro?.t || 'Antes de empezar',
+      html: `
+        ${hook ? `
+          <div class="unit-intro-panel">
+            <p class="unit-intro-text">${textBlock(hook)}</p>
+            ${intro?.items?.length ? `
+              <div class="unit-intro-items">
+                ${intro.items.map((item) => `<span class="pill info">${escapeHtml(String(item))}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+        ${!hook && intro?.p1 ? `<p class="unit-body">${textBlock(intro.p1)}</p>` : ''}
+        ${!hook && intro?.p2 ? `<p class="unit-body">${textBlock(intro.p2)}</p>` : ''}
+        ${!hook && intro?.items?.length ? `
+          <ul class="steps">
+            ${intro.items.map((item) => `<li>${escapeHtml(String(item))}</li>`).join('')}
+          </ul>
+        ` : ''}
+        ${llave ? `
+          <div class="unit-key-question">
+            <span class="unit-key-prompt">${escapeHtml(llave.p || 'Pregunta clave')}</span>
+            <p class="unit-key-q">“${escapeHtml(llave.q || '')}”</p>
+            ${llave.nota ? `<p class="unit-key-note">${escapeHtml(llave.nota)}</p>` : ''}
+          </div>
+        ` : ''}
+      `
+    });
+  }
+
+  const bloques = chapter?.bloques || [];
+  if (theory.length || bloques.length) {
+    sections.push({
+      id: 'unit-teoria',
+      icon: '📘',
+      label: 'Aprende paso a paso',
+      title: 'Teoría esencial',
+      html: `
+        ${theory.length ? `
+          <div class="unit-theory-grid">
+            ${theory.map((item, index) => {
+              const theoryItem = typeof item === 'string'
+                ? { title: `Idea ${index + 1}`, body: item }
+                : { title: item.title || `Idea ${index + 1}`, body: item.body || item.text || '' };
+              return `
+                <article class="unit-paso-card">
+                  <span class="unit-paso-label mono">PASO ${String(index + 1).padStart(2, '0')}</span>
+                  <h3>${escapeHtml(theoryItem.title)}</h3>
+                  <p>${textBlock(theoryItem.body)}</p>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+        ${bloques.map((bloque) => `
+          <div class="unit-block-sub">
+            <h3 class="unit-sub-title">${escapeHtml(bloque.nombre || 'Bloque')}</h3>
+            ${bloque.intro ? `<p class="unit-body">${textBlock(bloque.intro)}</p>` : ''}
+            <div class="unit-block-cards">
+              ${(bloque.cards || []).map((card) => `
+                <article class="unit-block-card">
+                  <div class="unit-block-card-head">
+                    ${card.emoji ? `<span class="unit-card-emoji" aria-hidden="true">${escapeHtml(card.emoji)}</span>` : ''}
+                    <div>
+                      <h4>${escapeHtml(card.titulo || card.title || '')}</h4>
+                      ${card.color ? `<span class="muted"><small>${escapeHtml(card.color)}</small></span>` : ''}
+                    </div>
+                  </div>
+                  ${card.hace || card.description ? `<p>${textBlock(card.hace || card.description)}</p>` : ''}
+                  ${card.pista || card.hint ? `<p class="unit-card-hint">${escapeHtml(card.pista || card.hint)}</p>` : ''}
+                  ${card.muestra ? `
+                    <p class="unit-card-muestra">${escapeHtml(card.muestra)}</p>
+                  ` : ''}
+                  ${(card.ejemplos || []).length ? `
+                    <ul class="unit-card-ejemplos">
+                      ${card.ejemplos.map((example) => `<li>✓ ${escapeHtml(String(example))}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      `
+    });
+  }
+
+  const mapa = chapter?.mapa || [];
+  if (mapa.length) {
+    sections.push({
+      id: 'unit-mapa',
+      icon: '🕸️',
+      label: 'Esquema visual',
+      title: 'Mapa mental para recordar',
+      html: `
+        <div class="unit-map-grid">
+          ${mapa.map((map) => `
+            <article class="unit-map-card">
+              <div class="unit-map-title">${escapeHtml(map.t || 'Mapa')}</div>
+              <div class="unit-map-nodes">
+                ${(map.r || []).map((pair) => {
+                  const question = Array.isArray(pair) ? pair[0] : String(pair);
+                  const answer = Array.isArray(pair) ? pair[1] : '';
+                  return `
+                    <div class="unit-map-node">
+                      <span class="unit-map-q">${escapeHtml(String(question))}</span>
+                      <span class="unit-map-arrow" aria-hidden="true">→</span>
+                      <span class="unit-map-a">${escapeHtml(String(answer))}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `
+    });
+  }
+
+  if (examples.length) {
+    sections.push({
+      id: 'unit-ejemplos',
+      icon: '🎯',
+      label: 'Observa el procedimiento',
+      title: 'Ejemplos resueltos',
+      html: `
+        <div class="unit-example-list">
+          ${examples.map((example, index) => `
+            <article class="unit-example-card">
+              <div class="unit-example-head">
+                <span class="mono muted">EJEMPLO ${index + 1}</span>
+                <strong>${escapeHtml(example.prompt || 'Ejemplo')}</strong>
+              </div>
+              <div class="unit-example-body">
+                <ol class="unit-example-steps">
+                  ${(example.steps || []).map((step) => `<li>${escapeHtml(String(step))}</li>`).join('')}
+                </ol>
+                ${example.result ? `
+                  <div class="unit-example-result">✓ ${escapeHtml(example.result)}</div>
+                ` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `
+    });
+  }
+
+  const trucos = chapter?.trucos;
+  const tablas = [];
+  if (trucos?.columnas?.length) tablas.push({ title: trucos.columnas, rows: trucos.filas });
+  if (trucos?.modos_columnas?.length) tablas.push({ title: trucos.modos_columnas, rows: trucos.modos_filas });
+  if (truco || (trucos && (tablas.length || trucos.formula?.length || trucos.ojo?.length))) {
+    sections.push({
+      id: 'unit-trucos',
+      icon: '🧠',
+      label: 'Compara y diferencia',
+      title: trucos?.ojo_t || 'Trucos para el examen',
+      html: `
+        ${truco ? `<div class="unit-intro-panel"><p class="unit-intro-text">${textBlock(truco)}</p></div>` : ''}
+        ${tablas.map((tabla) => `
+          <div class="unit-tips-table-wrap">
+            <table class="unit-tips-table">
+              <thead><tr>${(tabla.title || []).map((column) => `<th>${escapeHtml(String(column))}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${(tabla.rows || []).map((row) => `
+                  <tr>${(row || []).map((cell, index) => `<td class="${index === 0 ? 'strong-cell' : ''}">${escapeHtml(String(cell))}</td>`).join('')}</tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('')}
+        ${(trucos?.formula || []).length ? `
+          <div class="unit-card-pills" style="margin-top:12px">
+            ${trucos.formula.map((formula) => `<span class="pill info">${escapeHtml(String(formula))}</span>`).join('')}
+          </div>
+        ` : ''}
+        ${(trucos?.ojo || []).length ? `
+          <div class="unit-ojos-grid">
+            ${trucos.ojo.map((item) => `
+              <article class="unit-ojo-card">
+                <strong>${escapeHtml(item.f || '')}</strong>
+                <p>${escapeHtml(item.ej || '')}</p>
+              </article>
+            `).join('')}
+          </div>
+        ` : ''}
+      `
+    });
+  }
+
+  if (guides.length || exercises.length) {
+    sections.push({
+      id: 'unit-practica',
+      icon: '✍️',
+      label: 'Aplica lo aprendido',
+      title: 'Práctica guiada',
+      html: `
+        ${guides.length ? `
+          <ul class="unit-guides-grid">
+            ${guides.map((guide) => `
+              <li><span aria-hidden="true">📋</span> ${escapeHtml(typeof guide === 'string' ? guide : (guide.body || guide.text || ''))}</li>
+            `).join('')}
+          </ul>
+        ` : ''}
+        ${exercises.map((exercise) => flashcardMarkup(exercise, state.unitResults[`exercise:${exercise.key}`])).join('')}
+      `
+    });
+  }
+
+  if (mistakes.length) {
+    sections.push({
+      id: 'unit-errores',
+      icon: '⚠️',
+      label: 'Antes de terminar',
+      title: 'Errores comunes que debes evitar',
+      html: `
+        <div class="unit-mistake-grid">
+          ${mistakes.map((mistake) => `
+            <article class="unit-mistake-card">
+              <h3>${escapeHtml(mistake.title || 'Cuidado')}</h3>
+              <p>${textBlock(mistake.detail || '')}</p>
+            </article>
+          `).join('')}
+        </div>
+      `
+    });
+  }
+
+  return sections;
 }
 
 function quizBlockMarkup(content, results) {
   const quiz = Array.isArray(content.quiz) ? content.quiz : [];
   const reto = content.reto && typeof content.reto === 'object' ? content.reto : null;
 
-  return [
-    ...quiz.map((question) => {
-      const part = question.part || 'tipo';
-      const key = String(question.key || '');
-      return questionMarkup(question, results[`quiz:${part}:${key}`], {
-        title: quizPartLabels[part] || 'Quiz',
-        part,
-        questionKey: key
-      });
-    }),
-    reto
-      ? questionMarkup(reto, results[`quiz:reto:${String(reto.key || '')}`], {
-          title: 'Reto final',
-          part: 'reto',
-          questionKey: String(reto.key || '')
-        })
-      : ''
-  ].join('');
+  return ['capitulo', 'tipo', 'reto'].map((part) => {
+    const label = quizPartLabels[part] || 'Quiz';
+    const questions = part === 'reto'
+      ? (reto ? [reto] : [])
+      : quiz.filter((question) => (question.part || 'tipo') === part);
+    if (!questions.length) return '';
+
+    return `
+      <div class="unit-quiz-part">
+        <h3 class="unit-sub-title">${escapeHtml(label)}</h3>
+        <div class="unit-content-grid">
+          ${questions.map((question) => {
+            const key = String(question.key || '');
+            return questionMarkup(question, results[`quiz:${part}:${key}`], {
+              title: label,
+              part,
+              questionKey: key
+            });
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function unitMarkup(unitView) {
@@ -7844,13 +8007,22 @@ function unitMarkup(unitView) {
     ? content.sections.filter((section) => section.type === 'exercise').length
     : exercises.length;
   const hasContent = hasSections || sectionCount > 0 || practiceCount > 0;
-  const contentCards = hasSections
-    ? content.sections.map((section) => sectionMarkup(section, state.unitResults)).join('')
-    : realContentMarkup(content);
+  const contentSections = hasSections
+    ? [{
+        id: 'unit-contenido',
+        icon: '📘',
+        label: 'Contenido',
+        title: 'Aprende paso a paso',
+        html: `<div class="unit-content-grid">${content.sections.map((section) => sectionMarkup(section, state.unitResults)).join('')}</div>`
+      }]
+    : unitContentSections(content);
+  const startTarget = contentSections.length
+    ? contentSections[0].id
+    : (quizCount > 0 ? 'unit-evaluacion' : '');
 
   const indexItems = [];
   if (assignment.instructions) indexItems.push(['unit-indicaciones', 'Indicaciones']);
-  if (hasContent) indexItems.push(['unit-contenido', 'Contenido']);
+  for (const section of contentSections) indexItems.push([section.id, section.label]);
   if (quizCount > 0) indexItems.push(['unit-evaluacion', 'Evaluación']);
   if (unitView.requirements) indexItems.push(['unit-requisitos', 'Requisitos']);
 
@@ -7893,7 +8065,7 @@ function unitMarkup(unitView) {
           </div>
           ${(hasContent || quizCount > 0) ? `
             <div class="unit-hero-actions">
-              <button class="btn primary" type="button" data-unit-scroll="${hasContent ? 'unit-contenido' : 'unit-evaluacion'}">
+              <button class="btn primary" type="button" data-unit-scroll="${startTarget}">
                 ${hasContent ? 'Comenzar la lección' : 'Ir a la evaluación'}
               </button>
             </div>
@@ -7917,16 +8089,12 @@ function unitMarkup(unitView) {
             ` : ''}
 
             ${hasContent ? `
-              <section class="unit-block" id="unit-contenido">
-                <div class="unit-block-head">
-                  <div>
-                    <span class="card-label">Contenido</span>
-                    <h2>Aprende paso a paso</h2>
-                  </div>
-                  ${sectionCount ? `<span class="pill">${sectionCount} ${sectionCount === 1 ? 'bloque' : 'bloques'}</span>` : ''}
-                </div>
-                <div class="unit-content-grid">${contentCards}</div>
-              </section>
+              ${contentSections.map((section) => `
+                <section class="unit-block unit-ref-section" id="${escapeHtml(section.id)}">
+                  ${unitSectionHead(section.icon, section.label, section.title)}
+                  ${section.html}
+                </section>
+              `).join('')}
             ` : ''}
 
             ${quizCount > 0 ? `
