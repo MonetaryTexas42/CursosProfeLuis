@@ -100,7 +100,7 @@ function countTechnicianPrograms() {
 
 export function vocationalDashboardCard() {
   return `
-    <article class="card wide voc-dashboard-card">
+    <article class="card wide voc-dashboard-card" id="vocacional" style="scroll-margin-top:90px">
       <div class="card-heading">
         <div>
           <span class="card-label">Orientación</span>

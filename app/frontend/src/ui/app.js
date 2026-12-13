@@ -1,6 +1,6 @@
 import { supabase, isConfigured, toStudentEmail, studentEmailDomain, appEnv } from '../lib/supabase.js';
 import { downloadReceiptPdf } from './receipt-pdf.js';
-import { fetchExamSummary, fetchHvExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
+import { fetchExamSummary, fetchHvExamSummary, fetchReadingExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
 import { vocationalDashboardCard } from './vocational.js';
 
 const roleLabels = {
@@ -423,6 +423,7 @@ const state = {
   passwordRecovery: false,
   examAnalytics: null,
   examPassingScore: 70,
+  studentsGroupFilter: 'all',
   examScope: 'all',
   examScopeGroup: '',
   examTopicCohort: 'all',
@@ -1725,15 +1726,36 @@ async function fetchTeacherDashboard(teacherId) {
   const groupIds = groups.map((group) => group.id);
   let students = [];
 
-  if (groupIds.length) {
-    const studentsRes = await supabase
-      .from('students')
-      .select('id,student_code,group_id,profile_id')
-      .in('group_id', groupIds)
-      .order('student_code');
+  const [studentsRes, visibleStudentsRes] = await Promise.all([
+    groupIds.length
+      ? supabase
+          .from('students')
+          .select('id,student_code,group_id,profile_id')
+          .in('group_id', groupIds)
+          .order('student_code')
+      : Promise.resolve({ data: [], error: null }),
+    // Lista visible completa (propios + sin grupo) para poder asignarlos.
+    supabase.rpc('app_teacher_students')
+  ]);
 
-    assertNoError(studentsRes.error);
-    students = studentsRes.data || [];
+  assertNoError(studentsRes.error);
+  students = studentsRes.data || [];
+
+  // Alumnos sin grupo: se agregan para poder asignarlos desde Grupos.
+  // Si la migración aún no existe, se omite sin romper el panel.
+  const visibleRows = visibleStudentsRes.error
+    ? []
+    : (Array.isArray(visibleStudentsRes.data) ? visibleStudentsRes.data : []);
+  const knownIds = new Set(students.map((student) => student.id));
+  for (const row of visibleRows) {
+    if (row?.groupId == null && !knownIds.has(row.id)) {
+      students.push({
+        id: row.id,
+        student_code: row.studentCode,
+        group_id: null,
+        profile_id: row.profileId
+      });
+    }
   }
 
   const studentIds = students.map((student) => student.id);
@@ -1749,6 +1771,13 @@ async function fetchTeacherDashboard(teacherId) {
 
     assertNoError(profilesRes.error);
     profiles = profilesRes.data || [];
+  }
+
+  // Nombres de alumnos sin grupo que no están en el select de profiles.
+  for (const row of visibleRows) {
+    if (row?.profileId && row?.fullName && !profiles.some((profile) => profile.id === row.profileId)) {
+      profiles.push({ id: row.profileId, full_name: row.fullName });
+    }
   }
 
   const [unitsRes, versionsRes, assignmentsRes, overridesRes, subjectsRes, overviewRes, statsRes, linksRes, guardiansRes, boardRes, studentProfilesRes, termsRes, tasksRes, activityRes, billingRes, paymentsRes, billingStatusRes, examSessionsRes, groupExamConfigRes, activeYearRes, globalAttemptsRes] = await Promise.all([
@@ -1963,20 +1992,31 @@ async function fetchTeacherDashboard(teacherId) {
           guardians: guardiansByStudent.get(student.id) || []
         }))
     })),
-    students: groups
-      .map((group) => ({
-        ...group,
-        students: students
-          .filter((student) => student.group_id === group.id)
-          .map((student) => ({
-            ...student,
-            full_name: names.get(student.profile_id) || 'Alumno sin nombre',
-            stats: statsByStudent.get(student.id) || null,
-            guardians: guardiansByStudent.get(student.id) || [],
-            group_name: group.name
-          }))
-      }))
-      .flatMap((group) => group.students),
+    students: [
+      ...groups
+        .map((group) => ({
+          ...group,
+          students: students
+            .filter((student) => student.group_id === group.id)
+            .map((student) => ({
+              ...student,
+              full_name: names.get(student.profile_id) || 'Alumno sin nombre',
+              stats: statsByStudent.get(student.id) || null,
+              guardians: guardiansByStudent.get(student.id) || [],
+              group_name: group.name
+            }))
+        }))
+        .flatMap((group) => group.students),
+      ...students
+        .filter((student) => student.group_id == null)
+        .map((student) => ({
+          ...student,
+          full_name: names.get(student.profile_id) || 'Alumno sin nombre',
+          stats: statsByStudent.get(student.id) || null,
+          guardians: guardiansByStudent.get(student.id) || [],
+          group_name: 'Sin grupo'
+        }))
+    ],
     publishedUnits,
     assignments
   };
@@ -2123,9 +2163,10 @@ async function fetchStudentDashboard(studentId) {
 
   // Si la migración del examen aún no está aplicada, fetchExamSummary falla
   // en silencio y el panel sigue funcionando con normalidad.
-  const [exam, hvExam] = await Promise.all([
+  const [exam, hvExam, readingExam] = await Promise.all([
     fetchExamSummary(),
-    fetchHvExamSummary()
+    fetchHvExamSummary(),
+    fetchReadingExamSummary()
   ]);
 
   return {
@@ -2137,7 +2178,8 @@ async function fetchStudentDashboard(studentId) {
     units,
     activeAssignments: units.length,
     exam,
-    hvExam
+    hvExam,
+    readingExam
   };
 }
 
@@ -3821,6 +3863,39 @@ function staffGroupsTabMarkup(data) {
               </div>
               <button class="btn primary" type="submit">Guardar horario</button>
             </form>
+
+            <div class="group-members-box">
+              <div class="exam-policy-head">
+                <span class="exam-policy-icon" aria-hidden="true">👥</span>
+                <div><strong>Alumnos del grupo</strong><small>Asigna nuevos miembros o quita a los actuales</small></div>
+              </div>
+              ${studentCount ? `
+                <ul class="group-members-list">
+                  ${(group.students || []).map((student) => `
+                    <li>
+                      <span class="group-member-name">
+                        <strong>${escapeHtml(student.full_name || 'Alumno')}</strong>
+                        <small>${escapeHtml(student.student_code || '—')}</small>
+                      </span>
+                      <button class="btn ghost btn-mini" type="button" data-group-remove-student="${escapeHtml(student.id)}" data-group-remove-name="${escapeHtml(student.full_name || 'Alumno')}" data-group-remove-group="${escapeHtml(group.name)}">
+                        Quitar
+                      </button>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : '<p class="muted" style="margin:10px 0"><small>Este grupo no tiene alumnos todavía.</small></p>'}
+              <form class="row" data-group-add-student-form="${escapeHtml(group.id)}" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+                <select name="student_id" required style="min-width:220px;flex:1">
+                  <option value="">Agregar alumno…</option>
+                  ${data.students
+                    .filter((student) => student.group_id !== group.id)
+                    .map((student) => `
+                      <option value="${escapeHtml(student.id)}">${escapeHtml(student.full_name || 'Alumno')} (${escapeHtml(student.student_code || '—')})${student.group_name ? ` · hoy en ${escapeHtml(student.group_name)}` : ''}</option>
+                    `).join('')}
+                </select>
+                <button class="btn primary" type="submit">Asignar</button>
+              </form>
+            </div>
           </div>
         </article>
       `;
@@ -3835,7 +3910,13 @@ function staffStudentsTabMarkup(data) {
   const scoreStudents = new Map(
     (data.overview?.scores?.students || []).map((item) => [item.code, item])
   );
-  const groupCount = new Set(students.map((student) => student.group_name).filter(Boolean)).size;
+  // Filtro por grupo: todos / por grupo / sin grupo.
+  const filterGroups = [...new Set(students.map((student) => student.group_name || 'Sin grupo').filter(Boolean))];
+  const activeFilter = state.studentsGroupFilter || 'all';
+  const visibleStudents = activeFilter === 'all'
+    ? students
+    : students.filter((student) => (student.group_name || 'Sin grupo') === activeFilter);
+  const groupCount = filterGroups.length;
   const scored = students
     .map((student) => Number(scoreStudents.get(student.student_code)?.score))
     .filter((score) => Number.isFinite(score));
@@ -3865,8 +3946,20 @@ function staffStudentsTabMarkup(data) {
       </div>
     </div>
 
-    <div class="student-cards">
-      ${students.map((student) => {
+    <div class="exam-status-pills" role="group" aria-label="Filtrar alumnos por grupo" style="margin-top:0">
+      <button type="button" class="exam-status-pill ${activeFilter === 'all' ? 'active' : ''}" data-students-filter="all">
+        Todos <span class="exam-status-count">${students.length}</span>
+      </button>
+      ${filterGroups.map((groupName) => `
+        <button type="button" class="exam-status-pill ${activeFilter === groupName ? 'active' : ''}" data-students-filter="${escapeHtml(groupName)}">
+          ${escapeHtml(groupName)} <span class="exam-status-count">${students.filter((student) => (student.group_name || 'Sin grupo') === groupName).length}</span>
+        </button>
+      `).join('')}
+    </div>
+
+    ${visibleStudents.length ? `
+    <div class="student-cards" style="margin-top:14px">
+      ${visibleStudents.map((student) => {
         const scoreRow = scoreStudents.get(student.student_code) || {};
         const score = scoreRow.score ?? 0;
         const absences = scoreRow.absences ?? 0;
@@ -3893,6 +3986,7 @@ function staffStudentsTabMarkup(data) {
         `;
       }).join('')}
     </div>
+    ` : '<p class="empty-state" style="margin-top:12px">No hay alumnos en este grupo.</p>'}
 
     ${staffCreateStudentMarkup(data)}
   `;
@@ -6013,6 +6107,78 @@ function subjectFilterButtons(units) {
   }).join('');
 }
 
+function studentPendingMarkup(data) {
+  const profile = data.profile || {};
+  const pendingUnits = (data.units || [])
+    .filter((item) => !['completed', 'mastered'].includes(item.progress?.status))
+    .length;
+  const finalInProgress = Boolean(data.exam?.inProgress);
+  const finalPending = Boolean(data.exam?.enabled) && !finalInProgress && !data.exam?.best;
+  const finalRetry = Boolean(data.exam?.enabled) && !finalInProgress && data.exam?.best;
+  const lecturaPending = Boolean(data.readingExam?.enabled)
+    && !data.readingExam?.inProgressSessionId
+    && Number(data.readingExam?.attemptsUsed ?? 0) === 0;
+  const lecturaDone = Boolean(data.readingExam?.enabled) && !data.readingExam?.inProgressSessionId && !lecturaPending;
+  const hvInProgress = Boolean(data.hvExam?.inProgressSessionId);
+  const hvPending = Boolean(data.hvExam?.enabled) && !hvInProgress && data.hvExam?.lastScore == null;
+  const hvDone = Boolean(data.hvExam?.enabled) && !hvInProgress && data.hvExam?.lastScore != null;
+  const personalityPending = !profile.personality?.completed_at;
+  const vocationalPending = !profile.vocational?.completed_at;
+
+  const items = [];
+  if (pendingUnits > 0) {
+    items.push({ done: false, icon: '📚', text: `Termina ${pendingUnits} ${pendingUnits === 1 ? 'unidad activa pendiente' : 'unidades activas pendientes'} de tu ruta`, href: '#/mis-unidades' });
+  } else {
+    items.push({ done: true, icon: '📚', text: 'Todas tus unidades activas están terminadas' });
+  }
+  if (finalInProgress) {
+    items.push({ done: false, icon: '🎓', text: 'Continúa tu examen final de Español en curso', href: '#/examenes' });
+  } else if (finalPending) {
+    items.push({ done: false, icon: '🎓', text: 'Contesta el examen final de Español', href: '#/examenes' });
+  } else if (finalRetry) {
+    items.push({ done: true, icon: '🎓', text: `Examen final de Español presentado (${Number(data.exam.best.score).toFixed(2)}%)` });
+  }
+  if (lecturaPending) {
+    items.push({ done: false, icon: '📖', text: 'Contesta el examen de Lectura y comprensión', href: './lectura-examen.html' });
+  } else if (lecturaDone) {
+    items.push({ done: true, icon: '📖', text: 'Lectura y comprensión: ya lo intentaste' });
+  }
+  if (hvInProgress) {
+    items.push({ done: false, icon: '🧠', text: 'Continúa tu examen de Habilidad Verbal en curso', href: './habilidad-examen.html' });
+  } else if (hvPending) {
+    items.push({ done: false, icon: '🧠', text: 'Contesta el examen de Habilidad Verbal (30 reactivos)', href: './habilidad-examen.html' });
+  } else if (hvDone) {
+    items.push({ done: true, icon: '🧠', text: `Habilidad Verbal entregada (${Number(data.hvExam.lastScore).toFixed(2)}%)` });
+  }
+  if (personalityPending) {
+    items.push({ done: false, icon: '🧭', text: 'Responde el test de personalidad', href: '#tests' });
+  } else {
+    items.push({ done: true, icon: '🧭', text: 'Test de personalidad completado' });
+  }
+  if (vocationalPending) {
+    items.push({ done: false, icon: '🎯', text: 'Descubre tu perfil con el test vocacional', href: '#vocacional' });
+  } else {
+    items.push({ done: true, icon: '🎯', text: 'Test vocacional completado' });
+  }
+
+  const pendingCount = items.filter((item) => !item.done).length;
+
+  return `
+    <article class="card wide student-pending" style="margin-top:22px">
+      <div class="card-heading">
+        <div><span class="card-label">Tu pendiente</span><h2>Lo que sigue para ti</h2></div>
+        <span class="pill ${pendingCount ? 'pill-amber' : 'success'}">${pendingCount ? `${pendingCount} ${pendingCount === 1 ? 'pendiente' : 'pendientes'}` : 'Todo al día'}</span>
+      </div>
+      <ul class="pending-list">
+        ${items.map((item) => item.done
+          ? `<li class="done"><span class="pending-icon" aria-hidden="true">${item.icon}</span><span>${escapeHtml(item.text)}</span><span class="pending-check" aria-label="Hecho">✓</span></li>`
+          : `<li><a href="${escapeHtml(item.href)}"><span class="pending-icon" aria-hidden="true">${item.icon}</span><span>${escapeHtml(item.text)}</span><span class="pending-arrow" aria-hidden="true">→</span></a></li>`
+        ).join('')}
+      </ul>
+    </article>
+  `;
+}
+
 function studentDashboardMarkup(data) {
   if (!data.student) {
     return `
@@ -6075,6 +6241,8 @@ function studentDashboardMarkup(data) {
         ${heroStat('🧭', 'Orientación', `${testsDone} de 2 tests`)}
       </div>
     </section>
+
+    ${studentPendingMarkup(data)}
 
     <section id="mis-unidades" class="scroll-mt">
       <div class="section-title">
@@ -6180,7 +6348,7 @@ function studentTestsMarkup(data) {
     .filter(Boolean);
 
   return `
-    <article class="card wide student-tests">
+    <article class="card wide student-tests" id="tests" style="scroll-margin-top:90px">
       <div class="card-heading">
         <div>
           <span class="card-label">Mi orientación</span>
@@ -9840,6 +10008,21 @@ function renderDashboard() {
     form.addEventListener('submit', (event) => saveGroupData(event, form.dataset.groupDataForm));
   });
 
+  appRoot.querySelectorAll('[data-students-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.studentsGroupFilter = button.dataset.studentsFilter;
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-group-add-student-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => assignStudentToGroup(event, form.dataset.groupAddStudentForm));
+  });
+
+  appRoot.querySelectorAll('[data-group-remove-student]').forEach((button) => {
+    button.addEventListener('click', () => removeStudentFromGroup(button));
+  });
+
   appRoot.querySelectorAll('[data-toggle-group-exam]').forEach((button) => {
     button.addEventListener('click', () => toggleGroupExam(button));
   });
@@ -10114,6 +10297,73 @@ async function createGroup(event) {
       submitButton.disabled = false;
       submitButton.textContent = 'Crear grupo';
     }
+  }
+}
+
+async function assignStudentToGroup(event, groupId) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const studentId = String(form.querySelector('select[name="student_id"]')?.value || '').trim();
+
+  if (!studentId) {
+    setError('Selecciona un alumno para asignar al grupo.');
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Asignando…';
+  }
+
+  state.error = '';
+  state.notice = '';
+
+  try {
+    const { error } = await supabase.rpc('app_group_assign_student', {
+      p_group_id: groupId,
+      p_student_id: studentId
+    });
+
+    if (error) throw error;
+
+    setNotice('Alumno asignado al grupo.');
+    await loadDashboard(state.profile);
+  } catch (error) {
+    setError(error?.message || 'No se pudo asignar al alumno.');
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Asignar';
+    }
+  }
+}
+
+async function removeStudentFromGroup(button) {
+  const studentId = button.dataset.groupRemoveStudent;
+  const studentName = button.dataset.groupRemoveName || 'el alumno';
+  const groupName = button.dataset.groupRemoveGroup || 'este grupo';
+
+  if (!studentId || button.disabled) return;
+  if (!window.confirm(`¿Quitar a ${studentName} de ${groupName}? Quedará sin grupo y podrás asignarlo a otro desde aquí.`)) return;
+
+  state.error = '';
+  state.notice = '';
+  button.disabled = true;
+  button.textContent = 'Quitando…';
+
+  try {
+    const { error } = await supabase.rpc('app_group_unassign_student', {
+      p_student_id: studentId
+    });
+
+    if (error) throw error;
+
+    setNotice(`${studentName} quedó sin grupo.`);
+    await loadDashboard(state.profile);
+  } catch (error) {
+    setError(error?.message || 'No se pudo quitar al alumno del grupo.');
+    button.disabled = false;
+    button.textContent = 'Quitar';
   }
 }
 

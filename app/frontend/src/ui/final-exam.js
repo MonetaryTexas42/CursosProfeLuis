@@ -251,6 +251,28 @@ export async function fetchHvExamSummary() {
   }
 }
 
+// Estado del examen de lectura para el pendiente del alumno.
+export async function fetchReadingExamSummary() {
+  const empty = {
+    available: false, enabled: false, inProgressSessionId: null,
+    attemptsUsed: 0, maxAttempts: 0
+  };
+  if (!supabase) return empty;
+  try {
+    const { data, error } = await supabase.rpc('app_effective_reading_exam_status');
+    if (error || !data) return empty;
+    return {
+      available: true,
+      enabled: Boolean(data.enabled),
+      inProgressSessionId: data.inProgressSessionId || null,
+      attemptsUsed: Number(data.attemptsUsed ?? 0) || 0,
+      maxAttempts: Math.max(0, Number(data.maxAttempts ?? 0) || 0)
+    };
+  } catch {
+    return empty;
+  }
+}
+
 export function hvExamStudentCard(summary = {}) {
   const hasResult = summary?.lastScore != null;
   const toneFor = (score) => (Number(score) >= 70 ? 'success' : Number(score) >= 60 ? 'warning' : 'danger');
