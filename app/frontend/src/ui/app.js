@@ -1,6 +1,6 @@
 import { supabase, isConfigured, toStudentEmail, studentEmailDomain, appEnv } from '../lib/supabase.js';
 import { downloadReceiptPdf } from './receipt-pdf.js';
-import { fetchExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
+import { fetchExamSummary, fetchHvExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
 import { vocationalDashboardCard } from './vocational.js';
 
 const roleLabels = {
@@ -2123,7 +2123,10 @@ async function fetchStudentDashboard(studentId) {
 
   // Si la migración del examen aún no está aplicada, fetchExamSummary falla
   // en silencio y el panel sigue funcionando con normalidad.
-  const exam = await fetchExamSummary();
+  const [exam, hvExam] = await Promise.all([
+    fetchExamSummary(),
+    fetchHvExamSummary()
+  ]);
 
   return {
     kind: 'student',
@@ -2133,7 +2136,8 @@ async function fetchStudentDashboard(studentId) {
     stats: statsRes.data || {},
     units,
     activeAssignments: units.length,
-    exam
+    exam,
+    hvExam
   };
 }
 
@@ -6143,7 +6147,7 @@ function studentDashboardMarkup(data) {
       <div class="exam-cards-grid">
         ${examDashboardCard(data.exam)}
         ${lecturaExamStudentCard()}
-        ${hvExamStudentCard()}
+        ${hvExamStudentCard(data.hvExam)}
       </div>
     </section>
     ${vocationalDashboardCard()}

@@ -268,6 +268,11 @@ function render() {
                   : `<button class="btn primary" id="hv-start-official">Iniciar examen oficial →</button>`}
                 <span class="muted"><small>También puedes practicar abajo sin guardar (modo práctica).</small></span>
               </div>
+              ${!state.official.inProgress && state.official.status?.lastScore != null ? `
+                <div class="exam-result-banner tone-${Number(state.official.status.lastScore) >= 70 ? 'success' : Number(state.official.status.lastScore) >= 60 ? 'warning' : 'danger'}" style="margin-top:12px">
+                  ${Number(state.official.status.lastScore) >= 70 ? '🏅' : '⏱'} Tu último resultado: <strong>${Number(state.official.status.lastScore).toFixed(2)}%</strong> (${state.official.status.lastCorrectAnswers}/${state.official.status.lastTotalQuestions} aciertos).
+                </div>
+              ` : ''}
               ${state.official.error ? `<p class="notice" style="margin-top:8px">${esc(state.official.error)}</p>` : ''}
             </article>
           ` : '')}

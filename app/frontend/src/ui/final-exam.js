@@ -224,7 +224,43 @@ export function lecturaExamStudentCard() {
   `;
 }
 
-export function hvExamStudentCard() {
+// Último resultado de Habilidad Verbal para la tarjeta del alumno.
+export async function fetchHvExamSummary() {
+  const empty = {
+    available: false, enabled: false, inProgressSessionId: null,
+    lastScore: null, lastCorrectAnswers: null, lastTotalQuestions: null,
+    lastFinishedAt: null, attemptsUsed: 0, maxAttempts: 0
+  };
+  if (!supabase) return empty;
+  try {
+    const { data, error } = await supabase.rpc('app_effective_hv_exam_status');
+    if (error || !data) return empty;
+    return {
+      available: true,
+      enabled: Boolean(data.enabled),
+      inProgressSessionId: data.inProgressSessionId || null,
+      lastScore: data.lastScore != null ? Number(data.lastScore) : null,
+      lastCorrectAnswers: data.lastCorrectAnswers,
+      lastTotalQuestions: data.lastTotalQuestions,
+      lastFinishedAt: data.lastFinishedAt,
+      attemptsUsed: Number(data.attemptsUsed ?? 0) || 0,
+      maxAttempts: Math.max(0, Number(data.maxAttempts ?? 0) || 0)
+    };
+  } catch {
+    return empty;
+  }
+}
+
+export function hvExamStudentCard(summary = {}) {
+  const hasResult = summary?.lastScore != null;
+  const toneFor = (score) => (Number(score) >= 70 ? 'success' : Number(score) >= 60 ? 'warning' : 'danger');
+  const banner = hasResult
+    ? {
+        tone: toneFor(summary.lastScore),
+        html: `Último resultado: <strong>${Number(summary.lastScore).toFixed(2)}%</strong> · ${summary.lastCorrectAnswers}/${summary.lastTotalQuestions} aciertos`
+      }
+    : null;
+
   return `
     <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
       <div style="height:6px;background:#0d9488"></div>
@@ -245,13 +281,18 @@ export function hvExamStudentCard() {
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">30</div><div class="exam-ref-stat-label">preguntas</div></div>
           <div class="exam-ref-stat"><div class="exam-ref-stat-value">40</div><div class="exam-ref-stat-label">minutos</div></div>
         </div>
+        ${banner ? `
+          <div class="exam-result-banner tone-${banner.tone}" style="margin-top:12px">
+            ${banner.tone === 'success' ? '🏅' : banner.tone === 'warning' ? '⏱' : '⚠️'} ${banner.html}
+          </div>
+        ` : ''}
         <div class="exam-ref-footer">
           <div class="exam-attempts-note">
-            <strong>Intentos ilimitados</strong>
-            <small>Formato ECOEMS · 16 reactivos tipo examen · Se guarda tu resultado</small>
+            <strong>${hasResult ? 'Resultado guardado' : 'Intentos ilimitados'}</strong>
+            <small>${hasResult ? `Entregado el ${esc(formatDate(summary.lastFinishedAt))}` : 'Formato ECOEMS · 16 reactivos tipo examen · Se guarda tu resultado'}</small>
           </div>
           <div class="exam-card-buttons">
-            <a class="btn primary" href="./habilidad-examen.html">Contestar examen</a>
+            <a class="btn primary" href="./habilidad-examen.html">${hasResult ? 'Volver a intentar' : 'Contestar examen'}</a>
           </div>
         </div>
       </div>
