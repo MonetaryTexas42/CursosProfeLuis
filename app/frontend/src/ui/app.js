@@ -3702,9 +3702,6 @@ function scheduleLabel(group) {
 function staffGroupsTabMarkup(data) {
   const isAdmin = data.kind === 'admin';
   const groups = data.groups || [];
-  const globalExamEnabled = Boolean(
-    (data.settings || []).find((setting) => setting.key === 'final_exam_spanish_enabled')?.value
-  );
   const teachers = (data.profiles || []).filter((profile) => profile.role === 'teacher');
 
   return `
@@ -3717,9 +3714,6 @@ function staffGroupsTabMarkup(data) {
       </div>
       <div class="section-title-actions">
         <span class="pill info">${groups.length} ${groups.length === 1 ? 'grupo' : 'grupos'}</span>
-        <span class="pill ${globalExamEnabled ? 'success' : 'pill-amber'}">
-          Examen global: ${globalExamEnabled ? 'activo' : 'inactivo'}
-        </span>
       </div>
     </div>
 
@@ -3729,7 +3723,7 @@ function staffGroupsTabMarkup(data) {
           <div><span class="card-label">Alta</span><h2>Nuevo grupo</h2></div>
           <span class="pill">Administración</span>
         </div>
-        <p class="dash-hint">Crea el grupo y asigna un profesor. Después podrás ajustar su horario y su examen.</p>
+        <p class="dash-hint">Crea el grupo y asigna un profesor. Después podrás ajustar su horario.</p>
         <form class="form form-grid" id="create-group-form">
           <label class="field">
             <span>Nombre del grupo</span>
@@ -3761,9 +3755,7 @@ function staffGroupsTabMarkup(data) {
 
     ${groups.length ? groups.map((group) => {
       const studentCount = (group.students || []).length;
-      const examOn = globalExamEnabled && Boolean(group.exam_enabled);
       const initial = String(group.name || 'G').trim().slice(0, 1).toUpperCase();
-      const attemptsLabel = Number(group.max_attempts) > 0 ? Number(group.max_attempts) : '∞';
 
       return `
         <article class="card group-card" data-group-id="${escapeHtml(group.id)}">
@@ -3778,17 +3770,28 @@ function staffGroupsTabMarkup(data) {
             </div>
             <div class="group-head-pills">
               <span class="pill ${group.active === false ? '' : 'success'}">${group.active === false ? 'Inactivo' : 'Activo'}</span>
-              <span class="pill ${examOn ? 'success' : 'pill-amber'}">🎓 ${examOn ? 'Examen activo' : 'Examen cerrado'}</span>
             </div>
           </div>
 
           <div class="group-facts">
             <span class="group-fact"><strong>${studentCount}</strong> ${studentCount === 1 ? 'alumno' : 'alumnos'}</span>
             <span class="group-fact">🕘 ${escapeHtml(scheduleLabel(group))}</span>
-            <span class="group-fact">🎯 <strong>${attemptsLabel}</strong> ${attemptsLabel === 1 ? 'intento' : 'intentos'}</span>
           </div>
 
           <div class="group-config-grid">
+            <form class="form group-data-form" data-group-data-form="${escapeHtml(group.id)}">
+              <span class="card-label">Datos del grupo</span>
+              <label class="field">
+                <span>Nombre</span>
+                <input name="name" autocomplete="off" value="${escapeHtml(group.name)}" required>
+              </label>
+              <label class="field">
+                <span>Nivel (opcional)</span>
+                <input name="level" autocomplete="off" value="${escapeHtml(group.level || '')}" placeholder="Ej. 1º de bachillerato">
+              </label>
+              <button class="btn primary" type="submit">Guardar datos</button>
+            </form>
+
             <form class="form group-schedule-form" data-group-schedule-form="${escapeHtml(group.id)}">
               <span class="card-label">Horario</span>
               <div class="weekday-picker" role="group" aria-label="Días de la semana">
@@ -3814,21 +3817,6 @@ function staffGroupsTabMarkup(data) {
               </div>
               <button class="btn primary" type="submit">Guardar horario</button>
             </form>
-
-            <div class="group-exam-box">
-              <div class="group-exam-head">
-                <span class="card-label">Examen final</span>
-                <span class="pill ${group.exam_enabled ? 'success' : ''}">${group.exam_enabled ? 'Habilitado' : 'Bloqueado'}</span>
-              </div>
-              <h3>Español</h3>
-              <p class="muted">${globalExamEnabled
-                ? 'El interruptor global está activo. Puedes permitir o bloquear el examen para este grupo.'
-                : 'El interruptor global está inactivo: aunque actives el grupo, el examen seguirá cerrado.'}</p>
-              <button class="btn ${group.exam_enabled ? 'ghost' : 'primary'}" data-toggle-group-exam="${escapeHtml(group.id)}" data-enabled="${group.exam_enabled ? '1' : '0'}">
-                ${group.exam_enabled ? 'Desactivar para este grupo' : 'Activar para este grupo'}
-              </button>
-              <p class="group-exam-note">Intentos: <strong>${attemptsLabel}</strong> · Configúralos en la pestaña 🎓 Exámenes.</p>
-            </div>
           </div>
         </article>
       `;
@@ -4026,7 +4014,7 @@ function staffExamTabMarkup(data) {
       <div class="exam-groups-box">
         <div class="exam-policy-head">
           <span class="exam-policy-icon" aria-hidden="true">👥</span>
-          <div><strong>Por grupo</strong><small>El grupo nunca supera el tope global</small></div>
+          <div><strong>Por grupo</strong><small>Abre o cierra el examen y fija intentos; nunca supera el tope global</small></div>
         </div>
         ${groups.length ? `
           <div class="exam-group-list">
@@ -4040,6 +4028,10 @@ function staffExamTabMarkup(data) {
                     <small>${studentCount} ${studentCount === 1 ? 'alumno' : 'alumnos'} · Efectivo: <strong>${attemptsText(effective)}</strong></small>
                   </div>
                   <div class="exam-group-actions">
+                    <span class="pill ${group.exam_enabled ? 'success' : ''}">${group.exam_enabled ? 'Habilitado' : 'Bloqueado'}</span>
+                    <button class="btn ${group.exam_enabled ? 'ghost' : 'primary'}" type="button" data-toggle-group-exam="${escapeHtml(group.id)}" data-enabled="${group.exam_enabled ? '1' : '0'}">
+                      ${group.exam_enabled ? 'Cerrar examen' : 'Abrir examen'}
+                    </button>
                     <label class="field">
                       <span>Intentos</span>
                       <input type="number" min="0" max="999" step="1" data-group-attempts-value="${escapeHtml(group.id)}" value="${Math.max(0, Number(group.max_attempts) || 0)}" inputmode="numeric">
@@ -9840,6 +9832,10 @@ function renderDashboard() {
     form.addEventListener('submit', (event) => saveGroupSchedule(event, form.dataset.groupScheduleForm));
   });
 
+  appRoot.querySelectorAll('[data-group-data-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => saveGroupData(event, form.dataset.groupDataForm));
+  });
+
   appRoot.querySelectorAll('[data-toggle-group-exam]').forEach((button) => {
     button.addEventListener('click', () => toggleGroupExam(button));
   });
@@ -10105,7 +10101,7 @@ async function createGroup(event) {
 
     if (error) throw error;
 
-    setNotice(`Grupo ${name} creado. Ahora puedes configurar su horario y examen.`);
+    setNotice(`Grupo ${name} creado. Ahora puedes configurar su horario.`);
     form.reset();
     await loadDashboard(state.profile);
   } catch (error) {
@@ -10113,6 +10109,46 @@ async function createGroup(event) {
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = 'Crear grupo';
+    }
+  }
+}
+
+async function saveGroupData(event, groupId) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = String(form.querySelector('input[name="name"]')?.value || '').trim();
+  const level = String(form.querySelector('input[name="level"]')?.value || '').trim();
+
+  if (!name) {
+    setError('El nombre del grupo no puede quedar vacío.');
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Guardando…';
+  }
+
+  state.error = '';
+  state.notice = '';
+
+  try {
+    const { error } = await supabase.rpc('app_update_group', {
+      p_group_id: groupId,
+      p_name: name,
+      p_level: level || null
+    });
+
+    if (error) throw error;
+
+    setNotice(`Grupo ${name} actualizado.`);
+    await loadDashboard(state.profile);
+  } catch (error) {
+    setError(error?.message || 'No se pudo actualizar el grupo.');
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Guardar datos';
     }
   }
 }
