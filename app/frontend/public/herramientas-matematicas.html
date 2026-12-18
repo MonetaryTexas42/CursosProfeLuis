@@ -6,6 +6,7 @@
   <title>Banco de ejercicios · Matemáticas COMIPEMS</title>
   <script src="env.js"></script>
   <script src="tool-gate.js"></script>
+  <script src="tool-track.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: { fontFamily: { sans: ['ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','Helvetica Neue','Arial','sans-serif'], } } } };
@@ -157,6 +158,12 @@ function pick(){
 function showFb(ok){
   const fb = $('fb');
   const steps = current.pasos.length ? current.pasos : [current.p];
+  try {
+    document.dispatchEvent(new CustomEvent('ecoems:practice', { detail: {
+      tool: 'matematicas', activity: 'ejercicio', ok: ok,
+      detail: { unidad: current.unidad || '', tema: current.tema || '', pregunta: String(current.q || '').slice(0, 120) }
+    } }));
+  } catch (e) { /* ignorar */ }
   fb.innerHTML = 
     '<div class="fade rounded-xl border-2 px-4 py-3 ' + (ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200') + '">' +
       '<div class="font-extrabold ' + (ok ? 'text-emerald-700' : 'text-rose-600') + '">' + (ok ? '🎉 ¡Correcto!' : '🙃 Todavía no es correcto') + '</div>' +

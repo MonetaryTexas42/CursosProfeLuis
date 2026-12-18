@@ -423,6 +423,7 @@ const state = {
   passwordRecovery: false,
   examAnalytics: null,
   examPassingScore: 70,
+  practiceLogs: [],
   studentsGroupFilter: 'all',
   examScope: 'all',
   examScopeGroup: '',
@@ -1364,6 +1365,13 @@ async function loadDashboard(profile) {
   }
 
   renderDashboard();
+
+  // Práctica en herramientas (solo profesor/admin).
+  if (state.profile?.role === 'teacher' || state.profile?.role === 'admin') {
+    fetchPracticeLogs().then(() => {
+      if (state.profile?.id === profile.id && state.staffTab === 'dashboard') renderDashboard();
+    });
+  }
 }
 
 // Rutas del panel: cada sección tiene su propia URL con hash (#/pagos,
@@ -2035,6 +2043,17 @@ async function fetchExamAnalytics() {
   } catch (err) {
     console.error('exam_analytics_error', err?.message || err);
     state.examAnalytics = [];
+  }
+}
+
+async function fetchPracticeLogs() {
+  try {
+    const { data, error } = await supabase.rpc('app_teacher_practice_logs', { p_limit: 50 });
+    if (error) throw error;
+    state.practiceLogs = Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.error('practice_logs_error', err?.message || err);
+    state.practiceLogs = [];
   }
 }
 
@@ -3627,6 +3646,60 @@ function staffGreetingMarkup() {
   `;
 }
 
+function staffPracticeMarkup() {
+  const logs = Array.isArray(state.practiceLogs) ? state.practiceLogs.slice(0, 15) : [];
+  const toolMeta = {
+    lectura: { icon: '📖', label: 'Lectura', tone: 'success' },
+    matematicas: { icon: '📐', label: 'Mate', tone: 'info' }
+  };
+  const activityLabel = {
+    ejercicio: 'ejercicio resuelto',
+    reto: 'reto de lectura completado',
+    quiz: 'pregunta de quiz'
+  };
+
+  return `
+    <article class="card wide" style="margin-top:16px">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">Práctica libre</span>
+          <h2>Herramientas y actividad de tus alumnas</h2>
+        </div>
+        <span class="pill ${logs.length ? 'info' : ''}">${logs.length ? `${logs.length} ${logs.length === 1 ? 'registro' : 'registros'}` : 'Sin actividad aún'}</span>
+      </div>
+      <p class="dash-hint">Abre las herramientas en modo de prueba para verlas tal como les aparecen a las alumnas. Lo que practican queda registrado aquí.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn ghost" href="./herramientas-lectura.html" target="_blank" rel="noopener">👁 Ver herramienta de lectura</a>
+        <a class="btn ghost" href="./herramientas-matematicas.html" target="_blank" rel="noopener">👁 Ver banco de matemáticas</a>
+      </div>
+      ${logs.length ? `
+        <div class="data-list" style="margin-top:14px">
+          ${logs.map((log) => {
+            const meta = toolMeta[log.tool] || { icon: '🛠', label: log.tool, tone: '' };
+            const detailText = [log.detail?.unidad, log.detail?.tema, log.detail?.reto, log.detail?.pregunta]
+              .filter((item) => item && String(item).trim())
+              .map((item) => String(item).trim())
+              .slice(0, 2)
+              .join(' · ');
+            const when = log.createdAt
+              ? new Date(log.createdAt).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+              : '';
+            return `
+              <li>
+                <span class="pill ${meta.tone}">${meta.icon} ${meta.label}</span>
+                <strong>${escapeHtml(log.studentName || 'Alumna')}</strong>
+                <small>${escapeHtml(log.studentCode || '')} · ${escapeHtml(activityLabel[log.activity] || log.activity)}${detailText ? ` · ${escapeHtml(detailText)}` : ''}</small>
+                <span class="pill ${log.isCorrect === true ? 'success' : log.isCorrect === false ? 'danger' : ''}">${log.isCorrect === true ? '✓' : log.isCorrect === false ? '✗' : '·'}</span>
+                <small>${escapeHtml(when)}</small>
+              </li>
+            `;
+          }).join('')}
+        </div>
+      ` : '<p class="empty-state" style="margin-top:12px">Todavía no hay práctica registrada. Cuando una alumna use las herramientas, verás aquí qué hizo y cómo le fue.</p>'}
+    </article>
+  `;
+}
+
 function staffDashboardTabMarkup(data) {
   const scores = data.overview?.scores || {};
   const students = Array.isArray(scores.students) ? scores.students : [];
@@ -3646,6 +3719,7 @@ function staffDashboardTabMarkup(data) {
 
     ${staffStatsMarkup(data.overview)}
     ${staffActivityPanelsMarkup(data.overview)}
+    ${staffPracticeMarkup()}
 
     <div class="dash-grid dash-grid-even">
       <article class="card">
@@ -10189,6 +10263,11 @@ function renderDashboard() {
       if (state.staffTab === 'examen') {
         fetchExamAnalytics().then(() => {
           if (state.staffTab === 'examen') renderDashboard();
+        });
+      }
+      if (state.staffTab === 'dashboard') {
+        fetchPracticeLogs().then(() => {
+          if (state.staffTab === 'dashboard') renderDashboard();
         });
       }
     });
