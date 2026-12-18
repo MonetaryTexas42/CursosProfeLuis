@@ -6318,6 +6318,71 @@ function studentDashboardMarkup(data) {
         ${hvExamStudentCard(data.hvExam)}
       </div>
     </section>
+
+    <section id="herramientas" class="scroll-mt" style="margin-top:28px">
+      <div class="section-title">
+        <div>
+          <span class="card-label">Práctica libre</span>
+          <h2>Herramientas de práctica</h2>
+          <p class="muted" style="margin-top:4px">Ejercicios para practicar cuando quieras, sin calificación: lectura y matemáticas.</p>
+        </div>
+        <span class="pill info">Sin límite de intentos</span>
+      </div>
+      <div class="exam-cards-grid">
+        <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+          <div style="height:6px;background:#0284C7"></div>
+          <div style="padding:22px 22px 20px">
+            <div class="exam-ref-head">
+              <div class="exam-ref-identity">
+                <span class="exam-ref-icon" style="background:#0284C7">📖</span>
+                <div>
+                  <span class="card-label">Herramienta</span>
+                  <h3 class="exam-ref-title">Lectura y velocidad</h3>
+                </div>
+              </div>
+              <span class="pill success">Disponible</span>
+            </div>
+            <p class="muted" style="margin-top:16px">Cuatro prácticas para leer más, más rápido y más fluido: retos de dificultad, velocidad palabra por palabra, lectura en voz alta con micrófono y un juego para el salón.</p>
+            <div class="exam-ref-footer" style="margin-top:16px">
+              <div class="exam-attempts-note">
+                <strong>Práctica libre</strong>
+                <small>No se guarda calificación · Repite cuantas veces quieras</small>
+              </div>
+              <div class="exam-card-buttons">
+                <a class="btn primary" href="./herramientas-lectura.html">Abrir herramientas →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card exam-card exam-card-ref" style="padding:0;overflow:hidden">
+          <div style="height:6px;background:#2563EB"></div>
+          <div style="padding:22px 22px 20px">
+            <div class="exam-ref-head">
+              <div class="exam-ref-identity">
+                <span class="exam-ref-icon" style="background:#2563EB">📐</span>
+                <div>
+                  <span class="card-label">Herramienta</span>
+                  <h3 class="exam-ref-title">Banco de ejercicios de Matemáticas</h3>
+                </div>
+              </div>
+              <span class="pill success">Disponible</span>
+            </div>
+            <p class="muted" style="margin-top:16px">Ejercicios aleatorios de todos los temas (números, álgebra, estadística y geometría) con su respuesta y el procedimiento explicado paso a paso.</p>
+            <div class="exam-ref-footer" style="margin-top:16px">
+              <div class="exam-attempts-note">
+                <strong>Práctica libre</strong>
+                <small>Escribe tu resultado y compruébalo al instante · Sin límite</small>
+              </div>
+              <div class="exam-card-buttons">
+                <a class="btn primary" href="./herramientas-matematicas.html">Abrir banco de ejercicios →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     ${vocationalDashboardCard()}
     ${studentTestsMarkup(data)}
   `;
