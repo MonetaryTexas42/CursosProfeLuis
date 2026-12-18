@@ -6,6 +6,7 @@
   <title>Herramientas de Lectura · COMIPEMS</title>
   <script src="env.js"></script>
   <script src="tool-gate.js"></script>
+  <script src="tool-track.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -534,6 +535,15 @@ function retoInit() {
     retoSave(s);
     retoRender();
     notifyXp(delta);
+    if (delta > 0) {
+      try {
+        const reto = RETOS[dia];
+        document.dispatchEvent(new CustomEvent('ecoems:practice', { detail: {
+          tool: 'lectura', activity: 'reto', ok: true,
+          detail: { reto: (reto && reto.t) || ('Reto día ' + dia), libro: (s.libro || '') }
+        } }));
+      } catch (e) { /* ignorar */ }
+    }
   });
   el("reto-reset").addEventListener("click", () => {
     if (confirm("¿Reiniciar todo el reto de lectura en este navegador?")) {
@@ -924,6 +934,12 @@ function renderQuiz(preguntas, count, container, titulo) {
       fb.classList.add("font-bold");
       fb.style.color = oi === ci ? "#059669" : "#e11d48";
       fb.textContent = oi === ci ? "✓ ¡Correcto!" : "✗ Incorrecta. La correcta es " + String.fromCharCode(65 + ci) + ".";
+      try {
+        document.dispatchEvent(new CustomEvent('ecoems:practice', { detail: {
+          tool: 'lectura', activity: 'quiz', ok: oi === ci,
+          detail: { tema: 'Quiz de comprensión' }
+        } }));
+      } catch (e) { /* ignorar */ }
     });
   });
 }
