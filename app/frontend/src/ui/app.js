@@ -1,6 +1,9 @@
 import { supabase, isConfigured, toStudentEmail, studentEmailDomain, appEnv } from '../lib/supabase.js';
 import { downloadReceiptPdf } from './receipt-pdf.js';
 import { fetchExamSummary, fetchHvExamSummary, fetchReadingExamSummary, examDashboardCard, lecturaExamStudentCard, hvExamStudentCard, openFinalExam, EXAM_GUIDE_URL } from './final-exam.js';
+import { MATE_BANK } from './mate-bank-data.js';
+import { LECTURAS, EXAMEN_LECTURAS } from './lectura-exam-data.js';
+import { HV_PREGUNTAS, HV_SECCIONES } from './hv-exam-data.js';
 import { vocationalDashboardCard } from './vocational.js';
 
 const roleLabels = {
@@ -424,6 +427,9 @@ const state = {
   examAnalytics: null,
   examPassingScore: 70,
   practiceLogs: [],
+  taskGenSource: 'mate',
+  taskGenTopic: '',
+  taskGenCount: 5,
   studentsGroupFilter: 'all',
   examScope: 'all',
   examScopeGroup: '',
@@ -5703,6 +5709,180 @@ async function savePayDialog(event, form) {  event.preventDefault();
   }
 }
 
+function taskGenTopicOptions(source) {
+  if (source === 'mate') {
+    const unidades = [];
+    const seen = new Set();
+    for (const ex of MATE_BANK) {
+      if (!seen.has(ex.unidad)) {
+        seen.add(ex.unidad);
+        unidades.push(ex);
+      }
+    }
+    return unidades
+      .map((ex) => `<option value="${escapeHtml(ex.unidad)}">${escapeHtml(ex.area)} · ${escapeHtml(ex.unidad)}</option>`)
+      .join('');
+  }
+  if (source === 'lectura') {
+    return LECTURAS
+      .map((lec) => `<option value="${escapeHtml(lec.id)}">${escapeHtml(lec.titulo)}</option>`)
+      .join('');
+  }
+  return HV_SECCIONES
+    .map((sec) => `<option value="${escapeHtml(sec.id)}">${escapeHtml(sec.titulo)}</option>`)
+    .join('');
+}
+
+function taskGenCountOptions(source) {
+  const max = source === 'mate' ? 9 : source === 'lectura' ? 6 : 10;
+  const preferred = Math.min(5, max);
+  let out = '';
+  for (let n = 1; n <= max; n++) {
+    out += `<option value="${n}" ${n === preferred ? 'selected' : ''}>${n} ${n === 1 ? 'reactivo' : 'reactivos'}</option>`;
+  }
+  return out;
+}
+
+function taskGeneratorMarkup(groups) {
+  const source = state.taskGenSource || 'mate';
+  const topic = state.taskGenTopic || '';
+  return `
+    <article class="card wide task-create-card" style="border-color:color-mix(in srgb, var(--brand) 35%, var(--line))">
+      <div class="card-heading">
+        <div><span class="card-label">Generador</span><h2>Crear tarea desde banco</h2></div>
+        <span class="pill violet">⚡ ${MATE_BANK.length} ejercicios de mate · ${LECTURAS.length} lecturas · ${HV_PREGUNTAS.length} reactivos de español</span>
+      </div>
+      <p class="dash-hint">Elige fuente y tema, genera la lista de ejercicios o preguntas y crea la tarea al instante. Las instrucciones se llenan solas (sin respuestas) y puedes editarlas.</p>
+      <form class="form task-form" id="task-generator-form">
+        <div class="task-form-grid">
+          <label class="field"><span>Fuente</span>
+            <select name="gen_source" data-gen-source>
+              <option value="mate" ${source === 'mate' ? 'selected' : ''}>📐 Matemáticas por tema</option>
+              <option value="lectura" ${source === 'lectura' ? 'selected' : ''}>📚 Lectura de Español</option>
+              <option value="quiz" ${source === 'quiz' ? 'selected' : ''}>❓ Cuestionario de Español</option>
+            </select>
+          </label>
+          <label class="field"><span>Tema</span>
+            <select name="gen_topic" data-gen-topic>
+              <option value="">Elige…</option>
+              ${taskGenTopicOptions(source)}
+            </select>
+          </label>
+          <label class="field"><span>Cantidad</span>
+            <select name="gen_count" data-gen-count>
+              ${taskGenCountOptions(source)}
+            </select>
+          </label>
+          <label class="field"><span>Grupo</span>
+            <select name="group_id" required>
+              ${groups.map((group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Título (se sugiere al generar)</span><input name="gen_title" data-gen-title placeholder="Ej. Práctica de Álgebra (5 ejercicios)"></label>
+        <label class="field"><span>Instrucciones generadas (editables)</span><textarea name="gen_instructions" data-gen-instructions rows="9" placeholder="Presiona «Generar vista previa» para llenar los reactivos."></textarea></label>
+        <div class="task-form-actions">
+          <button class="btn ghost" type="button" data-gen-preview>✨ Generar vista previa</button>
+          <button class="btn primary" type="submit">Crear tarea generada</button>
+        </div>
+      </form>
+    </article>
+  `;
+}
+
+function generateTaskContent(source, topic, count) {
+  if (source === 'mate') {
+    const items = MATE_BANK.filter((ex) => ex.unidad === topic).slice(0, count);
+    const unit = items[0];
+    return {
+      subjectId: 'matematicas',
+      type: 'project',
+      title: `Práctica de Matemáticas · ${unit?.unidad || 'ejercicios'} (${items.length})`,
+      instructions: `Resuelve los siguientes ${items.length} ejercicios de «${unit?.unidad || ''}» (${unit?.area || ''}). Anota el procedimiento completo en tu cuaderno.\n\n`
+        + items.map((ex, i) => `${i + 1}. ${ex.q}`).join('\n\n')
+    };
+  }
+  if (source === 'lectura') {
+    const lec = LECTURAS.find((item) => item.id === topic);
+    const preguntas = EXAMEN_LECTURAS.filter((q) => q.lecturaId === topic).slice(0, count);
+    return {
+      subjectId: 'espanol',
+      type: 'project',
+      title: `Lectura: ${lec?.titulo || 'Lectura'} (${preguntas.length} preguntas)`,
+      instructions: `Lee con calma el siguiente texto y responde las preguntas en tu cuaderno.\n\nTEXTO\n─────\n${lec?.texto || ''}\n\nPREGUNTAS\n─────────\n`
+        + preguntas.map((q, i) => `${i + 1}. ${q.prompt}\n   A) ${q.options[0]}\n   B) ${q.options[1]}\n   C) ${q.options[2]}\n   D) ${q.options[3]}`).join('\n\n')
+    };
+  }
+  const sec = HV_SECCIONES.find((item) => item.id === topic);
+  const items = HV_PREGUNTAS.filter((q) => q.sectionKey === topic).slice(0, count);
+  return {
+    subjectId: 'espanol',
+    type: 'quiz',
+    title: `Cuestionario de Español · ${sec?.titulo || 'Habilidad verbal'} (${items.length})`,
+    instructions: `Contesta las siguientes ${items.length} preguntas de «${sec?.titulo || ''}».\n\n`
+      + items.map((q, i) => `${i + 1}. ${q.prompt}\n   A) ${q.options[0]}\n   B) ${q.options[1]}\n   C) ${q.options[2]}\n   D) ${q.options[3]}`).join('\n\n')
+  };
+}
+
+async function createGeneratedTask(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const source = String(form.querySelector('[data-gen-source]')?.value || 'mate');
+  const topic = String(form.querySelector('[data-gen-topic]')?.value || '');
+  const count = Math.max(1, Math.min(20, Number(form.querySelector('[data-gen-count]')?.value || 5)));
+  const groupId = String(form.querySelector('select[name="group_id"]')?.value || '');
+  const title = String(form.querySelector('[data-gen-title]')?.value || '').trim();
+  const instructions = String(form.querySelector('[data-gen-instructions]')?.value || '').trim();
+
+  if (!topic) {
+    setError('Elige un tema para generar la tarea.');
+    return;
+  }
+  if (!groupId || !title || !instructions) {
+    setError('Presiona «Generar vista previa» y completa el grupo antes de crear la tarea.');
+    return;
+  }
+
+  const generated = generateTaskContent(source, topic, count);
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Creando…';
+  }
+
+  state.error = '';
+  state.notice = '';
+
+  const { error } = await supabase.from('tasks').insert({
+    group_id: groupId,
+    subject_id: generated.subjectId,
+    unit_id: null,
+    title,
+    instructions,
+    task_type: generated.type,
+    due_at: null,
+    max_score: 10,
+    created_by: state.profile?.id ?? null
+  });
+
+  if (error) {
+    setError(error?.message || 'No se pudo crear la tarea.');
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Crear tarea generada';
+    }
+    return;
+  }
+
+  setNotice(`Tarea «${title}» creada desde el banco.`);
+  form.querySelector('[data-gen-title]').value = '';
+  form.querySelector('[data-gen-instructions]').value = '';
+  await refreshStaffTasks();
+  await refreshStaffActivity().catch(() => {});
+  renderDashboard();
+}
+
 function staffTasksTabMarkup(data) {
   const tasks = data.tasks || [];
   const groups = data.groups || [];
@@ -5805,6 +5985,8 @@ function staffTasksTabMarkup(data) {
         </div>
       </form>
     </article>
+
+    ${taskGeneratorMarkup(groups)}
 
     <div class="task-list">
       ${tasks.length ? tasks.map((task) => {
@@ -10542,6 +10724,39 @@ function renderDashboard() {
 
   const createTaskForm = appRoot.querySelector('#create-task-form');
   if (createTaskForm) createTaskForm.addEventListener('submit', createTask);
+
+  const taskGeneratorForm = appRoot.querySelector('#task-generator-form');
+  if (taskGeneratorForm) taskGeneratorForm.addEventListener('submit', createGeneratedTask);
+
+  appRoot.querySelectorAll('[data-gen-source]').forEach((select) => {
+    select.addEventListener('change', () => {
+      state.taskGenSource = select.value;
+      state.taskGenTopic = '';
+      renderDashboard();
+    });
+  });
+
+  appRoot.querySelectorAll('[data-gen-preview]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const form = button.closest('#task-generator-form');
+      if (!form) return;
+      const source = String(form.querySelector('[data-gen-source]')?.value || 'mate');
+      const topic = String(form.querySelector('[data-gen-topic]')?.value || '');
+      const count = Math.max(1, Math.min(20, Number(form.querySelector('[data-gen-count]')?.value || 5)));
+      if (!topic) {
+        setError('Elige un tema para generar la tarea.');
+        return;
+      }
+      const generated = generateTaskContent(source, topic, count);
+      const titleInput = form.querySelector('[data-gen-title]');
+      const instructionsInput = form.querySelector('[data-gen-instructions]');
+      if (titleInput) titleInput.value = generated.title;
+      if (instructionsInput) instructionsInput.value = generated.instructions;
+      state.error = '';
+      state.notice = '';
+      setNotice('Vista previa generada. Revisa y edita antes de crear la tarea.');
+    });
+  });
 
   appRoot.querySelectorAll('[data-task-status]').forEach((button) => {
     button.addEventListener('click', () => {
